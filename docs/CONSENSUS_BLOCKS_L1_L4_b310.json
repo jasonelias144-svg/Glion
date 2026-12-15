@@ -1,0 +1,111 @@
+{
+  "active_blocks_living": 80,
+  "brick": 310,
+  "cycle": 3,
+  "cycle3_tip_sha256": "d520bc8f8eaec623",
+  "epochs_stress_tested": 200,
+  "generations_completed": 20,
+  "j_blocks_live": 4,
+  "k_blocks_live": 4,
+  "participating_councils": [
+    "ConstitutionalTreatyCouncil",
+    "FederatedDefeaterTribunal",
+    "CommonsTreasuryCouncil",
+    "AdversarialCoalitionVetoCouncil",
+    "FederationAdmissionCharterCouncil",
+    "InterFederationTreatyMeshCouncil"
+  ],
+  "peer_federations": 3,
+  "ratified_consensus_blocks": [
+    {
+      "archipelago_scope": "All 15 Archipelago archival vaults + 3 peer federation deep-time mirrors",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-081",
+      "blueprint_sha256": "d20229a9fa9e9646",
+      "chambers_concurring": 5,
+      "code": "L1_DeepTimeSubstrateAgnosticArchive",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/coding_gym_block081_deeptime_archive_b311.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Maintains 100% zero-bit-rot cryptographic readability across >= 3 heterogeneous storage substrates",
+      "peer_federations_endorsing": 3,
+      "title": "Self-Verifying Deep-Time Substrate-Agnostic Archival Mesh",
+      "triggering_stressor": "20-epoch hardware-substrate and format obsolescence waves across 200 epochs"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago biomes + 3 peer federation coastal and atmospheric corridors",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-082",
+      "blueprint_sha256": "96c1f40656f902d2",
+      "chambers_concurring": 5,
+      "code": "L2_PlanetaryTippingPointEarlyBuffer",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/coding_gym_block082_tipping_buffer_b312.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Dampens coupled multi-century tipping cascades with >= 4-epoch early lead and >= 25% CorrectiveReserve floor",
+      "peer_federations_endorsing": 3,
+      "title": "Multi-Century Oceanic & Atmospheric Tipping-Point Early Buffer",
+      "triggering_stressor": "25-epoch coupled ocean-atmosphere tipping feedback loops across regional boundaries"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago regions + 3 peer federations + emerging frontier polities",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-083",
+      "blueprint_sha256": "4ca6247fcc371230",
+      "chambers_concurring": 5,
+      "code": "L3_OpenFrontierEquitableOnboarding",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/coding_gym_block083_frontier_onboarding_b313.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Integrates new sovereign communities with zero second-class tiers and full Eternity Clause parity",
+      "peer_federations_endorsing": 3,
+      "title": "Equitable Open-Frontier & Emerging-Community Onboarding Protocol",
+      "triggering_stressor": "30-epoch frontier settlement & emerging-biome federation accession waves"
+    },
+    {
+      "archipelago_scope": "All 6 participating councils + all 15 Archipelago regions + 3 peer federations",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-084",
+      "blueprint_sha256": "d520bc8f8eaec623",
+      "chambers_concurring": 5,
+      "code": "L4_GenerationalLivingConsentAudit",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/coding_gym_block084_living_consent_b314.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Requires active generational consent verification every 10 epochs while strictly safeguarding Eternity Clauses",
+      "peer_federations_endorsing": 3,
+      "title": "Multi-Century Generational Living Consent & Constitutional Renewal Audit",
+      "triggering_stressor": "40-epoch dead-hand institutional dogma drift across 20 generations"
+    }
+  ],
+  "regions_covered": 15,
+  "upgraded_registry_sha256": "866ffcf38057534c"
+}

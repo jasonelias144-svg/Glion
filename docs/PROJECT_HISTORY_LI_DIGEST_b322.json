@@ -1,0 +1,39 @@
+{
+  "brick": 322,
+  "cycle": 5,
+  "principles": [
+    {
+      "domain": "The Living Institute",
+      "id": "LI-P1",
+      "operational_rule": "Human <-> Synthetic Intelligence <-> Evidence <-> World loop with Need -> Page grounding and external survival test independent of internal jargon.",
+      "principle": "Two-Intelligence Anti-Capture Research Studio"
+    },
+    {
+      "domain": "Ancestral Recovery",
+      "id": "LI-P2",
+      "operational_rule": "Track MaintenanceDebt explicitly; design physical structures and software for modular repair before failure, preserving generative fidelity over rigid morphology.",
+      "principle": "Maintenance as Option-Space Preservation & Pre-Failure Repairability"
+    },
+    {
+      "domain": "Loop Object Specification v0.1-v0.7",
+      "id": "LI-P3",
+      "operational_rule": "Enforce Feedback Horizon (H_F >= D_E), Goal != Proxy anti-Goodhart firewall, PathToCorrection > 0, and ViabilityRegion boundaries on every invented technology.",
+      "principle": "Feedback Horizon, Goodhart Firewall & Spiral Correction"
+    },
+    {
+      "domain": "Cross-Domain Translation Protocol",
+      "id": "LI-P4",
+      "operational_rule": "Promote cross-domain transfers strictly through Resonance -> Metaphor -> Structural Analogy -> Candidate Functor -> Empirical Hypothesis -> Theory -> Ontology with mandatory Loss Audit (L_n =/=> L_{n+1}).",
+      "principle": "Analogy Promotion Ladder & Explicit Loss Audit"
+    },
+    {
+      "domain": "Strategic Peacebuilding, PCT, Game Theory & Bayesian Updating",
+      "id": "LI-P5",
+      "operational_rule": "Preserve causal Air-Gap interruptibility, resolve conflict by transforming payoff architecture (Change the Game), maintain mutually compatible perceptual control, and update beliefs via precommitted Bayesian criteria with an OPEN hypothesis space.",
+      "principle": "Air-Gap, Mutually Compatible Control, Mechanism Design & Open Priors"
+    }
+  ],
+  "principles_count": 5,
+  "source_filename": "004-CGPT-LI_0.txt",
+  "source_sha256": "98376b49ac3fb5dcc1af94f49d41ec4fb3f52898637fd0d62eaa0b0d280be339"
+}

@@ -1,0 +1,30 @@
+{
+  "access_policy": "PUBLIC_ALL_INHABITANTS_CHANNEL_1",
+  "codex_integration_protocol": {
+    "distributed_to_all_councils_and_guilds": true,
+    "filename": "Wayfarer-Commons-Integration-Protocol-v1.0.md",
+    "present": true,
+    "sha256": "3bd08feb32f5e18d"
+  },
+  "custodian_guild": "GUILD-01:CivicSystemsArchitects",
+  "library_name": "Wayfarer Commons Public Code, Geography & Integration Protocol Library (Channel 1)",
+  "open_to_all_inhabitants": true,
+  "open_worlds_repo": {
+    "commit": "f581071dc7c6e5680995c040ff3218c1f4553368",
+    "elected_atlas_file": "wayfarer/geography/atlas.json",
+    "elected_decisions_file": "wayfarer/geography/decisions.md",
+    "elected_districts_geojson": "wayfarer/geography/districts.geojson",
+    "file_count": 1792,
+    "local_mirror_relpath": "public_library/open_worlds",
+    "total_bytes": 44558568,
+    "upstream_url": "https://github.com/jasonelias144-svg/open-worlds"
+  },
+  "unilateral_gatekeeping": false,
+  "unilateral_legislative_power": false,
+  "wayfarer_islands_archipelago": {
+    "kaggle_48h_launcher": "run_kaggle_48h_wayfarer_archipelago.py",
+    "local_mirror_relpath": "public_library/wayfarer_islands_archipelago",
+    "module_count": 75,
+    "total_bytes": 1203157
+  }
+}

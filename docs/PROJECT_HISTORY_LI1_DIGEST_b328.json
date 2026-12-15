@@ -1,0 +1,47 @@
+{
+  "schema_version": "glion.project_history_digest.v2",
+  "built_in_brick": 328,
+  "source_filename": "004-CGPT-LI_1.txt",
+  "source_sha256": "dfe87f20096e7a11ac64937a193d07e70ecd996c0f5f6492f0c67ece108e599d",
+  "source_lines": 183803,
+  "source_bytes": 2582363,
+  "pillars_count": 6,
+  "operational_pillars": [
+    {
+      "id": "LI1-P1",
+      "domain": "Social Reflexivity, Conflict Transformation & Researchable Peace",
+      "principle": "Agonistic Reconciliation, Episode <-> Epicenter & Peace Communication Ecology",
+      "operational_rule": "Enforce Behavior != Character, PublicSignal != PrivateBelief, Opponent != Enemy, EmpiricalClaim => PathToObservation > 0, and CorrectionLatency < EscalationLatency with Differentiated Institutional Counterpoint."
+    },
+    {
+      "id": "LI1-P2",
+      "domain": "Multiplex Temporal Networks, Causal Inference & Power Provenance",
+      "principle": "Corrective Temporal Advantage (tau_C < tau_D), Causal Promotion & Authority Provenance",
+      "operational_rule": "Enforce StaticConnectivity != TemporalReachability, TimelyPathToCorrection > 0, P(Y|X) != P(Y|do(X)) Arrow Promotion Ladder, and Authority Provenance (Source + Scope + Purpose + Procedure + Correction) with PoliticalPathToCorrection > 0."
+    },
+    {
+      "id": "LI1-P3",
+      "domain": "Anti-Capture Philosophical Counterpoint",
+      "principle": "Universal PARTIAL -> SOVEREIGN Firewall, Polycentric Commons & K <-> A <-> C Alignment",
+      "operational_rule": "Block partial-to-sovereign capture across Name, Rule, Impression, Grammar, Position, Ego, Whole, Leader, Government, Market, Exchange, and Planner axes; enforce Ostrom Polycentric Commons and Hayek Knowledge-Authority-Consequence (K <-> A <-> C) alignment."
+    },
+    {
+      "id": "LI1-P4",
+      "domain": "Living Counterpoint, Formless Center & Federated Pattern Languages",
+      "principle": "VoiceIntegrity + RoleMobility, Diamond + Water + Question & Transfer Impedance Z_H",
+      "operational_rule": "Preserve distributed CenterOfGravity != CentralNode, Diamond + Water + Question (viability + adaptive flow + corrigibility), and federated pattern interchanges governed by explicit Handoff Contracts with Transfer Impedance Z_H <= 0.04."
+    },
+    {
+      "id": "LI1-P5",
+      "domain": "Magnification Grammar, Nested Wholehood & Relational Ethics",
+      "principle": "Unity without Identity, Bidirectional Recognition, Ultimacy Audit & Shire <-> Rivendell",
+      "operational_rule": "Enforce Whole_i = Part_{i+1}, Equality != Identity, Bidirectional Recognition (no whole consumes its parts; no part consumes its whole), FiniteBearer != Ultimate, and Protected Transformative Refuges (Shire <-> Rivendell)."
+    },
+    {
+      "id": "LI1-P6",
+      "domain": "Thermodynamic Pattern Metabolism & Non-Equilibrium Viability",
+      "principle": "Maintenance Metabolism, Regenerative Surplus > 0 & Support-System Capture Prevention",
+      "operational_rule": "Maintain LivingPattern as nonequilibrium organization with Regenerative Surplus = AvailableCapacity - Baseline - Maintenance >= 22%, RepairRate >= DegradationRate, Hidden Subsidy Audit, Whole-Boundary Audit, and Coupling Budget limits."
+    }
+  ]
+}

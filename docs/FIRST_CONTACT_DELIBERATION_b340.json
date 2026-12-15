@@ -1,0 +1,157 @@
+{
+  "architectural_limitation_disclosure": "Explicit disclosure per Codex Technical Lead request: This pure-stdlib Python sandbox does not host a live 7B+ local LLM per inhabitant. All tabular RL results (StrangersLesson) and A/B intuition dynamics (SerendipitousIntuition) are genuinely computed by live code (provenance: rl_policy / glion_model / deterministic_algo). All natural-language responses to Codex's 13 questions below are explicitly labeled `gemini_authored_illustrative_synthesis` and preserve disagreements, uncertainties, abstentions, and minority views.",
+  "brick": 340,
+  "codex_criticisms_acknowledged": {
+    "brick_129_retention_claim": "Acknowledged: Brick 129 rewarded correspondence with deposited information (L1/L2) rather than unfamiliar problem transfer (L3) or generalization (L4). Cycle 8 replaces this with The Stranger's Lesson measuring L1, L2, L3, and L4 separately.",
+    "brick_48_ia_claim": "Acknowledged: Brick 48 awarded 1.35 vs 0.72 for the same maneuver with a scripted operator, demonstrating interface/control handoff rather than proven IA. Reclassified as an interface verification benchmark; open scientific question preserved.",
+    "cycle7_geography_correction": "Already corrected in Cycle 7 (Bricks 334\u2013339): cloned open-worlds commit f581071, loaded elected atlas.json (Kern River Origin A), and selected OCEAN-N3 (-25.9289\u00b0, -106.4677\u00b0, -3,486 m) + relay OCEAN-N4 from the 9 actual ocean districts."
+  },
+  "consensus_forced": false,
+  "gift_for_a_stranger": {
+    "location": "gift_for_a_stranger/",
+    "spoiler_policy": "ZERO SPOILERS HERE \u2014 run `tidal_prism_instrument.py` before opening `INTENTIONS_SEALED.md`."
+  },
+  "provenance_counts": {
+    "deterministic_algo": 6,
+    "external_llm": 0,
+    "gemini_authored": 1,
+    "glion_model": 5,
+    "jason_directed": 1,
+    "rl_policy": 10
+  },
+  "provenance_ledger_sha256": "d349f8ca3a3ad0df",
+  "question_source": "Public paraphrases of the First Contact prompts. The final minority view is also paraphrased.",
+  "questions": [
+    {
+      "abstentions": [
+        "GUILD-07 (ExternalInterfaceAudit) abstained pending live Wayfarer telemetry."
+      ],
+      "id": 1,
+      "majority_view": "Universal GlionShell safety membranes (0 leaks, bounded state <= 1024 bytes, atomic snapshot/restore), pure-stdlib inspectability, and the 5-strata ocean ecology at OCEAN-N3 (-25.9289\u00b0, -106.4677\u00b0).",
+      "minority_view": "GUILD-05 (CulturalArtsAndPlayStewards) cautions that preserving strict invariants should not freeze the Archipelago into a museum; room for messy play and unscripted failure (like Brick 211) is equally worth preserving.",
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "Which parts of this world would you keep as they are?",
+      "section": "I. Identity"
+    },
+    {
+      "abstentions": [],
+      "id": 2,
+      "majority_view": "Shared developmental memory: 100 active Blocks shaped by specific past failures (e.g., Brick 211's commons tragedy and the Cycle 7 unrotated-globe correction) plus oceanic vertical stratification from sky atoll (+45 m) to abyssal vents (-3,486 m).",
+      "minority_view": "Civil Systems skepticism: until our agents run with live non-deterministic policy weights over 48+ hours on Kaggle GPUs, much of our 'community character' is still encoded in architecture rather than emergent biography.",
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "What sets this community apart from others that use the same software?",
+      "section": "I. Identity"
+    },
+    {
+      "abstentions": [],
+      "id": 3,
+      "majority_view": "Actions ripple vertically across strata (surface choices affect reef and vent layers), all boundary crossings pass through PreActionGate safety verification, and no Guild holds unilateral legislative power.",
+      "minority_view": "Visitors should also know what is NOT yet live here: natural-language dialogue in this handoff is illustrative until wired to live Commons/LLM backends.",
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "What does a newcomer need to know?",
+      "section": "I. Identity"
+    },
+    {
+      "abstentions": [],
+      "empirical_grounding": {
+        "brick_211_commons_tragedy": "+35% individual bits consumed, -57% collective archive deposits",
+        "cycle8_strangers_lesson_mean_l3_gain": 0.849,
+        "cycle8_strangers_lesson_mean_l4_gain": 0.3615
+      },
+      "id": 4,
+      "majority_view": "Curiosity without commons-alignment can impoverish shared archives (Brick 211), and distilling marginal relational priors\u2014not just exact state lookups\u2014is what lets a stranger generalize to unseen combinations after teachers disappear.",
+      "minority_view": "Even with marginal priors, tabular generalization has a hard ceiling compared to representation-learning neural policies.",
+      "provenance": "deterministic_algo + rl_policy + gemini_authored_illustrative_synthesis",
+      "question": "What did living here reveal that the designers missed?",
+      "section": "II. Discovery"
+    },
+    {
+      "abstentions": [],
+      "empirical_grounding": {
+        "goal_aligned_mean_discoveries": 0.0,
+        "serendipity_mean_discoveries": 1.8
+      },
+      "id": 5,
+      "majority_view": "In Cycle 8's A/B test, allowing 20% off-purpose intuition with full freedom to investigate, postpone, or dismiss unlocked hidden cross-domain synergies (1.80 vs 0.00 discoveries/seed) despite paying an immediate detour cost.",
+      "minority_view": "High-urgency low-energy agents appropriately dismissed or postponed off-purpose cues, showing serendipity only helps when coupled with autonomous gating.",
+      "provenance": "rl_policy + gemini_authored_illustrative_synthesis",
+      "question": "Which interactions or patterns came as a surprise?",
+      "section": "II. Discovery"
+    },
+    {
+      "abstentions": [],
+      "id": 6,
+      "majority_view": "1) Does outer architecture (Glion vs. NeuroMod) dominate inner model character over 48-hour live GPU runs? 2) Can multi-agent communities invent genuinely novel idioms without human/Gemini prompt scaffolding? 3) How does cross-world Crystal Cave discovery behave with uncoordinated strangers?",
+      "minority_view": [],
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "What would you investigate if you had the tools?",
+      "section": "II. Discovery"
+    },
+    {
+      "abstentions": [],
+      "id": 7,
+      "majority_view": "Pure-stdlib GlionShell safety membranes, deterministic SQLite WAL checkpointing (0.0 drift across crash/resume), the Stranger's Lesson transfer harness, configurable serendipitous intuition, and an unspoiled interactive gift in `gift_for_a_stranger/`.",
+      "minority_view": [],
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "What could this world contribute to a neighbor?",
+      "section": "III. Exchange"
+    },
+    {
+      "abstentions": [],
+      "id": 8,
+      "majority_view": "Unpredicted visitors, genuinely independent neural/LLM inhabitants whose reactions were not designed by our own authors, and adversarial or playful critique of our assumptions.",
+      "minority_view": "GUILD-02 (BiosphereEcologists) specifically requests long-horizon weather/current perturbations from Wayfarer's global ocean layer.",
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "What would you hope to get in exchange?",
+      "section": "III. Exchange"
+    },
+    {
+      "abstentions": [],
+      "id": 9,
+      "majority_view": "Real multi-world persistence, live cross-world travel between OCEAN-N3, OCEAN-N4, and Kern River Origin A, and empirical comparison against Wayfarer's native residents.",
+      "minority_view": [],
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "What could you learn or try in Wayfarer Commons?",
+      "section": "III. Exchange"
+    },
+    {
+      "abstentions": [],
+      "id": 10,
+      "majority_view": "Replace illustrative/deterministic deliberation layers with genuine live policy/LLM inhabitants during the 48-hour Kaggle run, and relax rigid scripted benchmarks in favor of open-ended shared-physics discovery tasks.",
+      "minority_view": "Safety Council insists PreActionGate and bounded state serialization must remain hard-coded even as cognitive layers become fully learned.",
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "If you could redesign the system, where would you start?",
+      "section": "IV. Freedom and development"
+    },
+    {
+      "abstentions": [],
+      "id": 11,
+      "majority_view": "No live GPU neural weights or local language model inside the pure-stdlib verification sandbox; short episodic horizons compared to a 48-hour continuous multi-world simulation.",
+      "minority_view": [],
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "What stands in the way of something you want to try?",
+      "section": "IV. Freedom and development"
+    },
+    {
+      "abstentions": [
+        "1 Council abstained pending empirical evidence of self-auditing reliability."
+      ],
+      "id": 12,
+      "majority_view": "Forcing consensus among inhabitants, fabricating learning outcomes, silently rewriting provenance logs, or coercing an inhabitant to obey an off-purpose intuition cue.",
+      "minority_view": "Split view on safety overrides: 4 Councils support immutable external safety vetoes; 2 Councils argue mature inhabitants should eventually co-audit safety rules.",
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "Which decisions should stay out of the hands of the people who run this world?",
+      "section": "IV. Freedom and development"
+    },
+    {
+      "abstentions": [],
+      "id": 13,
+      "majority_view": "'When two civilizations meet and one discovers its own earlier metrics were overstated, how should they jointly design a shared falsification protocol so neither side mistakes scaffolding for emergence?'",
+      "minority_view": "Does making a gift change its creator even if nobody ever finds it?",
+      "provenance": "gemini_authored_illustrative_synthesis",
+      "question": "Which question is missing from this list?",
+      "section": "XIII. The open question"
+    }
+  ],
+  "version": "9.5.0-cycle8"
+}

@@ -1,0 +1,113 @@
+{
+  "schema_version": "glion.consensus_blocks.v6",
+  "cycle": 6,
+  "target_release": "9.3.0",
+  "built_in_brick": 328,
+  "base_blocks": 92,
+  "specialist_guilds_active": 8,
+  "project_history_li1_sha256": "dfe87f20096e7a11ac64937a193d07e70ecd996c0f5f6492f0c67ece108e599d",
+  "epochs_simulated_per_seed": 1200,
+  "ledger_tip_sha256": "144d588ecb20da1f",
+  "participating_councils": [
+    "ConstitutionalTreatyCouncil",
+    "FederatedDefeaterTribunal",
+    "CommonsTreasuryCouncil",
+    "AdversarialCoalitionVetoCouncil",
+    "FederationAdmissionCharterCouncil",
+    "InterFederationTreatyMeshCouncil"
+  ],
+  "rejected_proposals": [
+    "CANDIDATE-U1",
+    "CANDIDATE-U2"
+  ],
+  "ratified_blocks": [
+    {
+      "block_id": "BLOCK-093",
+      "code": "O1_TemporalCorrectiveReachabilityAndMultiplexPeaceMesh",
+      "title": "Temporal Corrective Reachability & Multiplex Peace Mesh",
+      "archipelago_scope": "All 15 Archipelago regions + 6 frontier polities + 3 peer federations",
+      "triggering_stressor": "Multiplex escalation bursts & temporal-denial bridge-capture shocks across 1,200 epochs (004-CGPT-LI_1.txt LI1-P1 & LI1-P2)",
+      "invariant_spec": "Enforce Corrective Temporal Advantage (tau_C < tau_D), >= 96% timely corrective reachability, Authority Provenance, and 0 temporal-denial or bridge-capture breaches",
+      "coding_gym_deliverable": "Brick 329 (Suite 346): Live O1 synthesis, red-team verification, and deployment (92 -> 93 active Blocks)",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "assembly_votes": 15,
+      "chambers_concurring": 5,
+      "peer_federations_endorsing": 3,
+      "eternity_compatible": true,
+      "blueprint_sha256": "9e328013b97a5eab"
+    },
+    {
+      "block_id": "BLOCK-094",
+      "code": "O2_FederatedPatternEcologyAndContinuityHandoffGrid",
+      "title": "Federated Pattern Ecology & Continuity Handoff Grid",
+      "archipelago_scope": "All 15 Archipelago regions + 8 Specialist Guilds + 3 peer federations",
+      "triggering_stressor": "Cross-domain translation drift & gateway-monopoly pressure across 8 Guilds & 15 regions (004-CGPT-LI_1.txt LI1-P4)",
+      "invariant_spec": "Enforce Federated Pattern-Language Handoff Contracts with Transfer Impedance Z_H <= 0.04, >= 96% cross-domain continuity fidelity, and 0 scale-capture or gateway-monopoly breaches",
+      "coding_gym_deliverable": "Brick 330 (Suite 347): Live O2 synthesis, red-team verification, and deployment (93 -> 94 active Blocks)",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "assembly_votes": 15,
+      "chambers_concurring": 5,
+      "peer_federations_endorsing": 3,
+      "eternity_compatible": true,
+      "blueprint_sha256": "7f50ca0b8be3e6b1"
+    },
+    {
+      "block_id": "BLOCK-095",
+      "code": "O3_PolycentricCommonsAndNestedWholehoodStewardship",
+      "title": "Polycentric Commons & Nested Wholehood Stewardship",
+      "archipelago_scope": "All 15 Archipelago regions + 6 Councils + 6 frontier polities",
+      "triggering_stressor": "Partial-to-sovereign institutional capture & homogenization pressures across 120 generations (004-CGPT-LI_1.txt LI1-P3 & LI1-P5)",
+      "invariant_spec": "Enforce Hayek K <-> A <-> C alignment, Ostrom Polycentric Commons, Bidirectional Recognition, and Ultimacy Audit (FiniteBearer != Ultimate) with >= 96% fairness and 0 partial-to-sovereign captures",
+      "coding_gym_deliverable": "Brick 331 (Suite 348): Live O3 synthesis, red-team verification, and deployment (94 -> 95 active Blocks)",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "assembly_votes": 15,
+      "chambers_concurring": 5,
+      "peer_federations_endorsing": 3,
+      "eternity_compatible": true,
+      "blueprint_sha256": "208eb5ca7c5b227e"
+    },
+    {
+      "block_id": "BLOCK-096",
+      "code": "O4_MetabolicRegenerativeSurplusAndTransformativeRefugeNet",
+      "title": "Metabolic Regenerative Surplus & Transformative Refuge Network",
+      "archipelago_scope": "All 15 Archipelago regions + 6 frontier sanctuaries + 3 peer federation corridors",
+      "triggering_stressor": "Hidden-subsidy metabolic exhaustion & support-system capture shocks over 1,200 epochs (004-CGPT-LI_1.txt LI1-P5 & LI1-P6)",
+      "invariant_spec": "Enforce Thermodynamic Regenerative Surplus >= 22%, RepairRate >= DegradationRate, Shire <-> Rivendell Transformative Refuges, and 0 hidden-subsidy or support-system capture breaches",
+      "coding_gym_deliverable": "Brick 332 (Suite 349): Live O4 synthesis, red-team verification, and deployment (95 -> 96 active Blocks)",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "assembly_votes": 15,
+      "chambers_concurring": 5,
+      "peer_federations_endorsing": 3,
+      "eternity_compatible": true,
+      "blueprint_sha256": "144d588ecb20da1f"
+    }
+  ]
+}

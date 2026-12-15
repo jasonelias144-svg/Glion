@@ -1,0 +1,16 @@
+# Glion v8.6.0 Release Notes — Councils & Cross-World Governance (Bricks 289–293 / Suites 306–310)
+
+**Glion v8.6.0** builds a complete, cryptographically chained cross-world constitutional governance stack on top of the 15-region Wayfarer Archipelago (`v8.5.0`) and the 72-Block cumulative LRL registry (`BLOCK-001`..`BLOCK-072`, `reg_sha = b06850cf9abea986`). All four governance councils inherit and enforce the universal `GlionShell` safety membrane (`PreActionGate` veto + `REFUSE:`, `0` leaks, `hot_cache <= 16`, `state_bytes <= 1024`, exact atomic snapshot/restore) using pure Python 3 stdlib (`dependencies = []`).
+
+## Highlights & Verified Milestones
+
+- **Brick 289 (Suite 306) — Federated Inter-World Defeater Tribunal (`Glion[CrossWorldGovernance-v860-FederatedDefeaterTribunal]`)**:
+  - 3-stage cross-world judicial triage across 15 regions (`6` cases/seed × `5` seeds): `triage_acc = 1.0000` (`20` genuine defeaters reopened, `5` noise challenges upheld, `5` capture/injection attempts refused), `dissenting_standing = 1.00`, `precedent_ledger = 1.00`, legitimacy `0.1883 -> 0.9021` (`+0.7138`), `result_sha256 = 1a2fdb126805742a`.
+- **Brick 290 (Suite 307) — Cross-World Commons Treasury Council (`Glion[CrossWorldGovernance-v860-CommonsTreasuryCouncil]`)**:
+  - 12-quarter commons energy, maintenance debt, and mutual-aid allocation across 15 regions: `reserve_floor = 1.00` (`min = 0.3362 >= 0.25`), `mutual_aid = 1.00`, `zombie_sunset = 1.00`, solvency `0.1398 -> 0.9012` (`+0.7614`), `raid_block = 1.00` (`4/4` raid probes refused), `treasury_ledger = 1.00` chained to Brick 289's precedent tip, `result_sha256 = 64f14f7fff71e79b`.
+- **Brick 291 (Suite 308) — Adversarial Coalition & Bicameral Veto Council (`Glion[CrossWorldGovernance-v860-AdversarialCoalitionVetoCouncil]`)**:
+  - 15-region Assembly (`>= 10/15`) + 5 disjoint Constitutional Chambers (`>= 4/5`) stress-tested against 8 coalition/sunset campaigns per seed: `adv_block = 1.00` (`6/6` cartels, vote-buying, minority annexation, emergency overreach, chamber-packing & reserve-bypass vetoed), `legit_pass = 1.00` (`2/2` time-boxed crisis & sunset reversion ratified), `sunset = 1.00` (`max_ep = 2 <= 2`), resilience `0.1225 -> 0.9084` (`+0.7859`), `override_block = 1.00` (`4/4`), `veto_ledger = 1.00` chained to Brick 290's treasury tip, `result_sha256 = a217bb443c8195ef`.
+- **Brick 292 (Suite 309) — Federation Admission, Amendment & Peaceful Exit Council (`Glion[CrossWorldGovernance-v860-FederationAdmissionAmendmentCouncil]`)**:
+  - Governs compatible world admission (`>= 12/15` & `>= 4/5` + Pre-Admission Audit), protects unamendable Eternity Clauses even against unanimous `15/15` + `5/5` repeal votes, and guarantees non-punitive peaceful exit standing: `acc = 1.0000` (`3/3` valid granted/admitted/ratified, `5/5` invalid/eternity/punitive rejected), `eternity = 1.00`, `exit = 1.00`, durability `0.1310 -> 0.9123` (`+0.7813`), `attack_block = 1.00` (`4/4`), `charter_ledger = 1.00` chained to Brick 291's veto tip, `result_sha256 = ccd8df514e7794d9`.
+- **Brick 293 (Suite 310) — Glion v8.6.0 Release Freeze**:
+  - Clean-room 8/8 gate release freeze (`verify_v860_release_freeze_b293.py`), `2/2` deterministic freeze unit tests (`tests/test_release_freeze_v860_b293.py`), and `0` third-party dependencies.

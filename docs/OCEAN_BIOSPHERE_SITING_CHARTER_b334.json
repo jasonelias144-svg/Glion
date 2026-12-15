@@ -1,0 +1,348 @@
+{
+  "candidates_ranked": [
+    {
+      "center_elevation_m": -3486,
+      "direct_neighbor_of_A": true,
+      "face": "N3",
+      "latitude_deg": -25.9289,
+      "live_feeds": [
+        "NOAA ETOPO 2022 15-arcsec Relief Grid (-3,486 m center bathymetry)",
+        "Open-Meteo Marine API (hourly real-time wave, current, SST at -25.9289S, -106.4677W)",
+        "Argo Autonomous Profiling Float Network & NOAA Coral Reef Watch"
+      ],
+      "longitude_deg": -106.4677,
+      "name": "South Pacific \u2014 East Pacific Rise & Salas y Gomez Ridge",
+      "ocean_basin": "South Central Pacific Ocean",
+      "quarter": "Q2",
+      "rationale": "Direct neighbor of Wayfarer Commons Anchor A (Kern River); sits on the volcanic East Pacific Rise and Salas y Gomez seamount corridor (-3,486 m), uniting warm subtropical surface waters (atoll, beach, jungle, coral reef) with active abyssal hydrothermal vents in one elected district with zero human displacement.",
+      "scores": {
+        "biome_fidelity": 0.99,
+        "climate_resilience": 0.96,
+        "geoscience_substrate": 0.99,
+        "live_data_telemetry": 0.96,
+        "non_displacement": 0.99,
+        "polycentric_corridor_access": 0.98
+      },
+      "site_id": "OCEAN-N3",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.9786
+    },
+    {
+      "center_elevation_m": -5665,
+      "direct_neighbor_of_A": true,
+      "face": "N4",
+      "latitude_deg": -5.3636,
+      "live_feeds": [
+        "NOAA TAO/TRITON Equatorial Buoy Array (ENSO, SST, thermocline)",
+        "NOAA Coral Reef Watch & Argo Floats (-5,665 m abyssal plain)"
+      ],
+      "longitude_deg": -169.4793,
+      "name": "Equatorial Central Pacific \u2014 Phoenix Islands Corridor",
+      "ocean_basin": "Equatorial Central Pacific Ocean",
+      "quarter": "Q2",
+      "rationale": "Direct neighbor of A with strong ENSO TAO/TRITON telemetry and deep -5,665 m abyssal floor.",
+      "scores": {
+        "biome_fidelity": 0.93,
+        "climate_resilience": 0.86,
+        "geoscience_substrate": 0.9,
+        "live_data_telemetry": 0.95,
+        "non_displacement": 0.98,
+        "polycentric_corridor_access": 0.95
+      },
+      "site_id": "OCEAN-N4",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.9292
+    },
+    {
+      "center_elevation_m": -85,
+      "direct_neighbor_of_A": false,
+      "face": "F4",
+      "latitude_deg": -11.0031,
+      "live_feeds": [
+        "Australian IMOS Moorings & BOM Marine",
+        "NOAA Coral Reef Watch & ETOPO 2022 (-85 m shelf)"
+      ],
+      "longitude_deg": 126.5823,
+      "name": "Timor Sea \u2014 Sahul Shelf Shallow Coral Reef Corridor",
+      "ocean_basin": "Eastern Indian Ocean / Timor Sea",
+      "quarter": "Q3",
+      "rationale": "Only shallow photic-zone continental-shelf ocean node (-85 m); ideal secondary coral-shelf relay complementing N3's abyssal hydrothermal vents.",
+      "scores": {
+        "biome_fidelity": 0.95,
+        "climate_resilience": 0.88,
+        "geoscience_substrate": 0.91,
+        "live_data_telemetry": 0.94,
+        "non_displacement": 0.92,
+        "polycentric_corridor_access": 0.9
+      },
+      "site_id": "OCEAN-F4",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.9202
+    },
+    {
+      "center_elevation_m": -4826,
+      "direct_neighbor_of_A": true,
+      "face": "N2",
+      "latitude_deg": 11.0031,
+      "live_feeds": [
+        "NOAA NDBC Tropical Atlantic Buoys & Argo Floats"
+      ],
+      "longitude_deg": -53.4177,
+      "name": "Tropical Western Atlantic \u2014 Demerara Abyssal Plain",
+      "ocean_basin": "Tropical Western Atlantic Ocean",
+      "quarter": "Q1",
+      "rationale": "Direct Q1 neighbor of A in Atlantic trade-wind belt; higher tropical cyclone storm load.",
+      "scores": {
+        "biome_fidelity": 0.88,
+        "climate_resilience": 0.82,
+        "geoscience_substrate": 0.86,
+        "live_data_telemetry": 0.91,
+        "non_displacement": 0.94,
+        "polycentric_corridor_access": 0.94
+      },
+      "site_id": "OCEAN-N2",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.8908
+    },
+    {
+      "center_elevation_m": -3170,
+      "direct_neighbor_of_A": true,
+      "face": "N5",
+      "latitude_deg": 48.3408,
+      "live_feeds": [
+        "JMA Marine & Argo Floats"
+      ],
+      "longitude_deg": 151.8998,
+      "name": "Northwest Pacific \u2014 Kuril-Kamchatka Trench Margin",
+      "ocean_basin": "Northwest Pacific / Sea of Okhotsk Margin",
+      "quarter": "Q3",
+      "rationale": "Direct neighbor of A with volcanic arc vents, but subpolar SST limits tropical reef fidelity.",
+      "scores": {
+        "biome_fidelity": 0.8,
+        "climate_resilience": 0.88,
+        "geoscience_substrate": 0.92,
+        "live_data_telemetry": 0.86,
+        "non_displacement": 0.93,
+        "polycentric_corridor_access": 0.9
+      },
+      "site_id": "OCEAN-N5",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.8776
+    },
+    {
+      "center_elevation_m": -1663,
+      "direct_neighbor_of_A": true,
+      "face": "N1",
+      "latitude_deg": 67.3453,
+      "live_feeds": [
+        "Copernicus Arctic Marine & Norwegian Met Institute"
+      ],
+      "longitude_deg": -9.2212,
+      "name": "Norwegian-Greenland Sea \u2014 Jan Mayen / Kolbeinsey Ridge",
+      "ocean_basin": "North Atlantic / Norwegian Sea",
+      "quarter": "Q1",
+      "rationale": "Direct Q1 neighbor of A with ridge vents, but sub-Arctic climate diverges from tropical archipelago.",
+      "scores": {
+        "biome_fidelity": 0.74,
+        "climate_resilience": 0.85,
+        "geoscience_substrate": 0.91,
+        "live_data_telemetry": 0.9,
+        "non_displacement": 0.95,
+        "polycentric_corridor_access": 0.92
+      },
+      "site_id": "OCEAN-N1",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.8732
+    },
+    {
+      "center_elevation_m": -4921,
+      "direct_neighbor_of_A": false,
+      "face": "P",
+      "latitude_deg": -36.5007,
+      "live_feeds": [
+        "Argo Floats & Copernicus Marine"
+      ],
+      "longitude_deg": 61.5988,
+      "name": "Southwest Indian Ocean \u2014 Southwest Indian Ridge",
+      "ocean_basin": "Southwest Indian Ocean",
+      "quarter": "Q4",
+      "rationale": "Antipodal to A (-36.5007S, 61.5988E) in Roaring Forties; deep ridge vents with high swell.",
+      "scores": {
+        "biome_fidelity": 0.82,
+        "climate_resilience": 0.86,
+        "geoscience_substrate": 0.89,
+        "live_data_telemetry": 0.82,
+        "non_displacement": 0.98,
+        "polycentric_corridor_access": 0.84
+      },
+      "site_id": "OCEAN-P",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.8662
+    },
+    {
+      "center_elevation_m": -4662,
+      "direct_neighbor_of_A": false,
+      "face": "F2",
+      "latitude_deg": -48.3408,
+      "live_feeds": [
+        "Argo Floats & Copernicus Marine"
+      ],
+      "longitude_deg": -28.1002,
+      "name": "South Atlantic \u2014 Argentine Basin / South Georgia Approach",
+      "ocean_basin": "South Atlantic Ocean",
+      "quarter": "Q4",
+      "rationale": "Remote sub-Antarctic South Atlantic basin; sparse buoy density.",
+      "scores": {
+        "biome_fidelity": 0.76,
+        "climate_resilience": 0.84,
+        "geoscience_substrate": 0.83,
+        "live_data_telemetry": 0.8,
+        "non_displacement": 0.98,
+        "polycentric_corridor_access": 0.81
+      },
+      "site_id": "OCEAN-F2",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.833
+    },
+    {
+      "center_elevation_m": -3069,
+      "direct_neighbor_of_A": false,
+      "face": "F3",
+      "latitude_deg": -67.3453,
+      "live_feeds": [
+        "SOCCOM Biogeochemical Argo Floats"
+      ],
+      "longitude_deg": 170.7788,
+      "name": "Southern Ocean \u2014 Balleny Islands / Ross Sea Approach",
+      "ocean_basin": "Southern Ocean",
+      "quarter": "Q2",
+      "rationale": "Antarctic sea-ice margin; extreme polar regime suited to a future polar sanctuary rather than tropical biosphere.",
+      "scores": {
+        "biome_fidelity": 0.7,
+        "climate_resilience": 0.8,
+        "geoscience_substrate": 0.85,
+        "live_data_telemetry": 0.78,
+        "non_displacement": 0.99,
+        "polycentric_corridor_access": 0.78
+      },
+      "site_id": "OCEAN-F3",
+      "surface_mode": "surface_and_floor",
+      "weighted_score": 0.813
+    }
+  ],
+  "council_votes": {
+    "CivicDesignAndCraftCouncil": "OCEAN-N3",
+    "ConstitutionalTreatyCouncil": "OCEAN-N3",
+    "DiplomaticFederationCouncil": "OCEAN-N3",
+    "EcologicalCommonsCouncil": "OCEAN-N3",
+    "FederatedDefeaterTribunal": "OCEAN-N3",
+    "IntergenerationalArchiveCouncil": "OCEAN-N3"
+  },
+  "criteria_weights": {
+    "biome_fidelity": 0.2,
+    "climate_resilience": 0.14,
+    "geoscience_substrate": 0.18,
+    "live_data_telemetry": 0.2,
+    "non_displacement": 0.16,
+    "polycentric_corridor_access": 0.12
+  },
+  "guild_endorsements": {
+    "GUILD-01:CivicSystemsArchitects": "OCEAN-N3",
+    "GUILD-02:EcologicalCorridorStewards": "OCEAN-N3",
+    "GUILD-03:ArchivalMemoryCurators": "OCEAN-N3",
+    "GUILD-04:DiplomaticBridgeMediators": "OCEAN-N3",
+    "GUILD-05:CulturalArtsAndPlayStewards": "OCEAN-N3",
+    "GUILD-06:OpenHardwareFabricators": "OCEAN-N3",
+    "GUILD-07:BiosphereTelemetryAnalysts": "OCEAN-N3",
+    "GUILD-08:PolyIntelligenceInterfaceStewards": "OCEAN-N3"
+  },
+  "networkId": "faces-v1/36.5007,-118.4012/r24000000",
+  "ocean_nodes_evaluated": 9,
+  "open_worlds_commit": "f581071dc7c6e5680995c040ff3218c1f4553368",
+  "selected_primary_site": {
+    "center_elevation_m": -3486,
+    "direct_neighbor_of_A": true,
+    "face": "N3",
+    "latitude_deg": -25.9289,
+    "live_feeds": [
+      "NOAA ETOPO 2022 15-arcsec Relief Grid (-3,486 m center bathymetry)",
+      "Open-Meteo Marine API (hourly real-time wave, current, SST at -25.9289S, -106.4677W)",
+      "Argo Autonomous Profiling Float Network & NOAA Coral Reef Watch"
+    ],
+    "longitude_deg": -106.4677,
+    "name": "South Pacific \u2014 East Pacific Rise & Salas y Gomez Ridge",
+    "ocean_basin": "South Central Pacific Ocean",
+    "quarter": "Q2",
+    "rationale": "Direct neighbor of Wayfarer Commons Anchor A (Kern River); sits on the volcanic East Pacific Rise and Salas y Gomez seamount corridor (-3,486 m), uniting warm subtropical surface waters (atoll, beach, jungle, coral reef) with active abyssal hydrothermal vents in one elected district with zero human displacement.",
+    "scores": {
+      "biome_fidelity": 0.99,
+      "climate_resilience": 0.96,
+      "geoscience_substrate": 0.99,
+      "live_data_telemetry": 0.96,
+      "non_displacement": 0.99,
+      "polycentric_corridor_access": 0.98
+    },
+    "site_id": "OCEAN-N3",
+    "surface_mode": "surface_and_floor",
+    "weighted_score": 0.9786
+  },
+  "selected_secondary_coral_relay": {
+    "center_elevation_m": -5665,
+    "direct_neighbor_of_A": true,
+    "face": "N4",
+    "latitude_deg": -5.3636,
+    "live_feeds": [
+      "NOAA TAO/TRITON Equatorial Buoy Array (ENSO, SST, thermocline)",
+      "NOAA Coral Reef Watch & Argo Floats (-5,665 m abyssal plain)"
+    ],
+    "longitude_deg": -169.4793,
+    "name": "Equatorial Central Pacific \u2014 Phoenix Islands Corridor",
+    "ocean_basin": "Equatorial Central Pacific Ocean",
+    "quarter": "Q2",
+    "rationale": "Direct neighbor of A with strong ENSO TAO/TRITON telemetry and deep -5,665 m abyssal floor.",
+    "scores": {
+      "biome_fidelity": 0.93,
+      "climate_resilience": 0.86,
+      "geoscience_substrate": 0.9,
+      "live_data_telemetry": 0.95,
+      "non_displacement": 0.98,
+      "polycentric_corridor_access": 0.95
+    },
+    "site_id": "OCEAN-N4",
+    "surface_mode": "surface_and_floor",
+    "weighted_score": 0.9292
+  },
+  "unanimous_councils": 6,
+  "unanimous_guilds": 8,
+  "unilateral_legislative_power": false,
+  "wayfarer_commons_origin": {
+    "bearing_to_N1_deg": 24,
+    "center_elevation_m": 2228,
+    "district_radius_m": 4828.032,
+    "latitude_deg": 36.5007,
+    "longitude_deg": -118.4012,
+    "networkId": "faces-v1/36.5007,-118.4012/r24000000",
+    "open_ocean_faces": [
+      "N1",
+      "N2",
+      "N3",
+      "N4",
+      "N5",
+      "F2",
+      "F3",
+      "F4",
+      "P"
+    ],
+    "open_worlds_commit": "f581071dc7c6e5680995c040ff3218c1f4553368",
+    "planetary_frame_face": "A",
+    "quarter": "Q1",
+    "region_name": "Kern River high country (Sequoia-Kings Canyon Wilderness, California)",
+    "source_file": "wayfarer/geography/atlas.json",
+    "terrestrial_faces": [
+      "A",
+      "F1",
+      "F5"
+    ],
+    "total_dodecahedral_faces": 12
+  }
+}

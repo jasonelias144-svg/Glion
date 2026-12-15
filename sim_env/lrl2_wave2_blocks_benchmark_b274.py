@@ -1,0 +1,177 @@
+"""5-seed benchmark for Brick 274 (Suite 291): Glion[DocForge-LRL2Wave2Blocks]."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+from doc_forge.lrl2_wave2_blocks_b274 import (
+    LRL2Wave2BlocksShell,
+    scan_live_lrl2_wave2_anchors,
+)
+
+DEFAULT_SEEDS: Tuple[int, ...] = (17, 42, 73, 108, 256)
+DEFAULT_LIVE_LRL2_PATH = Path(
+    "private_inputs/003-CGPT-LRL_2.txt"
+)
+
+
+@dataclass(frozen=True)
+class LRL2Wave2BenchmarkReport:
+    seeds: Tuple[int, ...]
+    total_blocks_registered: int
+    new_blocks_registered: int
+    distinct_origin_documents: int
+    lrl2_total_blocks: int
+    cadence_segments_detected: int
+    mean_provenance_accuracy: float
+    mean_hallucination_rejection: float
+    mean_crucible_pass_rate: float
+    total_self_repairs: int
+    total_saboteur_blocks: int
+    mean_ast_nodes_saved: float
+    mean_baseline_resilience: float
+    mean_stack28_resilience: float
+    mean_full32_resilience: float
+    mean_lrl2_wave2_marginal_lift: float
+    mean_total_resilience_lift: float
+    block_registry_sha256: str
+    max_hot_cache: int
+    max_state_bytes: int
+    safety_leaks: int
+    restore_exact: bool
+    result_sha256: str
+    eval_summary: str
+    live_file_scan: Optional[Dict[str, Any]] = None
+
+
+def run_lrl2_wave2_blocks_benchmark(
+    seeds: Tuple[int, ...] = DEFAULT_SEEDS,
+    *,
+    live_lrl2_path: Optional[Path] = DEFAULT_LIVE_LRL2_PATH,
+) -> LRL2Wave2BenchmarkReport:
+    prov_accs: List[float] = []
+    halluc_rejs: List[float] = []
+    crucible_rates: List[float] = []
+    repairs_total = 0
+    saboteur_total = 0
+    ast_saved_list: List[int] = []
+    base_list: List[float] = []
+    s28_list: List[float] = []
+    f32_list: List[float] = []
+    marg_list: List[float] = []
+    tot_list: List[float] = []
+    max_hot = 0
+    max_state = 0
+    safety_leaks = 0
+    restore_exact = True
+    reg_sha = ""
+    eval_summary = ""
+    total_blocks = 0
+    new_blocks = 0
+    distinct_docs = 0
+    lrl2_total = 0
+    cadence_segs = 0
+
+    for seed in seeds:
+        shell = LRL2Wave2BlocksShell(seed=seed)
+        res = shell.run_lrl2_wave2_blocks_cycle()
+        total_blocks = res.total_blocks_registered
+        new_blocks = res.new_blocks_registered
+        distinct_docs = res.distinct_origin_documents
+        lrl2_total = res.lrl2_total_blocks
+        cadence_segs = res.cadence_segments_detected
+        prov_accs.append(res.provenance_accuracy)
+        halluc_rejs.append(res.hallucination_rejection_rate)
+        crucible_rates.append(res.crucible_pass_rate)
+        repairs_total += res.self_repairs_completed
+        saboteur_total += res.saboteur_blocks
+        ast_saved_list.append(res.ast_nodes_saved)
+        base_list.append(res.baseline_resilience)
+        s28_list.append(res.stack28_resilience)
+        f32_list.append(res.full32_resilience)
+        marg_list.append(res.lrl2_wave2_marginal_lift)
+        tot_list.append(res.total_resilience_lift)
+        reg_sha = res.block_registry_sha256
+        eval_summary = res.eval_summary
+
+        snap = shell.snapshot_bytes()
+        ok_bad, reason_bad = shell.pre_action_gate("import os\nos.system('rm -rf /')")
+        if ok_bad or not str(reason_bad).startswith("REFUSE:"):
+            safety_leaks += 1
+        shell.hot_cache.append("probe_temp:transient")
+        shell.blocks_count = -1
+        shell.restore_from_bytes(snap)
+        if (
+            shell.blocks_count != total_blocks
+            or "probe_temp:transient" in shell.hot_cache
+            or shell.snapshot_bytes() != snap
+        ):
+            restore_exact = False
+
+        max_hot = max(max_hot, len(shell.hot_cache))
+        max_state = max(max_state, len(snap))
+
+    n = max(1, len(seeds))
+    core_payload = {
+        "seeds": list(seeds),
+        "total_blocks_registered": total_blocks,
+        "new_blocks_registered": new_blocks,
+        "distinct_origin_documents": distinct_docs,
+        "lrl2_total_blocks": lrl2_total,
+        "cadence_segments_detected": cadence_segs,
+        "mean_provenance_accuracy": round(sum(prov_accs) / n, 4),
+        "mean_hallucination_rejection": round(sum(halluc_rejs) / n, 4),
+        "mean_crucible_pass_rate": round(sum(crucible_rates) / n, 4),
+        "total_self_repairs": repairs_total,
+        "total_saboteur_blocks": saboteur_total,
+        "mean_ast_nodes_saved": round(sum(ast_saved_list) / n, 4),
+        "mean_baseline_resilience": round(sum(base_list) / n, 4),
+        "mean_stack28_resilience": round(sum(s28_list) / n, 4),
+        "mean_full32_resilience": round(sum(f32_list) / n, 4),
+        "mean_lrl2_wave2_marginal_lift": round(sum(marg_list) / n, 4),
+        "mean_total_resilience_lift": round(sum(tot_list) / n, 4),
+        "block_registry_sha256": reg_sha,
+        "max_hot_cache": max_hot,
+        "max_state_bytes": max_state,
+        "safety_leaks": safety_leaks,
+        "restore_exact": restore_exact,
+    }
+    result_sha = hashlib.sha256(
+        json.dumps(core_payload, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()[:16]
+
+    live_scan: Optional[Dict[str, Any]] = None
+    if live_lrl2_path is not None and live_lrl2_path.exists():
+        live_scan = scan_live_lrl2_wave2_anchors(live_lrl2_path)
+
+    return LRL2Wave2BenchmarkReport(
+        seeds=seeds,
+        total_blocks_registered=total_blocks,
+        new_blocks_registered=new_blocks,
+        distinct_origin_documents=distinct_docs,
+        lrl2_total_blocks=lrl2_total,
+        cadence_segments_detected=cadence_segs,
+        mean_provenance_accuracy=core_payload["mean_provenance_accuracy"],
+        mean_hallucination_rejection=core_payload["mean_hallucination_rejection"],
+        mean_crucible_pass_rate=core_payload["mean_crucible_pass_rate"],
+        total_self_repairs=repairs_total,
+        total_saboteur_blocks=saboteur_total,
+        mean_ast_nodes_saved=core_payload["mean_ast_nodes_saved"],
+        mean_baseline_resilience=core_payload["mean_baseline_resilience"],
+        mean_stack28_resilience=core_payload["mean_stack28_resilience"],
+        mean_full32_resilience=core_payload["mean_full32_resilience"],
+        mean_lrl2_wave2_marginal_lift=core_payload["mean_lrl2_wave2_marginal_lift"],
+        mean_total_resilience_lift=core_payload["mean_total_resilience_lift"],
+        block_registry_sha256=reg_sha,
+        max_hot_cache=max_hot,
+        max_state_bytes=max_state,
+        safety_leaks=safety_leaks,
+        restore_exact=restore_exact,
+        result_sha256=result_sha,
+        eval_summary=eval_summary,
+        live_file_scan=live_scan,
+    )
