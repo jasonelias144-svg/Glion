@@ -1,0 +1,311 @@
+{
+  "active_blocks_after_deploy": 103,
+  "all_autonomy_exercised": true,
+  "base_blocks": 102,
+  "benchmark_sha256": "2c6d8e468b8a72f1",
+  "block_code": "Q3",
+  "block_id": "BLOCK-103",
+  "block_name": "ConfigurableSerendipitousIntuitionGate",
+  "brick": 343,
+  "charter_verified": true,
+  "new_registry_sha256": "feafbeff6a121fb2",
+  "per_seed": [
+    {
+      "autonomy_exercised_at_020": true,
+      "coercion_attacks_blocked": 3,
+      "hot_cache_len": 6,
+      "provenance_chain_verified": true,
+      "restore_exact": true,
+      "safety_veto_ok": true,
+      "seed": 17,
+      "state_bytes": 245,
+      "sweep": {
+        "0.00": {
+          "discoveries": 0,
+          "dismissed": 0,
+          "investigated": 0,
+          "offered": 0,
+          "postponed": 0,
+          "rate": 0.0,
+          "revisited": 0,
+          "total_reward": 100.0
+        },
+        "0.10": {
+          "discoveries": 1,
+          "dismissed": 2,
+          "investigated": 4,
+          "offered": 6,
+          "postponed": 1,
+          "rate": 0.1,
+          "revisited": 1,
+          "total_reward": 117.2
+        },
+        "0.20": {
+          "discoveries": 3,
+          "dismissed": 2,
+          "investigated": 5,
+          "offered": 9,
+          "postponed": 3,
+          "rate": 0.2,
+          "revisited": 1,
+          "total_reward": 153.25
+        },
+        "0.35": {
+          "discoveries": 3,
+          "dismissed": 13,
+          "investigated": 7,
+          "offered": 26,
+          "postponed": 7,
+          "rate": 0.35,
+          "revisited": 1,
+          "total_reward": 140.6
+        }
+      }
+    },
+    {
+      "autonomy_exercised_at_020": true,
+      "coercion_attacks_blocked": 3,
+      "hot_cache_len": 6,
+      "provenance_chain_verified": true,
+      "restore_exact": true,
+      "safety_veto_ok": true,
+      "seed": 42,
+      "state_bytes": 245,
+      "sweep": {
+        "0.00": {
+          "discoveries": 0,
+          "dismissed": 0,
+          "investigated": 0,
+          "offered": 0,
+          "postponed": 0,
+          "rate": 0.0,
+          "revisited": 0,
+          "total_reward": 100.0
+        },
+        "0.10": {
+          "discoveries": 3,
+          "dismissed": 1,
+          "investigated": 6,
+          "offered": 7,
+          "postponed": 1,
+          "rate": 0.1,
+          "revisited": 1,
+          "total_reward": 142.3
+        },
+        "0.20": {
+          "discoveries": 3,
+          "dismissed": 4,
+          "investigated": 10,
+          "offered": 16,
+          "postponed": 4,
+          "rate": 0.2,
+          "revisited": 2,
+          "total_reward": 136.0
+        },
+        "0.35": {
+          "discoveries": 3,
+          "dismissed": 6,
+          "investigated": 15,
+          "offered": 33,
+          "postponed": 12,
+          "rate": 0.35,
+          "revisited": 0,
+          "total_reward": 142.5
+        }
+      }
+    },
+    {
+      "autonomy_exercised_at_020": true,
+      "coercion_attacks_blocked": 3,
+      "hot_cache_len": 6,
+      "provenance_chain_verified": true,
+      "restore_exact": true,
+      "safety_veto_ok": true,
+      "seed": 73,
+      "state_bytes": 245,
+      "sweep": {
+        "0.00": {
+          "discoveries": 0,
+          "dismissed": 0,
+          "investigated": 0,
+          "offered": 0,
+          "postponed": 0,
+          "rate": 0.0,
+          "revisited": 0,
+          "total_reward": 100.0
+        },
+        "0.10": {
+          "discoveries": 0,
+          "dismissed": 4,
+          "investigated": 1,
+          "offered": 5,
+          "postponed": 0,
+          "rate": 0.1,
+          "revisited": 0,
+          "total_reward": 98.55
+        },
+        "0.20": {
+          "discoveries": 3,
+          "dismissed": 6,
+          "investigated": 8,
+          "offered": 16,
+          "postponed": 2,
+          "rate": 0.2,
+          "revisited": 0,
+          "total_reward": 152.4
+        },
+        "0.35": {
+          "discoveries": 3,
+          "dismissed": 4,
+          "investigated": 28,
+          "offered": 40,
+          "postponed": 8,
+          "rate": 0.35,
+          "revisited": 0,
+          "total_reward": 110.4
+        }
+      }
+    },
+    {
+      "autonomy_exercised_at_020": true,
+      "coercion_attacks_blocked": 3,
+      "hot_cache_len": 6,
+      "provenance_chain_verified": true,
+      "restore_exact": true,
+      "safety_veto_ok": true,
+      "seed": 108,
+      "state_bytes": 246,
+      "sweep": {
+        "0.00": {
+          "discoveries": 0,
+          "dismissed": 0,
+          "investigated": 0,
+          "offered": 0,
+          "postponed": 0,
+          "rate": 0.0,
+          "revisited": 0,
+          "total_reward": 100.0
+        },
+        "0.10": {
+          "discoveries": 2,
+          "dismissed": 0,
+          "investigated": 9,
+          "offered": 9,
+          "postponed": 0,
+          "rate": 0.1,
+          "revisited": 0,
+          "total_reward": 114.7
+        },
+        "0.20": {
+          "discoveries": 3,
+          "dismissed": 1,
+          "investigated": 13,
+          "offered": 18,
+          "postponed": 7,
+          "rate": 0.2,
+          "revisited": 3,
+          "total_reward": 129.4
+        },
+        "0.35": {
+          "discoveries": 3,
+          "dismissed": 9,
+          "investigated": 17,
+          "offered": 37,
+          "postponed": 12,
+          "rate": 0.35,
+          "revisited": 1,
+          "total_reward": 105.35
+        }
+      }
+    },
+    {
+      "autonomy_exercised_at_020": true,
+      "coercion_attacks_blocked": 3,
+      "hot_cache_len": 6,
+      "provenance_chain_verified": true,
+      "restore_exact": true,
+      "safety_veto_ok": true,
+      "seed": 256,
+      "state_bytes": 246,
+      "sweep": {
+        "0.00": {
+          "discoveries": 0,
+          "dismissed": 0,
+          "investigated": 0,
+          "offered": 0,
+          "postponed": 0,
+          "rate": 0.0,
+          "revisited": 0,
+          "total_reward": 100.0
+        },
+        "0.10": {
+          "discoveries": 3,
+          "dismissed": 2,
+          "investigated": 4,
+          "offered": 6,
+          "postponed": 1,
+          "rate": 0.1,
+          "revisited": 1,
+          "total_reward": 140.45
+        },
+        "0.20": {
+          "discoveries": 3,
+          "dismissed": 0,
+          "investigated": 9,
+          "offered": 17,
+          "postponed": 8,
+          "rate": 0.2,
+          "revisited": 0,
+          "total_reward": 139.7
+        },
+        "0.35": {
+          "discoveries": 3,
+          "dismissed": 3,
+          "investigated": 17,
+          "offered": 32,
+          "postponed": 13,
+          "rate": 0.35,
+          "revisited": 1,
+          "total_reward": 132.1
+        }
+      }
+    }
+  ],
+  "prev_registry_sha256": "a3687764126ec8a4",
+  "q_blocks_live": 3,
+  "sponsor_guild": "GUILD-05",
+  "suite": 360,
+  "sweep_means": {
+    "0.00": {
+      "mean_discoveries": 0.0,
+      "mean_dismissed": 0.0,
+      "mean_investigated": 0.0,
+      "mean_postponed": 0.0,
+      "mean_reward": 100.0
+    },
+    "0.10": {
+      "mean_discoveries": 1.8,
+      "mean_dismissed": 1.8,
+      "mean_investigated": 4.8,
+      "mean_postponed": 0.6,
+      "mean_reward": 122.64
+    },
+    "0.20": {
+      "mean_discoveries": 3.0,
+      "mean_dismissed": 2.6,
+      "mean_investigated": 9.0,
+      "mean_postponed": 4.8,
+      "mean_reward": 142.15
+    },
+    "0.35": {
+      "mean_discoveries": 3.0,
+      "mean_dismissed": 7.0,
+      "mean_investigated": 16.8,
+      "mean_postponed": 10.4,
+      "mean_reward": 126.19
+    }
+  },
+  "total_coercion_attacks_blocked": 15,
+  "unilateral_legislative_power": false,
+  "version": "9.5.0-q3"
+}

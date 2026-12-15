@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "glion"
+version = "9.5.0"
+description = "Glion research simulator for adaptive networks, shared worlds and learning experiments"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "CC0-1.0"}
+dependencies = []
+
+[project.scripts]
+glion-arena = "sim_env.cli_runner:main"
+chem-lang-arena = "sim_env.cli_runner:main"
+
+[tool.setuptools.packages.find]
+include = ["chem_lang*", "unified_glial*", "neurogenesis*", "fractal_chem*", "sim_env*", "inner_theater*", "sensory_io*", "model_avatar*", "self_improve*", "geometry_world*", "community_forge*", "doc_forge*"]

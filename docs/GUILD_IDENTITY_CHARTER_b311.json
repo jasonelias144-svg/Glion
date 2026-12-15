@@ -1,0 +1,14 @@
+{
+  "ballots_cast": 18,
+  "chosen_guild_name": "Civic Systems Architects",
+  "convocation_sha256": "5ebf5004148a8993",
+  "former_name": "Coding Gyms",
+  "rationale": "We no longer merely train; we architect, verify, and steward multi-century constitutional infrastructure ratified by the 6 councils, while retaining Coding Gyms as our apprentice sparring and adversarial red-team chambers.",
+  "sparring_division_retained": "Coding Gyms (Apprentice Sparring & Red-Team Chambers)",
+  "tally": {
+    "Civic Systems Architects": 11,
+    "Coding Engineers": 4,
+    "Coding Gyms": 1,
+    "Forgewrights of the Commons": 2
+  }
+}

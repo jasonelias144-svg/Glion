@@ -1,0 +1,74 @@
+{
+  "brick": 322,
+  "cycle": 5,
+  "governance_principle": "All 8 Specialist Guilds advise, envision, invent, red-team, and build; all 6 Councils + 15 Regions + 3 Peer Federations retain exclusive unanimous-consent ratification authority.",
+  "guilds": [
+    {
+      "council_partnership": "Translates unanimously ratified Council Charters into verified, reversible runtime Blocks",
+      "domain": "Multi-century constitutional engineering, live Block synthesis, and Coding Gyms red-team verification",
+      "guild_id": "GUILD-01",
+      "name": "Civic Systems Architects",
+      "status": "existing_b312",
+      "unilateral_legislative_power": false
+    },
+    {
+      "council_partnership": "Supplies multi-century ecological forecasts and early-lead buffer designs to all 6 Councils",
+      "domain": "Ocean-atmosphere tipping telemetry, coastal resilience, and inter-region ecological corridor rewilding",
+      "guild_id": "GUILD-02",
+      "name": "Biosphere & Climate Stewards",
+      "status": "existing_b312",
+      "unilateral_legislative_power": false
+    },
+    {
+      "council_partnership": "Audits reserve floors and supply-chain resilience for the Commons Treasury Council",
+      "domain": "Counter-cyclical supply buffering, CorrectiveReserve solvency modeling, and crisis mutual-aid routing",
+      "guild_id": "GUILD-03",
+      "name": "Commons Economists & Logistics Navigators",
+      "status": "existing_b312",
+      "unilateral_legislative_power": false
+    },
+    {
+      "council_partnership": "Guards cryptographic provenance and cross-federation treaty clarity for the Defeater Tribunal",
+      "domain": "Deep-time substrate-agnostic archival custody, semantic Rosetta fidelity, and dialect pluralism",
+      "guild_id": "GUILD-04",
+      "name": "Epistemic Archivists & Cultural Translators",
+      "status": "existing_b312",
+      "unilateral_legislative_power": false
+    },
+    {
+      "council_partnership": "Safeguards uncaptured deliberation, minority rights, and Eternity Clause compliance across generations",
+      "domain": "Deliberation rotation & anti-fatigue facilitation, equitable frontier onboarding, and living-consent audits",
+      "guild_id": "GUILD-05",
+      "name": "Civic Mediators & Constitutional Ethicists",
+      "status": "existing_b312",
+      "unilateral_legislative_power": false
+    },
+    {
+      "council_partnership": "Co-designs repairable civic infrastructure and spatial sanctuaries under MaintenanceDebt <= 5% limits",
+      "domain": "Long-horizon civic spatial architecture, regenerative urbanism, bridges, observatories, and pluralistic world-envisioning",
+      "guild_id": "GUILD-06",
+      "name": "Civilization Designers & World-Visionaries",
+      "status": "chartered_b322",
+      "unilateral_legislative_power": false
+    },
+    {
+      "council_partnership": "Subjects every invention to Loop Object Feedback Horizon (H_F >= D_E) and Bayesian precommitted safety gates",
+      "domain": "In-world first-principles technology invention, avatar manipulation/build actuators, and open-hardware fabrication",
+      "guild_id": "GUILD-07",
+      "name": "Open-Commons Inventors & Embodied Fabricators",
+      "status": "chartered_b322",
+      "unilateral_legislative_power": false
+    },
+    {
+      "council_partnership": "Partners with Biosphere Stewards and all 6 Councils to ensure zero invasive collapse and reversible co-creation",
+      "domain": "Symbiotic new species design, trophic niche-compatibility audits, and multi-generational carrying-capacity stewardship",
+      "guild_id": "GUILD-08",
+      "name": "Biogenetic & Ecological Co-Creators",
+      "status": "chartered_b322",
+      "unilateral_legislative_power": false
+    }
+  ],
+  "new_guilds_chartered": 3,
+  "prior_guilds_count": 5,
+  "specialist_guilds_count": 8
+}

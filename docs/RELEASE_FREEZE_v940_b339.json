@@ -1,0 +1,36 @@
+{
+  "active_blocks": 100,
+  "block_series_live": {
+    "j": 4,
+    "k": 4,
+    "l": 4,
+    "m": 4,
+    "n": 4,
+    "o": 4,
+    "p": 4
+  },
+  "brick": 339,
+  "final_registry_sha256": "159395feaa956130",
+  "freeze_sha256": "e48a27d8006d5300",
+  "networkId": "faces-v1/36.5007,-118.4012/r24000000",
+  "prev_freeze_sha256": "d9fe436818dc7d63",
+  "primary_ocean_node": "N3",
+  "relay_ocean_node": "N4",
+  "repo_counts": {
+    "py_files": 1189,
+    "test_modules": 349,
+    "verifiers": 356
+  },
+  "specialist_guilds_active": 8,
+  "suite": 356,
+  "suite_benchmarks": {
+    "S351_B334": "45e447134f6430e5",
+    "S352_B335": "1263b28d64c2a19c",
+    "S353_B336": "d2480960c0d33099",
+    "S354_B337": "a4dc94862c42abe8",
+    "S355_B338": "554310afc296e88c"
+  },
+  "unilateral_legislative_power": false,
+  "unit_tests_run": 11,
+  "version": "9.4.0"
+}

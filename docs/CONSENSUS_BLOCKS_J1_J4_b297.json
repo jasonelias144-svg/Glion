@@ -1,0 +1,107 @@
+{
+  "base_registry_blocks": 72,
+  "base_registry_sha256": "9403188100775c3a",
+  "brick": 297,
+  "epochs_stress_tested": 50,
+  "genesis_tip_sha256": "d9f98a411494dea2",
+  "participating_councils": [
+    "ConstitutionalTreatyCouncil",
+    "FederatedDefeaterTribunal",
+    "CommonsTreasuryCouncil",
+    "AdversarialCoalitionVetoCouncil",
+    "FederationAdmissionCharterCouncil",
+    "InterFederationTreatyMeshCouncil"
+  ],
+  "peer_federations": 3,
+  "ratified_consensus_blocks": [
+    {
+      "archipelago_scope": "All 15 Wayfarer Archipelago regions + 3 peer federation relay ports",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-073",
+      "blueprint_sha256": "04dd4a4517ecac09",
+      "chambers_concurring": 5,
+      "code": "J1_AdaptiveThermalCommonsGrid",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/archipelago_thermal_commons_grid_j1.py + 5-seed verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Auto-routes surplus renewable/thermal load across regions while holding every region's CorrectiveReserve >= 25%",
+      "peer_federations_endorsing": 3,
+      "title": "Adaptive Cross-Region Thermal & Energy Commons Grid",
+      "triggering_stressor": "Periodic 7-epoch climate/energy shocks observed across 50-epoch horizon"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago regions (5 disjoint chambers) + 3 peer federation mirrors",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-074",
+      "blueprint_sha256": "66ad66c93c6d9639",
+      "chambers_concurring": 5,
+      "code": "J2_DistributedSporeSeedVault",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/archipelago_spore_vault_j2.py + 5-seed verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Maintains 3x disjoint cryptographic spore/knowledge mirrors with zero single-region failure points",
+      "peer_federations_endorsing": 3,
+      "title": "Tri-Redundant Ecological & Epistemic Spore Vault",
+      "triggering_stressor": "Generational turnover & regional shock memory loss every 10 epochs"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago regions + Federated Defeater Tribunal intake",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-075",
+      "blueprint_sha256": "9f976b104b9f1a69",
+      "chambers_concurring": 5,
+      "code": "J3_EarlyDriftDefeaterRadar",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/archipelago_drift_radar_j3.py + 5-seed verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Detects calibration/incentive drift >= 3 epochs early and opens non-punitive Defeater Tribunal reviews",
+      "peer_federations_endorsing": 3,
+      "title": "Pre-Crisis Epistemic & Institutional Drift Radar",
+      "triggering_stressor": "Subtle 11-epoch epistemic calibration drift before threshold breach"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago regions across 5+ generational cohorts",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-076",
+      "blueprint_sha256": "d9f98a411494dea2",
+      "chambers_concurring": 5,
+      "code": "J4_IntergenerationalCraftGuilds",
+      "coding_gym_deliverable": "Coding Gym Module: sim_env/archipelago_craft_guilds_j4.py + 5-seed verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Voluntary cross-region apprenticeship with decaying scaffolding and zero elitist lock-in",
+      "peer_federations_endorsing": 3,
+      "title": "Archipelago-Wide Cross-Region Apprenticeship & Craft Guilds",
+      "triggering_stressor": "Skill bottlenecks and mentorship decay across generational handoffs"
+    }
+  ],
+  "regions_covered": 15
+}

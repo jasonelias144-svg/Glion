@@ -1,0 +1,56 @@
+{
+  "freeze": {
+    "active_blocks": 104,
+    "brick": 345,
+    "chain": [
+      {
+        "bench_sha": "fc2a21fa76a600a5",
+        "block_id": "BLOCK-101",
+        "new_sha": "fcc9ccaabb09afa3",
+        "ok": true,
+        "prev_sha": "159395feaa956130"
+      },
+      {
+        "bench_sha": "aaa50dfa2cc17e63",
+        "block_id": "BLOCK-102",
+        "new_sha": "a3687764126ec8a4",
+        "ok": true,
+        "prev_sha": "fcc9ccaabb09afa3"
+      },
+      {
+        "bench_sha": "2c6d8e468b8a72f1",
+        "block_id": "BLOCK-103",
+        "new_sha": "feafbeff6a121fb2",
+        "ok": true,
+        "prev_sha": "a3687764126ec8a4"
+      },
+      {
+        "bench_sha": "996496fa0a76740b",
+        "block_id": "BLOCK-104",
+        "new_sha": "708e3d3bf68167c4",
+        "ok": true,
+        "prev_sha": "feafbeff6a121fb2"
+      }
+    ],
+    "counts": {
+      "python_files": 1820,
+      "test_modules": 354,
+      "verifiers": 362
+    },
+    "final_registry_sha256": "708e3d3bf68167c4",
+    "freeze_sha256": "e489a0d17c1cac67",
+    "prev_freeze_sha256": "e48a27d8006d5300",
+    "series_live": "j/k/l/m/n/o/p/q = 4/4 (32/32)",
+    "suite": 362,
+    "version": "9.5.0"
+  },
+  "gates": {
+    "G1_pyproject_v950_zero_deps": true,
+    "G2_all_5_cycle8_verifiers_pass": true,
+    "G3_all_16_cycle8_unit_tests_pass": true,
+    "G4_registry_chain_100_to_104_intact": true,
+    "G5_gift_for_a_stranger_present_and_clean": true,
+    "G6_cycle8_docs_and_sqlite_dbs_present": true,
+    "G7_freeze_chain_sealed": true
+  }
+}

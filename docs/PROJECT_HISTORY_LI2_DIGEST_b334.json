@@ -1,0 +1,80 @@
+{
+  "bytes": 2118982,
+  "lines": 112773,
+  "pillars": [
+    {
+      "id": "LI2-P1",
+      "invariants": [
+        "SameArchitecture != SameSocialPattern",
+        "DesignedAffordance != RealizedSocialRelation",
+        "FormalAccess != EffectiveAccess",
+        "SubstrateParticipatesInCausality",
+        "Trigger != CausalHistory",
+        "Recharge-Withdrawal Audit"
+      ],
+      "title": "Cross-Domain Reality Lenses (Sociology, Genetics, Dewey, Geoscience)"
+    },
+    {
+      "id": "LI2-P2",
+      "invariants": [
+        "Safety (Regenerative Safety)",
+        "Accessibility (Multisensory Isomorphism & Accessibility Under Load)",
+        "Standing",
+        "Technological Evolvability",
+        "Plural-Intelligence Readiness",
+        "Pattern_t + Implementation_t + ObservedConsequences_t + Inquiry_t -> Pattern_{t+1}"
+      ],
+      "title": "Five Constitutional Meta-Patterns & Runtime Pattern Learning"
+    },
+    {
+      "id": "LI2-P3",
+      "invariants": [
+        "Unity != Unison",
+        "Coherence Through Structured Nonsynchrony",
+        "Shared Field != Shared Clock",
+        "Fast Intelligence != Right to Set the Tempo",
+        "Temporal Sovereignty & Protected Rest",
+        "Visible Synchronization Labor & Migrating Lead"
+      ],
+      "title": "Polyphonic-Polyrhythmic Coordination (Bach + Olatunji)"
+    },
+    {
+      "id": "LI2-P4",
+      "invariants": [
+        "Poly-Intelligence Counterpoint (Human + Synthetic + Ecological + Future)",
+        "Interface Control approx Partial Control of Relation",
+        "Personal Interface Sovereignty",
+        "Reachability from Failure State",
+        "Vector-Valued Selective Permeability",
+        "Interface Existence != Interface Capacity != Interface Content"
+      ],
+      "title": "Poly-Intelligence Society & Relational Interface Science"
+    },
+    {
+      "id": "LI2-P5",
+      "invariants": [
+        "Centered / Polycentric / Acentric Regime Typing",
+        "CenterUnder(X, RelationType, Scale, Frame, Time)",
+        "Coherence != Centeredness",
+        "Difference != Threat; Recognition != Rejection",
+        "Tolerance != Blindness; Protection != Maximum Defense",
+        "X < ThatWhichCanStillCorrect(X)"
+      ],
+      "title": "Astrophysics Center-Regime Typing & Immune-System Discrimination"
+    },
+    {
+      "id": "LI2-P6",
+      "invariants": [
+        "LGS = (E, Gamma, T, U, J, F)",
+        "Gamma != C (Composition Grammar vs. Construction System)",
+        "PreferDerivation > NewPrimitive",
+        "Shared-Carrier Composition with Mode Multiplexing (Same Carrier != Same Consent Regime)",
+        "Emergence / Coupling / Dormancy Compatibility Audits",
+        "Geometry = Relations + Transformation + Invariants"
+      ],
+      "title": "Pattern Composition Grammar, Carnap Construction & Geometry Invariants"
+    }
+  ],
+  "sha256": "1b8842b49364604d6373c11930b632dcfc45c6ec314dbe52f59ba5dcd43421b9",
+  "source_file": "004-CGPT-LI_2.txt"
+}

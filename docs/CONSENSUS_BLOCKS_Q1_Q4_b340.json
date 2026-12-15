@@ -1,0 +1,42 @@
+{
+  "base_active_blocks": 100,
+  "built_in_brick": 340,
+  "cycle": 8,
+  "prev_freeze_sha256": "e48a27d8006d5300",
+  "prev_registry_sha256": "159395feaa956130",
+  "ratified_blocks": [
+    {
+      "block_id": "BLOCK-101",
+      "code": "Q1",
+      "goal": "Tag every runtime decision across Codex's 6 provenance classes and surface architectural limits.",
+      "name": "DecisionProvenanceAndHonestLimitationLedger",
+      "sponsor_guild": "GUILD-07",
+      "unilateral_legislative_power": false
+    },
+    {
+      "block_id": "BLOCK-102",
+      "code": "Q2",
+      "goal": "Measure L1_STORED, L2_RETRIEVED, L3_APPLIED_UNFAMILIAR, and L4_GENERALIZED_CAPABILITY via SQLite3.",
+      "name": "StrangersLessonFourLevelTransferProtocol",
+      "sponsor_guild": "GUILD-06",
+      "unilateral_legislative_power": false
+    },
+    {
+      "block_id": "BLOCK-103",
+      "code": "Q3",
+      "goal": "Allow configurable off-purpose intuition cues with full inhabitant autonomy (investigate/postpone/dismiss).",
+      "name": "ConfigurableSerendipitousIntuitionGate",
+      "sponsor_guild": "GUILD-05",
+      "unilateral_legislative_power": false
+    },
+    {
+      "block_id": "BLOCK-104",
+      "code": "Q4",
+      "goal": "Use the Crystal Cave design from Bricks 256-257 to let residents discover effects of choices made in other worlds.",
+      "name": "CrossWorldCrystalResonanceDiscoveryBridge",
+      "sponsor_guild": "GUILD-04",
+      "unilateral_legislative_power": false
+    }
+  ],
+  "version": "9.5.0"
+}

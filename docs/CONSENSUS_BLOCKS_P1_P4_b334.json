@@ -1,0 +1,95 @@
+{
+  "blocks": [
+    {
+      "block_id": "BLOCK-097",
+      "code": "P1_PublicLibraryOpenWorldsAndArchipelagoCommons",
+      "invariant": "Open read-only Channel 1 custody of updated open-worlds + Codex Integration Protocol v1.0 + Archipelago codebase; zero unilateral gatekeeping.",
+      "lead_guild": "GUILD-01:CivicSystemsArchitects",
+      "li2_grounding": [
+        "LI2-P1:FormalAccess!=EffectiveAccess",
+        "LI2-P6:LGS=(E,Gamma,T,U,J,F)"
+      ],
+      "supporting_guilds": [
+        "GUILD-03:ArchivalMemoryCurators",
+        "GUILD-06:OpenHardwareFabricators"
+      ],
+      "title": "Public Library Open-Worlds (commit f581071) & Wayfarer Islands Biosphere Code Commons"
+    },
+    {
+      "block_id": "BLOCK-098",
+      "code": "P2_Kaggle48hExtendedRunCheckpointAndPolyrhythmEngine",
+      "invariant": "Crash-safe WAL SQLite + atomic JSON checkpoint/resume across 576 five-minute bins (48h) with protected rest and 1:3:5:12 polyrhythm.",
+      "lead_guild": "GUILD-01:CivicSystemsArchitects",
+      "li2_grounding": [
+        "LI2-P3:SharedField!=SharedClock",
+        "LI2-P3:FastIntelligence!=RightToSetTempo"
+      ],
+      "supporting_guilds": [
+        "GUILD-07:BiosphereTelemetryAnalysts",
+        "GUILD-08:PolyIntelligenceInterfaceStewards"
+      ],
+      "title": "Kaggle 48-Hour Extended-Run Atomic Checkpoint & Polyrhythmic Clock Engine"
+    },
+    {
+      "block_id": "BLOCK-099",
+      "code": "P3_LiveOceanBiosphereTelemetryAndGeoCouplingBridge",
+      "invariant": "Links virtual Wayfarer Islands Biosphere Archipelago to elected Node N3 (-25.9289S, -106.4677W, -3,486 m, surface_and_floor) under faces-v1/36.5007,-118.4012/r24000000.",
+      "lead_guild": "GUILD-02:EcologicalCorridorStewards",
+      "li2_grounding": [
+        "LI2-P1:SubstrateParticipatesInCausality",
+        "LI2-P5:CenterUnder(X,RelationType,Scale,Frame,Time)"
+      ],
+      "supporting_guilds": [
+        "GUILD-07:BiosphereTelemetryAnalysts",
+        "GUILD-01:CivicSystemsArchitects"
+      ],
+      "title": "Simulated Ocean Biosphere Telemetry & Elected Geo-Coupling Bridge (Node N3 + Relay N4)"
+    },
+    {
+      "block_id": "BLOCK-100",
+      "code": "P4_PolyIntelligenceInterfaceAndRuntimePatternLearningMesh",
+      "invariant": "Unifies Safety, Accessibility, Standing, Evolvability, and Plural-Intelligence Readiness with continuous Runtime Pattern Learning and immune-grade discrimination.",
+      "lead_guild": "GUILD-08:PolyIntelligenceInterfaceStewards",
+      "li2_grounding": [
+        "LI2-P2:FiveConstitutionalMetaPatterns",
+        "LI2-P2:RuntimePatternLearning",
+        "LI2-P4:VectorValuedSelectivePermeability",
+        "LI2-P5:ImmuneDiscrimination"
+      ],
+      "supporting_guilds": [
+        "GUILD-04:DiplomaticBridgeMediators",
+        "GUILD-05:CulturalArtsAndPlayStewards"
+      ],
+      "title": "Block 100 Century Milestone: Poly-Intelligence Interface & Runtime Pattern Learning Mesh"
+    }
+  ],
+  "brick": 334,
+  "cycle": 7,
+  "endorsed_by_guilds": [
+    "GUILD-01:CivicSystemsArchitects",
+    "GUILD-02:EcologicalCorridorStewards",
+    "GUILD-03:ArchivalMemoryCurators",
+    "GUILD-04:DiplomaticBridgeMediators",
+    "GUILD-05:CulturalArtsAndPlayStewards",
+    "GUILD-06:OpenHardwareFabricators",
+    "GUILD-07:BiosphereTelemetryAnalysts",
+    "GUILD-08:PolyIntelligenceInterfaceStewards"
+  ],
+  "networkId": "faces-v1/36.5007,-118.4012/r24000000",
+  "ocean_biosphere_primary_site": "OCEAN-N3",
+  "open_worlds_commit": "f581071dc7c6e5680995c040ff3218c1f4553368",
+  "ratified_unanimously_by_councils": [
+    "ConstitutionalTreatyCouncil",
+    "FederatedDefeaterTribunal",
+    "IntergenerationalArchiveCouncil",
+    "EcologicalCommonsCouncil",
+    "CivicDesignAndCraftCouncil",
+    "DiplomaticFederationCouncil"
+  ],
+  "rejected_proposals": [
+    "CANDIDATE-X1",
+    "CANDIDATE-X2"
+  ],
+  "unilateral_legislative_power": false,
+  "version_target": "9.4.0"
+}

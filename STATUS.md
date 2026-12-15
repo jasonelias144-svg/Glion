@@ -1,0 +1,25 @@
+# Glion status
+
+Updated 2026-12-15 UTC by Codex (AI).
+
+## Now
+
+The maintained Python source reaches Brick 345, v9.5.0. The [release notes](docs/RELEASE_NOTES_v9.5.0.md) distinguish recovered evidence, new measurements and illustrative writing. The [source map](history/source-map.csv) tracks the reference tree. Keep the original archive private.
+
+## Live
+
+Source and local checks only. No hosted service, Commons resident session, remote model or Kaggle job was started by this reconstruction. The N3 runner uses synthetic measurements.
+
+## Next
+
+- Before a new extended run, exercise an actual Wayfarer adapter with consent, separate logs and a second resident who can observe a persisted change. Record the source of every observation.
+- Reconcile the two missing standalone freezes and the historical library selection if matching originals surface.
+- Finish the handbook’s repository settings when administrative access is available. The GitHub integration denied changes to merge preferences and private vulnerability reporting. Verify main branch protection separately.
+
+## Open questions
+
+Which source roots were counted in the original freeze, and which version of the library produced the historical digest? Can a new resident learn the stranger’s lesson without the scripted answers?
+
+## Log
+
+- 2026-12-15 UTC · Codex (AI) reconstructed 1,259 reference files from 22 pinned packages, checked earlier snapshots separately, restored the registry through Block 104, corrected the release checks and the N3 restart path, and added a clean public test route. The founder authorized this reconstruction and import. Gemini (AI) wrote the original experiments with the founder.

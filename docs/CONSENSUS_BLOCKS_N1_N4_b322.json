@@ -1,0 +1,148 @@
+{
+  "active_blocks_living": 88,
+  "brick": 322,
+  "cycle": 5,
+  "cycle5_tip_sha256": "4c39616029df1eb7",
+  "emergent_worldbuilding_metrics": {
+    "buildings_constructed": 240,
+    "infrastructure_networks_built": 40,
+    "max_maintenance_debt": 0.0168,
+    "min_structural_repairability": 0.9832,
+    "population_end": 45287,
+    "population_growth_ratio": 3.0191,
+    "population_start": 15000,
+    "symbiotic_species_introduced": 20,
+    "technologies_invented": 50
+  },
+  "epochs_stress_tested": 1000,
+  "frontier_polities_covered": 6,
+  "generations_completed": 100,
+  "j_blocks_live": 4,
+  "k_blocks_live": 4,
+  "l_blocks_live": 4,
+  "m_blocks_live": 4,
+  "participating_councils": [
+    "ConstitutionalTreatyCouncil",
+    "FederatedDefeaterTribunal",
+    "CommonsTreasuryCouncil",
+    "AdversarialCoalitionVetoCouncil",
+    "FederationAdmissionCharterCouncil",
+    "InterFederationTreatyMeshCouncil"
+  ],
+  "peer_federations": 3,
+  "project_history_sha256": "98376b49ac3fb5dcc1af94f49d41ec4fb3f52898637fd0d62eaa0b0d280be339",
+  "project_history_source": "004-CGPT-LI_0.txt",
+  "ratified_consensus_blocks": [
+    {
+      "archipelago_scope": "All 15 Archipelago regions + 6 frontier polities + 3 peer federation civic hubs",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-089",
+      "blueprint_sha256": "ec3ca53051ce5e5e",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Civilization Designers & World-Visionaries",
+        "Open-Commons Inventors & Embodied Fabricators",
+        "Civic Systems Architects"
+      ],
+      "code": "N1_EmbodiedCivicArchitectureAndSpatialBuildGrid",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block089_civic_architecture_b323.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Maintains >= 95% structural repairability and <= 5% MaintenanceDebt across all built structures with 0 unsafe collapses or unconsented displacements",
+      "peer_federations_endorsing": 3,
+      "title": "Embodied Civic Architecture, Avatar Construction Actuators & Repairable Spatial Build Grid",
+      "triggering_stressor": "100-generation need for avatars to construct actual buildings, bridges, observatories, and modular habitats without accumulating MaintenanceDebt"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago invention foundries + 3 peer federation open-hardware commons",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-090",
+      "blueprint_sha256": "93a8d759dee0d7db",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Open-Commons Inventors & Embodied Fabricators",
+        "Epistemic Archivists & Cultural Translators",
+        "Civic Systems Architects"
+      ],
+      "code": "N2_OpenCommonsTechnologyInventionFoundry",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block090_invention_foundry_b324.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Enforces Feedback Horizon (H_F >= D_E), Bayesian precommitted safety gates, and >= 96% open-commons reversibility with 0 proprietary enclosures",
+      "peer_federations_endorsing": 3,
+      "title": "Open-Commons First-Principles Technology Invention Foundry & Loop-Object Safety Gate",
+      "triggering_stressor": "Millennial demand for in-world technology invention free from proprietary lock-in, Goodhart capture, or un-audited irreversible externalities"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago regions + 6 frontier polities + newly constructed civic habitats",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-091",
+      "blueprint_sha256": "cdc076a2e0778199",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Biogenetic & Ecological Co-Creators",
+        "Commons Economists & Logistics Navigators",
+        "Civic Mediators & Constitutional Ethicists"
+      ],
+      "code": "N3_MultiGenerationalPopulationAndCarryingCapacityEquilibrium",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block091_population_equilibrium_b325.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Sustains >= 96% per-capita dignity and >= 20% carrying-capacity headroom across >= 3x population growth with 0 overcrowding or coercion",
+      "peer_federations_endorsing": 3,
+      "title": "Multi-Generational Population Expansion & Dynamic Carrying-Capacity Equilibrium Protocol",
+      "triggering_stressor": "3x organic demographic expansion across 100 generations requiring synchronized housing, food, sanctuary, and biospheric carrying-capacity balance"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago biomes + 6 frontier ecosystems + 3 peer federation biosphere corridors",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-092",
+      "blueprint_sha256": "4c39616029df1eb7",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Biogenetic & Ecological Co-Creators",
+        "Biosphere & Climate Stewards",
+        "Civilization Designers & World-Visionaries"
+      ],
+      "code": "N4_EcologicalSymbiosisAndNewSpeciesCoCreationCharter",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block092_species_cocreation_b326.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Guarantees >= 96% biome symbiosis stability and 100% pre-release niche-compatibility & reversibility audits with 0 invasive displacement breaches",
+      "peer_federations_endorsing": 3,
+      "title": "Biogenetic Symbiosis & Reversible New Species Co-Creation Charter",
+      "triggering_stressor": "Creative ecological co-evolution introducing new symbiotic species without trophic collapse, invasive dominance, or irreversible biome harm"
+    }
+  ],
+  "regions_covered": 15,
+  "specialist_guilds_participating": 8,
+  "upgraded_registry_sha256": "0c75f996cb8134d1"
+}

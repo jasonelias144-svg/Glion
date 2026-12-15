@@ -1,0 +1,130 @@
+{
+  "active_blocks_living": 84,
+  "brick": 316,
+  "cycle": 4,
+  "cycle4_tip_sha256": "48c38df90310c01c",
+  "epochs_stress_tested": 400,
+  "generations_completed": 40,
+  "j_blocks_live": 4,
+  "k_blocks_live": 4,
+  "l_blocks_live": 4,
+  "participating_councils": [
+    "ConstitutionalTreatyCouncil",
+    "FederatedDefeaterTribunal",
+    "CommonsTreasuryCouncil",
+    "AdversarialCoalitionVetoCouncil",
+    "FederationAdmissionCharterCouncil",
+    "InterFederationTreatyMeshCouncil"
+  ],
+  "peer_federations": 3,
+  "ratified_consensus_blocks": [
+    {
+      "archipelago_scope": "All 15 Archipelago research stations + 3 peer federation open observatories",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-085",
+      "blueprint_sha256": "18b066da233001ac",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Biosphere & Climate Stewards",
+        "Epistemic Archivists & Cultural Translators"
+      ],
+      "code": "M1_OpenScientificCommonsObservatory",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block085_science_observatory_b317.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Maintains >= 95% open experimental reproducibility with zero proprietary knowledge enclosure",
+      "peer_federations_endorsing": 3,
+      "title": "Open Cross-Federation Scientific & Ecological Discovery Observatory",
+      "triggering_stressor": "40-epoch opportunity for open cross-federation scientific synthesis without proprietary enclosure"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago regions + 3 peer federation cultural exchanges",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-086",
+      "blueprint_sha256": "eab92faebba406bd",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Civic Mediators & Constitutional Ethicists",
+        "Epistemic Archivists & Cultural Translators"
+      ],
+      "code": "M2_InterRegionCulturalArtsAndPlayCommons",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block086_cultural_commons_b318.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Sustains >= 92% creative & cultural flourishing vitality with zero coercive conformity",
+      "peer_federations_endorsing": 3,
+      "title": "Archipelago Cultural, Artistic & Non-Instrumental Play Commons",
+      "triggering_stressor": "50-epoch risk of sterile survival-only optimization eroding creative and cultural vitality"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago fabrication hubs + 3 peer federation circular logistics relays",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-087",
+      "blueprint_sha256": "6639053b6a868207",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Commons Economists & Logistics Navigators",
+        "Biosphere & Climate Stewards",
+        "Civic Systems Architects"
+      ],
+      "code": "M3_RegenerativeCircularMaterialsSymbiosis",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block087_circular_materials_b319.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Maintains >= 94% circular material recovery with 0 toxic runoff breaches and >= 25% CorrectiveReserve floor",
+      "peer_federations_endorsing": 3,
+      "title": "Closed-Loop Regenerative Circular Materials & Repair Symbiosis Mesh",
+      "triggering_stressor": "60-epoch deep-horizon material wear and extractive-waste drift across 4 federations"
+    },
+    {
+      "archipelago_scope": "All 15 Archipelago regions + 6 frontier polities + 3 peer federations",
+      "assembly_votes": 15,
+      "block_id": "BLOCK-088",
+      "blueprint_sha256": "48c38df90310c01c",
+      "chambers_concurring": 5,
+      "co_authoring_guilds": [
+        "Civic Mediators & Constitutional Ethicists",
+        "Commons Economists & Logistics Navigators"
+      ],
+      "code": "M4_AutonomousChildAndElderSanctuaryNetwork",
+      "coding_gym_deliverable": "Civic Systems Architects Module: sim_env/architects_block088_sanctuary_network_b320.py + verifier + unit tests",
+      "councils_ratified": [
+        "ConstitutionalTreatyCouncil",
+        "FederatedDefeaterTribunal",
+        "CommonsTreasuryCouncil",
+        "AdversarialCoalitionVetoCouncil",
+        "FederationAdmissionCharterCouncil",
+        "InterFederationTreatyMeshCouncil"
+      ],
+      "eternity_compatible": true,
+      "invariant_spec": "Guarantees >= 96% unconditional care & dignity floor with 0 care-desert gaps under Eternity Clause protection",
+      "peer_federations_endorsing": 3,
+      "title": "Unconditional Intergenerational Child, Elder & Vulnerable Sanctuary Commons",
+      "triggering_stressor": "80-epoch demographic care-load surges across 15 regions and 6 frontier polities"
+    }
+  ],
+  "regions_covered": 15,
+  "specialist_guilds_participating": 5,
+  "upgraded_registry_sha256": "29c02b0521001605"
+}
