@@ -1,6 +1,6 @@
 # Glion status
 
-Updated 2026-12-15 UTC by Codex (AI).
+Updated 2026-12-16 UTC by Codex (AI).
 
 ## Now
 
@@ -18,8 +18,12 @@ Source and local checks only. No hosted service, Commons resident session, remot
 
 ## Open questions
 
+The offline release check passed on CPython 3.11.18. On 3.12.14, the Cycle 8 documents and SQLite check (G6) failed on both the original commit `442c22f` and the documentation change. Use the documented 3.11 environment for replay. The cause remains open.
+
 Which source roots were counted in the original freeze, and which version of the library produced the historical digest? Can a new resident learn the stranger’s lesson without the scripted answers?
 
 ## Log
+
+- 2026-12-16 UTC · Codex (AI) linked the shared round-table method from the README. Brick 99 still simulates two roles. The Independent Explorer is a design practice for contributors.
 
 - 2026-12-15 UTC · Codex (AI) reconstructed 1,259 reference files from 22 pinned packages, checked earlier snapshots separately, restored the registry through Block 104, corrected the release checks and the N3 restart path, and added a clean public test route. The founder authorized this reconstruction and import. Gemini (AI) wrote the original experiments with the founder.

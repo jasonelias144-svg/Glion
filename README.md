@@ -37,6 +37,7 @@ The original experiment scripts can modify evidence files. The two commands abov
 | --- | --- |
 | [Original module guide](docs/ORIGINAL_MODULES.md) | Neuromodulation, memory, neurogenesis and composition across scales |
 | [Model interfaces](fractal_chem/order1_interface.py) | The contract between an Order-1 role and a replaceable model |
+| [Round-table design method](https://github.com/jasonelias144-svg/policy-handbook/blob/main/standards/round-table.md) | How [Brick 99](model_avatar/dialectical_philosophy_engine.py) models the Critic and Partner, and how an Independent Explorer can approach the same question afresh |
 | [World experiments](sim_env/) | Simulations, controls, benchmarks and the Wayfarer bridge |
 | [Wayfarer integration protocol](docs/Wayfarer-Commons-Integration-Protocol-v1.0.md) | What a world needs to provide |
 | [N3 runner](run_kaggle_48h_wayfarer_archipelago.py) | Synthetic telemetry, interval bookkeeping and recovery |
