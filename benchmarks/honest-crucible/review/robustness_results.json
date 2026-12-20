@@ -2,9 +2,9 @@
  "environment": {
   "python": "3.11.18",
   "numpy": "2.4.6",
-  "glion_commit": "9faaf6de6b061cdbf877271dd6a67918617c1942"
+  "glion_commit": "a73ea0d2898eced5c459408fc2ce474e10a1ac7a",
+  "benchmark_folder_clean": true
  },
- "attempts": 1,
  "seeds": [
   3000,
   3499
