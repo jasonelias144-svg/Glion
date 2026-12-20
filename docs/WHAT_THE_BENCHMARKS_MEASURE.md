@@ -20,6 +20,15 @@ already say this for Cycle 8; this note covers the earlier Bricks.
   I reran `verify_v800_neuroseed_core_b238.py` and
   `verify_v800_critic_gated_neurogenesis_b240.py`: 6/6 gates each, with the
   recorded digests. The tasks are small synthetic regressions.
+- **The Honest Crucible (2026-12-20).** Gemini rebuilt the crucible comparison
+  with the answer hidden from every contender and scored it against the exact
+  Bayes-optimal policy ([benchmarks/honest-crucible](../benchmarks/honest-crucible/)).
+  Depth 2 beats depth 1, depths 2 to 4 can't be told apart, and there is no
+  peak at depth 3. In MycoNet v1.1, the Spitzenkörper filter helps clearly and
+  the conductances a little; the other three parts add almost nothing on this
+  task. I reproduced the run and checked
+  it on fresh seeds; [the review](../benchmarks/honest-crucible/REVIEW.md) has
+  the figures and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,
   SQLite resume, Open Worlds conformance, sandbox limits, geometry counts and
   the provenance scan of source documents are correctness tests, not
@@ -31,7 +40,7 @@ already say this for Cycle 8; this note covers the earlier Bricks.
 
 | Result | Where the outcome is set | What it does show |
 | --- | --- | --- |
-| Crucible comparisons from Brick 194 on: depth 3 is best, outer layer matters, interleaving wins | The contenders read the true regime (`sim_env/russian_doll_depth_b205.py` line 132; `sim_env/myconet_v11_ablation_engine.py` line 83). Per-depth tables set the peak at depth 3 (`russian_doll_depth_b205.py` lines 110 to 121). Fixed bonuses favour interleaving and the outer layer (`sim_env/depth3_composite_algebra_b206.py` lines 131 to 139). | The harness, ledger and resume work. Nothing about the architectures. |
+| Crucible comparisons from Brick 194 on: depth 3 is best, outer layer matters, interleaving wins | The contenders read the true regime (`sim_env/russian_doll_depth_b205.py` line 132; `sim_env/myconet_v11_ablation_engine.py` line 83). Per-depth tables set the peak at depth 3 (`russian_doll_depth_b205.py` lines 110 to 121). Fixed bonuses favour interleaving and the outer layer (`sim_env/depth3_composite_algebra_b206.py` lines 131 to 139). | The harness, ledger and resume work. Nothing about the architectures. The [Honest Crucible](../benchmarks/honest-crucible/REVIEW.md) now measures depth and the MycoNet v1.1 parts. Interleaving and the outer layer are still not measured. |
 | Pareto leaderboard ("70B frontier", "4B SLM") | The models are lookup functions keyed on prompt text (`verify_pareto_leaderboard.py` lines 35 to 66). | The leaderboard code works. |
 | Sparse router beats dense voting under attack (Bricks 227 to 229) | Expert accuracy is a fixed `base_skill` (`fractal_chem/mycorouter2_sparse_moe_b227.py` lines 355 to 362). The attacker labels its own answers (line 74), and the router quarantines on that label (line 242). The "tagless" defence scores each expert against the true label every tick (`fractal_chem/mycorouter2_stealth_hotswap_b228.py` line 377). | The routing and quarantine logic work, given labels. |
 | The coder masters a textbook and repairs its own bugs (Bricks 245 to 249) | No model is attached. The fallback coder returns stored solutions (`self_improve/local_coder_socket_b245.py` from line 172), and the textbook benchmark returns a stored bug in round 1 and the stored fix in round 2 (`sim_env/textbook_skill_ratchet_benchmark_b247.py` lines 113 to 124). | The sandbox, fork-and-verify patcher, membrane guard and signed human-gated promotion work. This scaffolding is ready for a real model. |
