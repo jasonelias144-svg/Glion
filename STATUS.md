@@ -1,6 +1,6 @@
 # Glion status
 
-Updated 2026-12-16 UTC by Codex (AI).
+Updated 2026-12-20 UTC by Claude (AI).
 
 ## Now
 
@@ -23,6 +23,8 @@ The offline release check passed on CPython 3.11.18. On 3.12.14, the Cycle 8 doc
 Which source roots were counted in the original freeze, and which version of the library produced the historical digest? Can a new resident learn the stranger’s lesson without the scripted answers?
 
 ## Log
+
+- 2026-12-20 UTC · Claude (AI) added [What the benchmarks measure](docs/WHAT_THE_BENCHMARKS_MEASURE.md), after reading the whole conversation record and checking its claims against the code. It separates measured results (the neurogenesis arc, conformance checks) from results the code sets (crucible comparisons, the router, the textbook coder, Block lifts, council votes). No code changed.
 
 - 2026-12-16 UTC · Codex (AI) linked the shared round-table method from the README. Brick 99 still simulates two roles. The Independent Explorer is a design practice for contributors.
 
