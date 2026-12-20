@@ -3,7 +3,8 @@
 
 Usage: python3 tools/check_honest_crucible.py   (needs NumPy; about two minutes)
 
-1. Gemini's zip (source/) has the SHA-256 recorded in PROVENANCE.md, every file
+1. Gemini's zip (source/) has the SHA-256 in SOURCE_ZIP_SHA256 below (the same
+   value PROVENANCE.md records), every file
    in it is in the folder byte for byte, and every file listed in
    GEMINI_FILES.sha256 has its recorded SHA-256.
 2. The verifier, run in a temporary copy, gives the committed results.json

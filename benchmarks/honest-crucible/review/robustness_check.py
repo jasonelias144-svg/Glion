@@ -82,12 +82,14 @@ def main() -> None:
     try:
         commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True,
                                 text=True, check=True).stdout.strip()
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", str(HERE.parent)], cwd=HERE,
+                               capture_output=True, text=True, check=True).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
-        commit = "unknown"
+        commit, dirty = "unknown", "unknown"
     out: dict = {
         "environment": {"python": platform.python_version(), "numpy": np.__version__,
-                        "glion_commit": commit},
-        "attempts": 1,
+                        "glion_commit": commit,
+                        "benchmark_folder_clean": dirty == ""},
         "seeds": [FRESH_SEEDS[0], FRESH_SEEDS[-1]],
         "bayes_utility": round(mean_bayes, 4),
     }
