@@ -2,7 +2,7 @@
  "environment": {
   "python": "3.11.18",
   "numpy": "2.4.6",
-  "glion_commit": "233bca4a91db6687b41dc55955809be236a6d751"
+  "glion_commit": "9faaf6de6b061cdbf877271dd6a67918617c1942"
  },
  "attempts": 1,
  "seeds": [
