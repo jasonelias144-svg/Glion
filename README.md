@@ -42,6 +42,7 @@ The original experiment scripts can modify evidence files. The two commands abov
 | [Wayfarer integration protocol](docs/Wayfarer-Commons-Integration-Protocol-v1.0.md) | What a world needs to provide |
 | [N3 runner](run_kaggle_48h_wayfarer_archipelago.py) | Synthetic telemetry, interval bookkeeping and recovery |
 | [Cycle 8](docs/RELEASE_NOTES_v9.5.0.md) | What the evidence establishes and which questions remain open |
+| [What the benchmarks measure](docs/WHAT_THE_BENCHMARKS_MEASURE.md) | Which earlier results are measurements and which the code sets |
 | [File index](history/source-map.csv) | Every original file, its source package and its destination in this edition |
 | [Recovery guide](docs/rebuild_glion95.md) | How the archive owner can reproduce the original private tree |
 | [Current status](STATUS.md) | Maintenance, tests and next steps |
