@@ -1,0 +1,297 @@
+{
+  "benchmark": "honest-crucible-v1",
+  "license": "CC0-1.0",
+  "environment": {
+    "python": "3.11.2",
+    "numpy": "2.1.3",
+    "spec": {
+      "n_regimes": 4,
+      "n_actions": 4,
+      "n_steps": 120,
+      "p_stay": 0.88,
+      "mu_low": 0.2,
+      "mu_high": 0.8,
+      "sigma": 0.42
+    },
+    "dev_seeds": [
+      0,
+      99,
+      100
+    ],
+    "eval_split": "test_1000_1999",
+    "eval_seeds": [
+      1000,
+      1999,
+      1000
+    ]
+  },
+  "audits": {
+    "static_ast_leakage": {
+      "files_checked": [
+        "bayes_optimal.py",
+        "baselines.py",
+        "nested_depth.py",
+        "myconet_v11.py"
+      ],
+      "violations": [],
+      "passed": true
+    },
+    "negative_controls": {
+      "leaky_contender_caught": true,
+      "scorer_exact_ground_truth_ok": true,
+      "scorer_off_by_one_caught": true
+    },
+    "regime_swap_invariance_all_passed": true,
+    "contenders_verified": 15
+  },
+  "fit_metadata": {
+    "ema_alpha_dev": 0.375,
+    "myconet_params_dev": {
+      "spitz_momentum": 0.3979,
+      "spitz_lateral_inh": 0.2333,
+      "cond_reinforce": 0.294,
+      "cond_decay": 0.1191,
+      "cond_weight": 0.492,
+      "prime_onset": 0.3983,
+      "prime_decay": 0.2521,
+      "prime_gain": 0.221,
+      "shuttle_threshold": 0.6595,
+      "shuttle_gain": 0.2863,
+      "ultra_viability_floor": 0.4934,
+      "ultra_gain": 0.063
+    }
+  },
+  "results": [
+    {
+      "name": "Bayes-Optimal-Ceiling",
+      "param_count": 0,
+      "dev_updates": 0,
+      "mean_utility": 0.832983,
+      "utility_ci95_low": 0.830041,
+      "utility_ci95_high": 0.835851,
+      "frac_of_bayes": 1.0,
+      "frac_ci95_low": 1.0,
+      "frac_ci95_high": 1.0
+    },
+    {
+      "name": "Baseline-Random",
+      "param_count": 0,
+      "dev_updates": 0,
+      "mean_utility": 0.25685,
+      "utility_ci95_low": 0.254325,
+      "utility_ci95_high": 0.259434,
+      "frac_of_bayes": 0.30835,
+      "frac_ci95_low": 0.305224,
+      "frac_ci95_high": 0.311687
+    },
+    {
+      "name": "Baseline-1Step-Argmax",
+      "param_count": 0,
+      "dev_updates": 0,
+      "mean_utility": 0.679658,
+      "utility_ci95_low": 0.676875,
+      "utility_ci95_high": 0.682175,
+      "frac_of_bayes": 0.815933,
+      "frac_ci95_low": 0.812629,
+      "frac_ci95_high": 0.819085
+    },
+    {
+      "name": "Baseline-1Step-EMA",
+      "param_count": 1,
+      "dev_updates": 37,
+      "mean_utility": 0.8214,
+      "utility_ci95_low": 0.818458,
+      "utility_ci95_high": 0.82431,
+      "frac_of_bayes": 0.986094,
+      "frac_ci95_low": 0.984562,
+      "frac_ci95_high": 0.987748
+    },
+    {
+      "name": "Baseline-Logistic-EMA",
+      "param_count": 36,
+      "dev_updates": 200,
+      "mean_utility": 0.818142,
+      "utility_ci95_low": 0.815241,
+      "utility_ci95_high": 0.820942,
+      "frac_of_bayes": 0.982183,
+      "frac_ci95_low": 0.980477,
+      "frac_ci95_high": 0.984
+    },
+    {
+      "name": "Nested-Depth-1",
+      "param_count": 41,
+      "dev_updates": 200,
+      "mean_utility": 0.816608,
+      "utility_ci95_low": 0.813782,
+      "utility_ci95_high": 0.8193,
+      "frac_of_bayes": 0.980342,
+      "frac_ci95_low": 0.978528,
+      "frac_ci95_high": 0.982276
+    },
+    {
+      "name": "Nested-Depth-2",
+      "param_count": 94,
+      "dev_updates": 200,
+      "mean_utility": 0.829042,
+      "utility_ci95_low": 0.826133,
+      "utility_ci95_high": 0.831901,
+      "frac_of_bayes": 0.995268,
+      "frac_ci95_low": 0.994028,
+      "frac_ci95_high": 0.996539
+    },
+    {
+      "name": "Nested-Depth-3",
+      "param_count": 147,
+      "dev_updates": 200,
+      "mean_utility": 0.828925,
+      "utility_ci95_low": 0.82595,
+      "utility_ci95_high": 0.831767,
+      "frac_of_bayes": 0.995128,
+      "frac_ci95_low": 0.993876,
+      "frac_ci95_high": 0.996441
+    },
+    {
+      "name": "Nested-Depth-4",
+      "param_count": 200,
+      "dev_updates": 200,
+      "mean_utility": 0.828592,
+      "utility_ci95_low": 0.825625,
+      "utility_ci95_high": 0.831425,
+      "frac_of_bayes": 0.994728,
+      "frac_ci95_low": 0.993531,
+      "frac_ci95_high": 0.996067
+    },
+    {
+      "name": "MycoNet-v1.1-Full",
+      "param_count": 12,
+      "dev_updates": 200,
+      "mean_utility": 0.823725,
+      "utility_ci95_low": 0.820816,
+      "utility_ci95_high": 0.826509,
+      "frac_of_bayes": 0.988885,
+      "frac_ci95_low": 0.987391,
+      "frac_ci95_high": 0.990444
+    },
+    {
+      "name": "MycoNet-Abl-NoShuttle",
+      "param_count": 12,
+      "dev_updates": 200,
+      "mean_utility": 0.823383,
+      "utility_ci95_low": 0.82045,
+      "utility_ci95_high": 0.826208,
+      "frac_of_bayes": 0.988475,
+      "frac_ci95_low": 0.986981,
+      "frac_ci95_high": 0.990075
+    },
+    {
+      "name": "MycoNet-Abl-NoPriming",
+      "param_count": 12,
+      "dev_updates": 200,
+      "mean_utility": 0.824375,
+      "utility_ci95_low": 0.821466,
+      "utility_ci95_high": 0.827201,
+      "frac_of_bayes": 0.989666,
+      "frac_ci95_low": 0.988137,
+      "frac_ci95_high": 0.991204
+    },
+    {
+      "name": "MycoNet-Abl-NoUltrastable",
+      "param_count": 12,
+      "dev_updates": 200,
+      "mean_utility": 0.823942,
+      "utility_ci95_low": 0.821041,
+      "utility_ci95_high": 0.826733,
+      "frac_of_bayes": 0.989145,
+      "frac_ci95_low": 0.987642,
+      "frac_ci95_high": 0.990756
+    },
+    {
+      "name": "MycoNet-Abl-NoSpitzenkorper",
+      "param_count": 12,
+      "dev_updates": 200,
+      "mean_utility": 0.767175,
+      "utility_ci95_low": 0.764391,
+      "utility_ci95_high": 0.769867,
+      "frac_of_bayes": 0.920997,
+      "frac_ci95_low": 0.918154,
+      "frac_ci95_high": 0.923699
+    },
+    {
+      "name": "MycoNet-Abl-NoConductance",
+      "param_count": 12,
+      "dev_updates": 200,
+      "mean_utility": 0.80805,
+      "utility_ci95_low": 0.805308,
+      "utility_ci95_high": 0.8107,
+      "frac_of_bayes": 0.970067,
+      "frac_ci95_low": 0.967998,
+      "frac_ci95_high": 0.972084
+    }
+  ],
+  "pairwise_comparisons": {
+    "nested_depths": {
+      "Nested-Depth-2_vs_Nested-Depth-1": {
+        "delta_frac_of_bayes": 0.014926,
+        "delta_ci95_low": 0.013184,
+        "delta_ci95_high": 0.01654,
+        "distinguishable_at_95": true
+      },
+      "Nested-Depth-3_vs_Nested-Depth-1": {
+        "delta_frac_of_bayes": 0.014786,
+        "delta_ci95_low": 0.013038,
+        "delta_ci95_high": 0.016533,
+        "distinguishable_at_95": true
+      },
+      "Nested-Depth-4_vs_Nested-Depth-1": {
+        "delta_frac_of_bayes": 0.014386,
+        "delta_ci95_low": 0.012536,
+        "delta_ci95_high": 0.016013,
+        "distinguishable_at_95": true
+      },
+      "Nested-Depth-3_vs_Nested-Depth-2": {
+        "delta_frac_of_bayes": -0.00014,
+        "delta_ci95_low": -0.001102,
+        "delta_ci95_high": 0.000821,
+        "distinguishable_at_95": false
+      },
+      "Nested-Depth-3_vs_Nested-Depth-4": {
+        "delta_frac_of_bayes": 0.0004,
+        "delta_ci95_low": -0.000693,
+        "delta_ci95_high": 0.001581,
+        "distinguishable_at_95": false
+      }
+    },
+    "myconet_ablations": {
+      "MycoNet-v1.1-Full_minus_MycoNet-Abl-NoShuttle": {
+        "delta_frac_of_bayes": 0.00041,
+        "delta_ci95_low": -0.00021,
+        "delta_ci95_high": 0.001027,
+        "distinguishable_at_95": false
+      },
+      "MycoNet-v1.1-Full_minus_MycoNet-Abl-NoPriming": {
+        "delta_frac_of_bayes": -0.00078,
+        "delta_ci95_low": -0.001619,
+        "delta_ci95_high": 7e-05,
+        "distinguishable_at_95": false
+      },
+      "MycoNet-v1.1-Full_minus_MycoNet-Abl-NoUltrastable": {
+        "delta_frac_of_bayes": -0.00026,
+        "delta_ci95_low": -0.000914,
+        "delta_ci95_high": 0.000388,
+        "distinguishable_at_95": false
+      },
+      "MycoNet-v1.1-Full_minus_MycoNet-Abl-NoSpitzenkorper": {
+        "delta_frac_of_bayes": 0.067889,
+        "delta_ci95_low": 0.065104,
+        "delta_ci95_high": 0.070717,
+        "distinguishable_at_95": true
+      },
+      "MycoNet-v1.1-Full_minus_MycoNet-Abl-NoConductance": {
+        "delta_frac_of_bayes": 0.018818,
+        "delta_ci95_low": 0.0167,
+        "delta_ci95_high": 0.020857,
+        "distinguishable_at_95": true
+      }
+    }
+  }
+}

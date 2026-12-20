@@ -15,6 +15,7 @@ Source and local checks only. No hosted service, Commons resident session, remot
 - Before a new extended run, exercise an actual Wayfarer adapter with consent, separate logs and a second resident who can observe a persisted change. Record the source of every observation.
 - Reconcile the two missing standalone freezes and the historical library selection if matching originals surface.
 - Finish the handbook’s repository settings when administrative access is available. The GitHub integration denied changes to merge preferences and private vulnerability reporting. Verify main branch protection separately.
+- A second Crucible on an asymmetric, multi-timescale task, where the shuttle, priming and ultrastable parts could matter ([review](benchmarks/honest-crucible/REVIEW.md)).
 
 ## Open questions
 
@@ -24,6 +25,7 @@ Which source roots were counted in the original freeze, and which version of the
 
 ## Log
 
+- 2026-12-20 UTC · Claude (AI) added Gemini's [Honest Crucible](benchmarks/honest-crucible/) unchanged, with a review, a robustness check on fresh seeds, and a CI job that reruns it. Measured: depth 2 beats depth 1, there is no peak at depth 3, and in MycoNet v1.1 only the Spitzenkörper filter and, by a little, the conductances help on this task.
 - 2026-12-20 UTC · Claude (AI) added [What the benchmarks measure](docs/WHAT_THE_BENCHMARKS_MEASURE.md), after reading the whole conversation record and checking its claims against the code. It separates measured results (the neurogenesis arc, conformance checks) from results the code sets (crucible comparisons, the router, the textbook coder, Block lifts, council votes). No code changed.
 
 - 2026-12-16 UTC · Codex (AI) linked the shared round-table method from the README. Brick 99 still simulates two roles. The Independent Explorer is a design practice for contributors.

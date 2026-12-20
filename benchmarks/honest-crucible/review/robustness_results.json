@@ -1,0 +1,66 @@
+{
+ "seeds": [
+  3000,
+  3499
+ ],
+ "bayes_utility": 0.8334,
+ "ema_1param": 98.59,
+ "depth_1_to_4_at_200_steps": {
+  "init_seed_100": [
+   97.84,
+   99.41,
+   99.32,
+   99.2
+  ],
+  "init_seed_200": [
+   97.94,
+   99.4,
+   98.95,
+   99.25
+  ],
+  "init_seed_300": [
+   97.9,
+   99.4,
+   99.48,
+   99.34
+  ]
+ },
+ "depth_1_and_2_at_800_steps": {
+  "depth_1": 98.2,
+  "depth_2": 99.65
+ },
+ "depth_2_minus_1_at_800_steps": {
+  "delta_frac_of_bayes": 0.014439,
+  "delta_ci95_low": 0.011876,
+  "delta_ci95_high": 0.017016,
+  "distinguishable_at_95": true
+ },
+ "myconet_leave_one_out": {
+  "MycoNet-v1.1-Full": 98.76,
+  "MycoNet-Abl-NoShuttle": 98.66,
+  "MycoNet-Abl-NoPriming": 98.81,
+  "MycoNet-Abl-NoUltrastable": 98.71,
+  "MycoNet-Abl-NoSpitzenkorper": 91.79,
+  "MycoNet-Abl-NoConductance": 96.71
+ },
+ "myconet_ablation_retuned": {
+  "NoSpitzenkorper": {
+   "pct_of_bayes": 95.32,
+   "full_minus_retuned": {
+    "delta_frac_of_bayes": 0.034418,
+    "delta_ci95_low": 0.031295,
+    "delta_ci95_high": 0.037436,
+    "distinguishable_at_95": true
+   }
+  },
+  "NoConductance": {
+   "pct_of_bayes": 98.46,
+   "full_minus_retuned": {
+    "delta_frac_of_bayes": 0.003,
+    "delta_ci95_low": 0.001596,
+    "delta_ci95_high": 0.00441,
+    "distinguishable_at_95": true
+   }
+  }
+ }
+}
