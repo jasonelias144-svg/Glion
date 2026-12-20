@@ -21,33 +21,48 @@ results show.
   running the test seeds.
 - **Robustness, on seeds 3000–3499**, which the benchmark never uses
   ([review/robustness_check.py](review/robustness_check.py), results in
-  [review/robustness_results.json](review/robustness_results.json)).
+  [review/robustness_results.json](review/robustness_results.json), run once,
+  with its environment and commit recorded there). It takes about three
+  minutes and isn't part of CI.
 
 ## What the results show (measured)
 
-Scores are percentages of the Bayes-optimal ceiling.
+Scores are percentages of the Bayes-optimal ceiling. Differences are paired,
+with 95% bootstrap intervals in brackets.
 
 | Question | Benchmark (seeds 1000–1999) | My check (seeds 3000–3499) |
 |---|---|---|
-| Does depth 2 beat depth 1? | Yes: 99.53 against 98.03 | Yes, with all three starting seeds (99.40–99.41 against 97.84–97.94), and with four times the training (99.65 against 98.20) |
-| Is there a peak at depth 3? | No: depths 2, 3 and 4 can't be told apart | No: depth 3 ranges from 98.95 to 99.48 across starting seeds, never clearly above depth 2 |
-| Which MycoNet parts matter? | Spitzenkörper filter (+6.79) and conductances (+1.88); the shuttle, priming and ultrastable parts don't | The same two. Retuning the model without each part shrinks their effect: Spitzenkörper +3.44 [+3.13, +3.74], conductances +0.30 [+0.16, +0.44] |
+| Does depth 2 beat depth 1? | Yes: 99.53 against 98.03, +1.49 [+1.32, +1.65] | Yes, with each of three starting seeds: +1.46 to +1.57, every interval above +1.2. Depths 1 and 2 trained four times as long: +1.44 [+1.19, +1.70] |
+| Is there a peak at depth 3? | No: depth 3 minus depth 2 is −0.01 [−0.11, +0.08] | No. Depth 3 minus depth 2 is −0.09 [−0.24, +0.04], −0.45 [−0.61, −0.27] and +0.08 [−0.06, +0.23] for the three starting seeds: never clearly better, once clearly worse |
+| Which MycoNet parts matter, leaving one out? | Spitzenkörper filter +6.79 [+6.51, +7.07], conductances +1.88 [+1.67, +2.09]; shuttle, priming and ultrastable not distinguishable from zero | Spitzenkörper +6.98 [+6.57, +7.37], conductances +2.06 [+1.77, +2.33]; shuttle +0.11 [+0.02, +0.21], just distinguishable; priming and ultrastable not |
+| The same, retuning the rest after removing a part | Not run | Spitzenkörper +3.44 [+3.13, +3.74], conductances +0.30 [+0.16, +0.44] |
 
 **The depth result holds.** One shell is not enough here, and more than two
-adds nothing. Depth 1 also scores below a one-parameter moving average
-(98.59), so part of what the second shell fixes is the single shell's
-squashing, not depth as such.
+adds nothing. The spread across starting seeds (depth 3 ranges from 98.95 to
+99.48) is wider than the benchmark's interval for depth 3 minus depth 2, so
+the ties between depths 2, 3 and 4 also sit within training noise. Depth 1
+scores below a one-parameter moving average (98.61 on the benchmark seeds,
+98.59 on mine). One possible reading, not checked, is that the second shell
+partly fixes a limit of the single shell rather than showing a gain from depth
+as such.
 
 **The MycoNet ablation needs one correction.** Leave-one-out without retuning
 overstates what each part adds, because the other parts' settings were tuned
-with it present. Retuned, the Spitzenkörper filter still matters, and the
-conductances add little.
+with it present. Retuned, the Spitzenkörper filter still matters clearly, and
+the conductances add little.
 
-**The three parts that do nothing are set to do nothing by this task.** The
-shuttle, priming and ultrastable mechanisms each act on one named channel. In a
-symmetric task where every regime looks alike, a part tied to one channel
-can't help. The benchmark is honest about this (report section 6). Whether
-these parts help in an asymmetric task is still unchecked.
+**Why three parts add almost nothing is only partly known.**
+
+- *Set by the code:* the shuttle's "diametric swap" (`np.roll(self._G, 4)` in
+  `honest_crucible/myconet_v11.py`, lines 114 and 117) never changes anything.
+  The conductances start equal (line 68) and are updated with the same flow in
+  each sector pair (lines 137 and 138), so `G[k]` and `G[k+4]` stay equal. On 20
+  dev episodes the swap fired 145 times with no effect. Only the shuttle's
+  bump to the reversal channel (line 120) is tested.
+- *Not checked:* that the shuttle's bump, priming and ultrastable reorganization
+  have nothing to do because each acts on one named channel while this task
+  treats every regime alike. That is an argument, not a result. A task where
+  the regimes differ would test it.
 
 ## Two limits to keep in mind
 
@@ -64,4 +79,5 @@ these parts help in an asymmetric task is still unchecked.
 
 Gemini designed and built the benchmark, wrote down the predictions, and
 labelled every claim by the evidence standard. The predictions matched the
-results on every point.
+results on every point but one: the conductance drop was predicted at about 2
+to 3 points and measured at 1.88.

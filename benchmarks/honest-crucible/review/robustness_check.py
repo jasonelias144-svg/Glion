@@ -14,6 +14,8 @@ held-out test seeds 1000-1999 stay run once. Writes review/robustness_results.js
 from __future__ import annotations
 
 import json
+import platform
+import subprocess
 import sys
 from pathlib import Path
 
@@ -77,16 +79,32 @@ def main() -> None:
     def pct(scores: np.ndarray) -> float:
         return round(100.0 * float(scores.mean()) / mean_bayes, 2)
 
-    out: dict = {"seeds": [FRESH_SEEDS[0], FRESH_SEEDS[-1]], "bayes_utility": round(mean_bayes, 4)}
+    try:
+        commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=HERE, capture_output=True,
+                                text=True, check=True).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        commit = "unknown"
+    out: dict = {
+        "environment": {"python": platform.python_version(), "numpy": np.__version__,
+                        "glion_commit": commit},
+        "attempts": 1,
+        "seeds": [FRESH_SEEDS[0], FRESH_SEEDS[-1]],
+        "bayes_utility": round(mean_bayes, 4),
+    }
     out["ema_1param"] = pct(evaluate_policy(OneStepEMAFilterPolicy.fit_on_dev(dev), fresh, spec))
 
-    depth = {}
+    depth, depth_diffs = {}, {}
     for seed in (100, 200, 300):
-        depth[f"init_seed_{seed}"] = [
-            pct(evaluate_policy(NestedDepthContender.fit_on_dev(d, dev, steps=200, init_seed=seed), fresh, spec))
-            for d in (1, 2, 3, 4)
-        ]
+        runs = {d: evaluate_policy(NestedDepthContender.fit_on_dev(d, dev, steps=200, init_seed=seed), fresh, spec)
+                for d in (1, 2, 3, 4)}
+        depth[f"init_seed_{seed}"] = [pct(runs[d]) for d in (1, 2, 3, 4)]
+        depth_diffs[f"init_seed_{seed}"] = {
+            "depth_2_minus_1": bootstrap_diff_ci(runs[2], runs[1], bayes),
+            "depth_3_minus_2": bootstrap_diff_ci(runs[3], runs[2], bayes),
+            "depth_4_minus_2": bootstrap_diff_ci(runs[4], runs[2], bayes),
+        }
     out["depth_1_to_4_at_200_steps"] = depth
+    out["depth_differences_at_200_steps"] = depth_diffs
     long_runs = {d: evaluate_policy(NestedDepthContender.fit_on_dev(d, dev, steps=800, init_seed=100), fresh, spec)
                  for d in (1, 2)}
     out["depth_1_and_2_at_800_steps"] = {f"depth_{d}": pct(s) for d, s in long_runs.items()}
@@ -96,6 +114,8 @@ def main() -> None:
     suite = {k: evaluate_policy(v, fresh, spec) for k, v in build_myconet_ablation_suite(params, n).items()}
     full = suite["MycoNet-v1.1-Full"]
     out["myconet_leave_one_out"] = {k: pct(v) for k, v in suite.items()}
+    out["myconet_full_minus_leave_one_out"] = {
+        k: bootstrap_diff_ci(full, v, bayes) for k, v in suite.items() if k != "MycoNet-v1.1-Full"}
     retuned = {}
     for flag, name in (("use_spitzenkorper", "NoSpitzenkorper"), ("use_conductance", "NoConductance")):
         best = max(candidate_params(200, 20261220),

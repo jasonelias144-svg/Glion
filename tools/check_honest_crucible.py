@@ -3,8 +3,9 @@
 
 Usage: python3 tools/check_honest_crucible.py   (needs NumPy; about two minutes)
 
-1. Every file listed in benchmarks/honest-crucible/GEMINI_FILES.sha256 has its
-   recorded SHA-256.
+1. Gemini's zip (source/) has the SHA-256 recorded in PROVENANCE.md, every file
+   in it is in the folder byte for byte, and every file listed in
+   GEMINI_FILES.sha256 has its recorded SHA-256.
 2. The verifier, run in a temporary copy, gives the committed results.json
    exactly, apart from the Python and NumPy version strings.
 Exit status 0 if both hold, 1 otherwise.
@@ -17,14 +18,31 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent / "benchmarks" / "honest-crucible"
 VERSION_KEYS = ("python", "numpy")
+SOURCE_ZIP = "source/20261220T1927Z-gemini-0003-honest-crucible.zip"
+SOURCE_ZIP_SHA256 = "fbd614205fd68a425ee750f0b519c17361aab19986536f803f6d28273da597e2"
 
 
 def files_unchanged(folder: Path) -> list[str]:
     problems = []
+    zpath = folder / SOURCE_ZIP
+    if not zpath.is_file():
+        return [f"missing: {SOURCE_ZIP}"]
+    if hashlib.sha256(zpath.read_bytes()).hexdigest() != SOURCE_ZIP_SHA256:
+        return [f"changed: {SOURCE_ZIP}"]
+    with zipfile.ZipFile(zpath) as z:
+        for info in z.infolist():
+            if info.is_dir():
+                continue
+            path = folder / info.filename
+            if not path.is_file():
+                problems.append(f"missing: {info.filename}")
+            elif path.read_bytes() != z.read(info):
+                problems.append(f"differs from the zip: {info.filename}")
     for line in (folder / "GEMINI_FILES.sha256").read_text(encoding="utf-8").splitlines():
         digest, name = line.split(maxsplit=1)
         path = folder / name.removeprefix("./")
@@ -46,7 +64,7 @@ def run_matches(folder: Path) -> list[str]:
     expected = json.loads((folder / "results.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp) / "crucible"
-        shutil.copytree(folder, work, ignore=shutil.ignore_patterns("__pycache__", "review"))
+        shutil.copytree(folder, work, ignore=shutil.ignore_patterns("__pycache__", "review", "source"))
         (work / "results.json").unlink()
         done = subprocess.run([sys.executable, "verify_honest_crucible.py"], cwd=work,
                               capture_output=True, text=True, timeout=1800)

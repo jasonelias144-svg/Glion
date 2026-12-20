@@ -1,4 +1,10 @@
 {
+ "environment": {
+  "python": "3.11.18",
+  "numpy": "2.4.6",
+  "glion_commit": "233bca4a91db6687b41dc55955809be236a6d751"
+ },
+ "attempts": 1,
  "seeds": [
   3000,
   3499
@@ -25,6 +31,68 @@
    99.34
   ]
  },
+ "depth_differences_at_200_steps": {
+  "init_seed_100": {
+   "depth_2_minus_1": {
+    "delta_frac_of_bayes": 0.015659,
+    "delta_ci95_low": 0.013313,
+    "delta_ci95_high": 0.01785,
+    "distinguishable_at_95": true
+   },
+   "depth_3_minus_2": {
+    "delta_frac_of_bayes": -0.0009,
+    "delta_ci95_low": -0.002397,
+    "delta_ci95_high": 0.000439,
+    "distinguishable_at_95": false
+   },
+   "depth_4_minus_2": {
+    "delta_frac_of_bayes": -0.00206,
+    "delta_ci95_low": -0.003477,
+    "delta_ci95_high": -0.00068,
+    "distinguishable_at_95": true
+   }
+  },
+  "init_seed_200": {
+   "depth_2_minus_1": {
+    "delta_frac_of_bayes": 0.014579,
+    "delta_ci95_low": 0.012213,
+    "delta_ci95_high": 0.016941,
+    "distinguishable_at_95": true
+   },
+   "depth_3_minus_2": {
+    "delta_frac_of_bayes": -0.00448,
+    "delta_ci95_low": -0.006124,
+    "delta_ci95_high": -0.002673,
+    "distinguishable_at_95": true
+   },
+   "depth_4_minus_2": {
+    "delta_frac_of_bayes": -0.00148,
+    "delta_ci95_low": -0.003183,
+    "delta_ci95_high": 0.00034,
+    "distinguishable_at_95": false
+   }
+  },
+  "init_seed_300": {
+   "depth_2_minus_1": {
+    "delta_frac_of_bayes": 0.014959,
+    "delta_ci95_low": 0.012728,
+    "delta_ci95_high": 0.017144,
+    "distinguishable_at_95": true
+   },
+   "depth_3_minus_2": {
+    "delta_frac_of_bayes": 0.00082,
+    "delta_ci95_low": -0.00064,
+    "delta_ci95_high": 0.002301,
+    "distinguishable_at_95": false
+   },
+   "depth_4_minus_2": {
+    "delta_frac_of_bayes": -0.00062,
+    "delta_ci95_low": -0.00204,
+    "delta_ci95_high": 0.0008,
+    "distinguishable_at_95": false
+   }
+  }
+ },
  "depth_1_and_2_at_800_steps": {
   "depth_1": 98.2,
   "depth_2": 99.65
@@ -42,6 +110,38 @@
   "MycoNet-Abl-NoUltrastable": 98.71,
   "MycoNet-Abl-NoSpitzenkorper": 91.79,
   "MycoNet-Abl-NoConductance": 96.71
+ },
+ "myconet_full_minus_leave_one_out": {
+  "MycoNet-Abl-NoShuttle": {
+   "delta_frac_of_bayes": 0.00108,
+   "delta_ci95_low": 0.00018,
+   "delta_ci95_high": 0.00205,
+   "distinguishable_at_95": true
+  },
+  "MycoNet-Abl-NoPriming": {
+   "delta_frac_of_bayes": -0.0005,
+   "delta_ci95_low": -0.001681,
+   "delta_ci95_high": 0.000698,
+   "distinguishable_at_95": false
+  },
+  "MycoNet-Abl-NoUltrastable": {
+   "delta_frac_of_bayes": 0.00052,
+   "delta_ci95_low": -0.00042,
+   "delta_ci95_high": 0.001457,
+   "distinguishable_at_95": false
+  },
+  "MycoNet-Abl-NoSpitzenkorper": {
+   "delta_frac_of_bayes": 0.069776,
+   "delta_ci95_low": 0.065689,
+   "delta_ci95_high": 0.073747,
+   "distinguishable_at_95": true
+  },
+  "MycoNet-Abl-NoConductance": {
+   "delta_frac_of_bayes": 0.020559,
+   "delta_ci95_low": 0.017656,
+   "delta_ci95_high": 0.023337,
+   "distinguishable_at_95": true
+  }
  },
  "myconet_ablation_retuned": {
   "NoSpitzenkorper": {

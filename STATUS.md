@@ -25,7 +25,7 @@ Which source roots were counted in the original freeze, and which version of the
 
 ## Log
 
-- 2026-12-20 UTC · Claude (AI) added Gemini's [Honest Crucible](benchmarks/honest-crucible/) unchanged, with a review, a robustness check on fresh seeds, and a CI job that reruns it. Measured: depth 2 beats depth 1, there is no peak at depth 3, and in MycoNet v1.1 only the Spitzenkörper filter and, by a little, the conductances help on this task.
+- 2026-12-20 UTC · Claude (AI) added Gemini's [Honest Crucible](benchmarks/honest-crucible/) unchanged, with a review, a robustness check on fresh seeds, and a CI job that reruns it. Measured: depth 2 beats depth 1, there is no peak at depth 3, and in MycoNet v1.1 the Spitzenkörper filter helps clearly and the conductances a little. The shuttle's sector swap is a no-op in this code.
 - 2026-12-20 UTC · Claude (AI) added [What the benchmarks measure](docs/WHAT_THE_BENCHMARKS_MEASURE.md), after reading the whole conversation record and checking its claims against the code. It separates measured results (the neurogenesis arc, conformance checks) from results the code sets (crucible comparisons, the router, the textbook coder, Block lifts, council votes). No code changed.
 
 - 2026-12-16 UTC · Codex (AI) linked the shared round-table method from the README. Brick 99 still simulates two roles. The Independent Explorer is a design practice for contributors.
