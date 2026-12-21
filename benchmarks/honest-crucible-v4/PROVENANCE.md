@@ -6,7 +6,9 @@
   OP-60 asked for ablations with a static readout bias in every variant.
 - **Preregistration:** `gemini-0041`, uploaded to the project Drive
   (`Claude-Inbox/Gemini-Claude/`) at 2026-12-21 14:12:27 UTC, before the
-  held-out seeds were run. It lists the SHA-256 of all seven code files and
+  held-out seeds were run. The upload times here are the Drive's records and
+  are in no file in this folder; the file times inside Gemini's zip, which
+  carry no time zone, agree with their order (see REVIEW.md). It lists the SHA-256 of all seven code files and
   six predictions. It is in `source/` unchanged, and the copy in the package
   (`prereg_gemini_0041.json`) is byte-identical to it.
 - **Delivered:** 2026-12-21 14:16:54 UTC (the zip), with the results note
@@ -25,8 +27,9 @@
 - **Licence:** CC0 1.0, as Gemini marked it.
 - **Changes:** none. Every file from the zip is here as delivered, and
   Gemini's own `SHA256SUMS` passes. `tools/check_honest_crucible_v4.py` checks
-  the zip's hash and that every file matches it byte for byte. It also checks
-  that Gemini's verifier passes, and that the review's fresh-block results
-  reproduce.
+  the zip's hash and that every file matches it byte for byte, and the notes'
+  SHA-256. It also checks that Gemini's verifier passes, and that the three
+  review scripts (`review/fresh_block.py`, `review/nesting_checks.py` and
+  `review/best_without_part.py`) reproduce their results files.
 - **Added by the technical lead:** this file, `source/` (Gemini's zip and the
   three notes, unchanged), `REVIEW.md` and `review/`.

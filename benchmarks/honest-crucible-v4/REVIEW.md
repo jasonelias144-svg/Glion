@@ -10,10 +10,12 @@
 - **Verdict:** accepted as a measurement, with the limit below. Gemini's six
   preregistered predictions all hold, on Gemini's held-out block and on a
   fresh block that no one had run before this review. The results hold up
-  for conductance, the Spitzenkörper filter, the conductance swap and the lead
-  over the rival. The ultrastable part's and priming's gains over the bias are
-  within the search's own error, which the confidence intervals leave out
-  (section 4).
+  for conductance, the Spitzenkörper filter and the lead over the rival. The
+  conductance swap's gain is small but above zero on every search seed, under
+  one measure applied to every part (item 6). The ultrastable part's gain is
+  comparable on two search seeds and about zero on the third, and priming's is
+  smaller still. These three are within reach of the search's own error, which
+  the confidence intervals leave out (item 5).
 
 ## The task and the contenders
 
@@ -81,6 +83,12 @@ only that nothing beats the ceiling.
    - above NoPriming by 0.29 (seed 101);
    - NoPriming scores above Full by 0.34 (seed 202).
 
+   Full's own tuned weights with one part switched off are also candidates
+   for the variants without that part. They expose four more misses on the
+   dev seeds (`review/best_without_part.py`): SignOnly's search missed by 0.30
+   (seed 101) and 0.03 (seed 202), NoUltrastable's by 0.27 (seed 303), and
+   NoPriming's by 0.31 (seed 101).
+
    Each contrast per search seed (101, 202, 303), from the per-seed scores in
    `results_op60.json` and `review/fresh_block_results.json`:
 
@@ -95,18 +103,44 @@ only that nothing beats the ceiling.
 | Full − NoPriming-NoUltra | +0.20, +0.44, +0.18 | +0.00, +0.69, +0.36 | +0.03, +0.70, +0.34 |
 | NoUltrastable − NoPriming-NoUltra | −0.91, +0.31, −0.36 | −0.94, +0.19, −0.49 | −0.93, +0.26, −0.43 |
 
+6. **One measure for every part** (`review/best_without_part.py`, a measure
+   the second independent review proposed). For each part and search seed,
+   every candidate without the part is scored on the dev seeds, and the best
+   is picked. The candidates are the variants Gemini tuned without the part,
+   and, for the swap and the two gains, Full's own tuned weights with that
+   part switched off. Full's lead over the picked candidate is then read on
+   the held-out blocks. NoPriming-NoUltra lacks priming as well, so where it
+   is picked for the ultrastable part, the lead includes priming's share.
+
+| Part | Picked on dev (seeds 101, 202, 303) | Gemini's block | Fresh block |
+| --- | --- | --- | --- |
+| Conductance | NoConductance on all three | +1.61, +1.59, +1.59 | +1.58, +1.62, +1.79 |
+| Spitzenkörper | NoSpitzenkörper on all three | +0.86, +0.78, +0.99 | +1.03, +0.84, +0.98 |
+| Conductance swap | Full with the swap off; the same; SignOnly | +0.39, +0.20, +0.52 | +0.37, +0.18, +0.42 |
+| Ultrastable part | NoPriming-NoUltra; NoUltrastable; NoPriming-NoUltra | +0.00, +0.50, +0.36 | +0.03, +0.43, +0.34 |
+| Priming | Full with `prime_gain` = 0; NoPriming; NoPriming | +0.10, −0.01, +0.24 | +0.11, +0.07, +0.28 |
+
+   Full's weights with a part off are one candidate, not a retuned variant.
+   On their own they tend to overstate what a part adds, because Full's other
+   weights were tuned with the part on. On seed 101, for example, `ultra_gain` = 0 in
+   Full's weights costs 2.08 points on Gemini's block, while NoPriming-NoUltra,
+   retuned, is 0.00 behind Full. So the same-weights figures
+   (`review/nesting_checks_results.json`) are used here only as candidates,
+   for the swap as for the gains.
+
 ## What the results mean, and what they do not
 
 - **Measured, on every search seed and both blocks:** with the bias in every
-  variant, MycoNet leads PerChannel-EMA+Bias, and conductance, the
-  Spitzenkörper filter and the conductance swap each add to it. Conductance
-  adds most, about 1.6 points.
-  - The swap is a switch, not a gain, so no MycoNet setting turns it off and
-    the nesting check below does not apply to it. Its retuned gain (+0.27 to
-    +0.52 by seed) is the size of some search misses. What supports it is a
-    second measure: switching the swap off in Full's own tuned weights, with
-    no retuning, costs +0.18 to +0.39 on the held-out blocks for every seed
-    (`review/nesting_checks.py`).
+  variant, MycoNet leads PerChannel-EMA+Bias, and conductance and the
+  Spitzenkörper filter each add to it. Conductance adds most, about 1.6
+  points.
+- **The conductance swap is small, but above zero on every seed.** It is a
+  switch, not a gain, so no MycoNet setting turns it off and the nesting check
+  in item 5 does not apply to it. Under the one measure in item 6, Full leads
+  the best candidate without the swap by +0.18 to +0.52 on the held-out
+  blocks. The same measure gives the ultrastable part +0.34 to +0.50 on seeds
+  202 and 303, and +0.00 to +0.03 on seed 101. So the swap's difference from
+  the ultrastable part rests on one search seed.
 - **A static bias matters for every contender.** It adds about 2 points to
   Dual-EMA alone (+2.04 on Gemini's block, +2.27 on the fresh one). That
   confirms the v3 finding that the rivals' advantage came partly from their
@@ -123,9 +157,10 @@ only that nothing beats the ceiling.
     seed-averaged +0.72 to +0.77 credited to the ultrastable part partly
     reflects NoUltrastable's searches doing badly.
   - Priming and the ultrastable part together add +0.00 to +0.70 per seed
-    (Full − NoPriming-NoUltra). That is real on average (+0.35 and +0.36,
-    intervals above zero), but it cannot be divided between the two parts
-    with this search.
+    (Full − NoPriming-NoUltra: +0.00, +0.69 and +0.36 on Gemini's block). The
+    averages, +0.35 and +0.36, have episode intervals above zero, but those
+    intervals leave out the search, so the per-seed figures are the better
+    guide. Nor can the sum be divided between the two parts with this search.
   - So the task does not show how much the ultrastable part adds over a
     static bias. This agrees with the v3 probe, which could not tell the
     trace from a constant.
@@ -143,10 +178,12 @@ only that nothing beats the ceiling.
   NoUltrastable is −0.50 on Gemini's control seeds and −0.47 on the fresh
   ones, but it carries the same search error (`review/nesting_checks.py`).
   NoUltrastable is nested in Full there too. Yet on the symmetric dev seeds
-  Full scores below it on search seeds 101 and 202, by 0.15 and 0.97, which a
-  perfect search could not allow. On seed 303 the search set `ultra_gain` to
-  exactly 0 and Full is ahead (+0.29 and +0.50). The average comes mostly
-  from seed 202's miss.
+  Full scores below it on search seeds 101 and 202, by 0.15 and 0.97 on the
+  symmetric dev seeds, which a perfect search could not allow. On seed 303 the
+  search set `ultra_gain` to 0 (0.0 in the results file, which rounds to four
+  places), and Full is ahead on every block: +0.12 on the dev seeds, +0.29 on
+  Gemini's control seeds and +0.50 on the fresh ones. The average comes
+  mostly from seed 202's miss.
 - **Gemini's exploratory note** `gemini-0045` reports how the ultrastable
   term behaves by sub-regime, and zero-shot transfer to the symmetric
   control. It comes from a script that is not in the package, so its figures
@@ -178,8 +215,9 @@ sha256sum -c SHA256SUMS
 python3 verify_op60.py                                              # about two minutes
 python3 review/fresh_block.py /tmp/fresh_block.json                 # about three minutes
 python3 review/nesting_checks.py /tmp/nesting_checks.json           # about a minute
+python3 review/best_without_part.py /tmp/best_without_part.json     # under a second
 ```
 
 `tools/check_honest_crucible_v4.py`, run by CI, checks the files against
 Gemini's zip and the notes against their digests, reruns the verifier, and
-reruns both review scripts.
+reruns the three review scripts.

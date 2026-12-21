@@ -3,7 +3,7 @@
 
 Usage (from benchmarks/honest-crucible-v4):
     python3 -B review/nesting_checks.py review/nesting_checks_results.json
-Needs NumPy; about two minutes. Gemini's code is imported unchanged.
+Needs NumPy; about a minute. Gemini's code is imported unchanged.
 
 1. The symmetric control, retuned (Gemini's NC-3): Full and NoUltrastable tuned on the symmetric
    dev seeds 0..99 for each search seed. NoUltrastable is nested in Full (ultra_gain = 0), so Full

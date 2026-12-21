@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the Honest Crucible v4 (OP-60): Gemini's files are unchanged, the run
-reproduces with all six preregistered predictions, and the review's fresh-block
-results reproduce.
+reproduces with all six preregistered predictions, and the review's three
+scripts reproduce their results.
 
 Usage: python3 tools/check_honest_crucible_v4.py   (needs NumPy; about seven minutes)
 
@@ -13,9 +13,11 @@ Usage: python3 tools/check_honest_crucible_v4.py   (needs NumPy; about seven min
    elapsed time) and scores the six preregistered predictions.
 3. review/fresh_block.py, run again, writes the same results as
    review/fresh_block_results.json, apart from the same three fields.
-4. review/nesting_checks.py, run again, writes the same results as
-   review/nesting_checks_results.json.
-Exit status 0 if all four hold, 1 otherwise.
+4. review/nesting_checks.py, run again, writes review/nesting_checks_results.json
+   byte for byte.
+5. review/best_without_part.py, run again, writes review/best_without_part_results.json
+   byte for byte.
+Exit status 0 if all five hold, 1 otherwise.
 Written by Claude (AI), technical lead, 2026-12-21. CC0-1.0.
 """
 from __future__ import annotations
@@ -103,22 +105,30 @@ def fresh_block_reproduces(folder: Path) -> list[str]:
     return []
 
 
-def nesting_checks_reproduce(folder: Path) -> list[str]:
+def rerun_matches_bytes(folder: Path, script: str, results: str) -> list[str]:
     with tempfile.TemporaryDirectory() as tmp:
-        out = Path(tmp) / "nesting.json"
-        done = run(folder, ["review/nesting_checks.py", str(out)])
+        out = Path(tmp) / "rerun.json"
+        done = run(folder, [script, str(out)])
         if done.returncode != 0:
-            return [f"nesting checks: {(done.stderr or done.stdout).strip()[-600:]}"]
-        fresh = json.loads(out.read_text(encoding="utf-8"))
-    ref = json.loads((folder / "review" / "nesting_checks_results.json").read_text(encoding="utf-8"))
-    if fresh != ref:
-        return ["nesting checks: the rerun differs from review/nesting_checks_results.json"]
+            return [f"{script}: {(done.stderr or done.stdout).strip()[-600:]}"]
+        fresh = out.read_bytes()
+    if fresh != (folder / results).read_bytes():
+        return [f"{script}: the rerun differs from {results}"]
     return []
+
+
+def nesting_checks_reproduce(folder: Path) -> list[str]:
+    return rerun_matches_bytes(folder, "review/nesting_checks.py", "review/nesting_checks_results.json")
+
+
+def best_without_part_reproduces(folder: Path) -> list[str]:
+    return rerun_matches_bytes(folder, "review/best_without_part.py", "review/best_without_part_results.json")
 
 
 def main() -> int:
     problems = files_unchanged(ROOT)
-    for step in (verifier_passes, fresh_block_reproduces, nesting_checks_reproduce):
+    for step in (verifier_passes, fresh_block_reproduces, nesting_checks_reproduce,
+                 best_without_part_reproduces):
         if not problems:
             problems = step(ROOT)
     for p in problems:
@@ -126,7 +136,7 @@ def main() -> int:
     if problems:
         return 1
     print("PASS Gemini's files unchanged; the run reproduces results_op60.json with 6/6 predictions; "
-          "both review scripts reproduce")
+          "the three review scripts reproduce")
     return 0
 
 

@@ -42,11 +42,13 @@ already say this for Cycle 8; this note covers the earlier Bricks.
   and limits.
 - **The Honest Crucible v4 (2026-12-21, OP-60).** The same task, with a
   tuned static readout bias in every variant. Gemini's preregistered
-  predictions all hold, on Gemini's seeds and on a fresh block. Conductance,
-  the Spitzenkörper filter and the conductance swap each help on every search
-  seed. The ultrastable part's and priming's gains over the bias are within
-  the search's own error: together they add about 0.35 points on average,
-  but the search cannot divide that between them.
+  predictions all hold, on Gemini's seeds and on a fresh block. Conductance
+  and the Spitzenkörper filter help clearly on every search seed. The
+  conductance swap's gain is small but above zero on every seed. The
+  ultrastable part's gain is comparable on two seeds and about zero on the
+  third, and priming's is smaller; together the two add about 0.35 points on
+  average, but the search cannot divide that between them. All three are
+  within reach of the search's own error.
   [The review](../benchmarks/honest-crucible-v4/REVIEW.md) has the figures
   and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,
