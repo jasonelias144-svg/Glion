@@ -251,9 +251,9 @@ the range moves the result; the fifth found that the repaired self-check could
 not catch that defect, that the retuned symmetric figures in the text still
 described the variant as the constant, and that MycoNet's lead over the rival
 needs the part or a constant but cannot be divided between them; the sixth
-found the 51% run, the two runs that point the other way and the 0.45 bias,
-and corrected the credit line; the seventh corrected the third reviewer's
-credit.
+found the 51% run, the two runs that point the other way, the 0.45 bias and
+a wrong credit line; the seventh found that the third reviewer's credit was
+wrong.
 
 ## Reproduce
 
