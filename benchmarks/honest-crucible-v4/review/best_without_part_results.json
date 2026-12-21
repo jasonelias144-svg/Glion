@@ -1,0 +1,215 @@
+{
+  "note": "Full's lead over the best candidate without each part, picked on dev seeds 0..99; and the search misses that Full's weights with a part off expose. Percentage points of the Bayes ceiling. Computed from results_op60.json, review/fresh_block_results.json and review/nesting_checks_results.json.",
+  "best_candidate_without_each_part": {
+    "conductance": [
+      {
+        "search_seed": 101,
+        "candidates": [
+          "NoConductance, tuned"
+        ],
+        "picked_on_dev": "NoConductance, tuned",
+        "full_lead_dev": 1.7177,
+        "full_lead_gemini_block": 1.6139,
+        "full_lead_fresh_block": 1.5841
+      },
+      {
+        "search_seed": 202,
+        "candidates": [
+          "NoConductance, tuned"
+        ],
+        "picked_on_dev": "NoConductance, tuned",
+        "full_lead_dev": 1.262,
+        "full_lead_gemini_block": 1.5878,
+        "full_lead_fresh_block": 1.62
+      },
+      {
+        "search_seed": 303,
+        "candidates": [
+          "NoConductance, tuned"
+        ],
+        "picked_on_dev": "NoConductance, tuned",
+        "full_lead_dev": 1.2488,
+        "full_lead_gemini_block": 1.5934,
+        "full_lead_fresh_block": 1.7898
+      }
+    ],
+    "Spitzenkorper filter": [
+      {
+        "search_seed": 101,
+        "candidates": [
+          "NoSpitzenkorper, tuned"
+        ],
+        "picked_on_dev": "NoSpitzenkorper, tuned",
+        "full_lead_dev": 0.928,
+        "full_lead_gemini_block": 0.8629,
+        "full_lead_fresh_block": 1.0316
+      },
+      {
+        "search_seed": 202,
+        "candidates": [
+          "NoSpitzenkorper, tuned"
+        ],
+        "picked_on_dev": "NoSpitzenkorper, tuned",
+        "full_lead_dev": 0.6403,
+        "full_lead_gemini_block": 0.7842,
+        "full_lead_fresh_block": 0.8446
+      },
+      {
+        "search_seed": 303,
+        "candidates": [
+          "NoSpitzenkorper, tuned"
+        ],
+        "picked_on_dev": "NoSpitzenkorper, tuned",
+        "full_lead_dev": 1.0768,
+        "full_lead_gemini_block": 0.9929,
+        "full_lead_fresh_block": 0.9826
+      }
+    ],
+    "conductance swap": [
+      {
+        "search_seed": 101,
+        "candidates": [
+          "Full's weights, swap off",
+          "NoConductance, tuned",
+          "SignOnly, tuned"
+        ],
+        "picked_on_dev": "Full's weights, swap off",
+        "full_lead_dev": 0.4474,
+        "full_lead_gemini_block": 0.3932,
+        "full_lead_fresh_block": 0.3705
+      },
+      {
+        "search_seed": 202,
+        "candidates": [
+          "Full's weights, swap off",
+          "NoConductance, tuned",
+          "SignOnly, tuned"
+        ],
+        "picked_on_dev": "Full's weights, swap off",
+        "full_lead_dev": 0.3148,
+        "full_lead_gemini_block": 0.1988,
+        "full_lead_fresh_block": 0.1813
+      },
+      {
+        "search_seed": 303,
+        "candidates": [
+          "Full's weights, swap off",
+          "NoConductance, tuned",
+          "SignOnly, tuned"
+        ],
+        "picked_on_dev": "SignOnly, tuned",
+        "full_lead_dev": 0.3557,
+        "full_lead_gemini_block": 0.5201,
+        "full_lead_fresh_block": 0.4192
+      }
+    ],
+    "ultrastable part": [
+      {
+        "search_seed": 101,
+        "candidates": [
+          "Full's weights, both gains = 0",
+          "Full's weights, ultra_gain = 0",
+          "NoPriming-NoUltra, tuned",
+          "NoUltrastable, tuned"
+        ],
+        "picked_on_dev": "NoPriming-NoUltra, tuned",
+        "full_lead_dev": 0.1975,
+        "full_lead_gemini_block": 0.0024,
+        "full_lead_fresh_block": 0.0328
+      },
+      {
+        "search_seed": 202,
+        "candidates": [
+          "Full's weights, both gains = 0",
+          "Full's weights, ultra_gain = 0",
+          "NoPriming-NoUltra, tuned",
+          "NoUltrastable, tuned"
+        ],
+        "picked_on_dev": "NoUltrastable, tuned",
+        "full_lead_dev": 0.1294,
+        "full_lead_gemini_block": 0.5032,
+        "full_lead_fresh_block": 0.4337
+      },
+      {
+        "search_seed": 303,
+        "candidates": [
+          "Full's weights, both gains = 0",
+          "Full's weights, ultra_gain = 0",
+          "NoPriming-NoUltra, tuned",
+          "NoUltrastable, tuned"
+        ],
+        "picked_on_dev": "NoPriming-NoUltra, tuned",
+        "full_lead_dev": 0.1759,
+        "full_lead_gemini_block": 0.3602,
+        "full_lead_fresh_block": 0.339
+      }
+    ],
+    "priming": [
+      {
+        "search_seed": 101,
+        "candidates": [
+          "Full's weights, both gains = 0",
+          "Full's weights, prime_gain = 0",
+          "NoPriming, tuned",
+          "NoPriming-NoUltra, tuned"
+        ],
+        "picked_on_dev": "Full's weights, prime_gain = 0",
+        "full_lead_dev": 0.1812,
+        "full_lead_gemini_block": 0.0991,
+        "full_lead_fresh_block": 0.1108
+      },
+      {
+        "search_seed": 202,
+        "candidates": [
+          "Full's weights, both gains = 0",
+          "Full's weights, prime_gain = 0",
+          "NoPriming, tuned",
+          "NoPriming-NoUltra, tuned"
+        ],
+        "picked_on_dev": "NoPriming, tuned",
+        "full_lead_dev": -0.3431,
+        "full_lead_gemini_block": -0.0087,
+        "full_lead_fresh_block": 0.0663
+      },
+      {
+        "search_seed": 303,
+        "candidates": [
+          "Full's weights, both gains = 0",
+          "Full's weights, prime_gain = 0",
+          "NoPriming, tuned",
+          "NoPriming-NoUltra, tuned"
+        ],
+        "picked_on_dev": "NoPriming, tuned",
+        "full_lead_dev": 0.1168,
+        "full_lead_gemini_block": 0.244,
+        "full_lead_fresh_block": 0.2833
+      }
+    ]
+  },
+  "search_misses_exposed_by_same_weights": [
+    {
+      "variant": "SignOnly",
+      "search_seed": 101,
+      "beaten_on_dev_by": "Full's weights, swap off",
+      "miss": 0.3013
+    },
+    {
+      "variant": "SignOnly",
+      "search_seed": 202,
+      "beaten_on_dev_by": "Full's weights, swap off",
+      "miss": 0.0318
+    },
+    {
+      "variant": "NoUltrastable",
+      "search_seed": 303,
+      "beaten_on_dev_by": "Full's weights, ultra_gain = 0",
+      "miss": 0.2729
+    },
+    {
+      "variant": "NoPriming",
+      "search_seed": 101,
+      "beaten_on_dev_by": "Full's weights, prime_gain = 0",
+      "miss": 0.3078
+    }
+  ]
+}
