@@ -1,5 +1,5 @@
 {
-  "self_check": "with the bias forced to 0 the fit returns NoUltrastable's parameters exactly; a bias of 0 reproduces Gemini's actions; +100 and -100 give REPAIR on every step and on none",
+  "self_check": "with a zero-width bias range the fit returns NoUltrastable's parameters exactly for each search seed; a bias of 0 reproduces Gemini's actions; +100 and -100 give REPAIR on every step and on none",
   "bias_generators": [
     11,
     22,

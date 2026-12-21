@@ -20,12 +20,19 @@ candidates from Full and NoUltrastable. This version fixes that:
   and 303, dev seeds 0 to 99), so every variant searches the same candidates.
   The bias comes from a separate generator. Four bias generators are run,
   because the generator alone moves the result, and two bias ranges, because
-  the range does too: -0.10 to 0.40 (the fourth reviewer's) and -0.10 to 0.80
-  (this script's first). A wider range gives fewer candidates a useful bias,
-  so the bias variant's search does worse.
-- Self-checks: with every bias draw forced to 0, the fit returns
-  NoUltrastable's tuned parameters exactly; a bias of 0 reproduces Gemini's
-  actions; +100 gives REPAIR on every step and -100 on none.
+  the range does too: -0.10 to 0.40 (the first reviewer's range, the rival's
+  own range for its REPAIR bias, which the fourth reviewer reused) and -0.10
+  to 0.80 (the second reviewer's widened range). The likely reason the wider
+  range does worse, not measured here, is that fewer candidates get a useful
+  bias.
+- Each bias generator is reused for all three search seeds, and both ranges
+  use the same uniform draws, so a wide-range bias is 1.8 times the
+  narrow-range one plus 0.08.
+- Self-checks: with a bias range of zero width, the fit draws every bias from
+  its own generator and returns NoUltrastable's tuned parameters exactly, for
+  each search seed (drawing the bias from the parameters' generator would fail
+  this); a bias of 0 reproduces Gemini's actions; +100 gives REPAIR on every
+  step and -100 on none.
 - "Bias itself" is the tuned variant scored with its bias against the same
   parameters with the bias set to 0.
 
@@ -105,7 +112,7 @@ def utilities(spec, params, bias, data):
     return np.mean(spec.utility_matrix_joint()[actions(spec, params, obs, bias, use_ultrastable=False), hid], axis=1)
 
 
-def fit_noultra_bias(spec, dev, seed, generator, bias_range, force_zero=False):
+def fit_noultra_bias(spec, dev, seed, generator, bias_range):
     """Gemini's search for NoUltrastable, with a bias from its own generator."""
     rng = np.random.default_rng(seed)
     brng = np.random.default_rng(generator)
@@ -113,7 +120,7 @@ def fit_noultra_bias(spec, dev, seed, generator, bias_range, force_zero=False):
     best_score = float(np.mean(utilities(spec, *best, dev)))
     for _ in range(TRIALS - 1):
         params = MycoNetV3Params(*[float(rng.uniform(lo, hi)) for lo, hi in RANGES])
-        bias = 0.0 if force_zero else float(brng.uniform(*bias_range))
+        bias = float(brng.uniform(*bias_range))
         sc = float(np.mean(utilities(spec, params, bias, dev)))
         if sc > best_score:
             best_score, best = sc, (params, bias)
@@ -128,9 +135,10 @@ def self_check(dev_main, dev_sym):
         assert np.all(actions(MAIN, MycoNetV3Params(), obs, 100.0, **flags) == 3), flags
         assert not np.any(actions(MAIN, MycoNetV3Params(), obs, -100.0, **flags) == 3), flags
     for spec, dev in ((MAIN, dev_main), (SYM, dev_sym)):
-        gemini = MycoNetV11V3Policy.fit_variant_on_dev(*dev, spec, use_ultrastable=False, search_seed=101)
-        params, bias = fit_noultra_bias(spec, dev, 101, BIAS_GENERATORS[0], BIAS_RANGES["wide"], force_zero=True)
-        assert params == gemini.params and bias == 0.0, "matched candidates"
+        for seed in SEARCH_SEEDS:
+            gemini = MycoNetV11V3Policy.fit_variant_on_dev(*dev, spec, use_ultrastable=False, search_seed=seed)
+            params, bias = fit_noultra_bias(spec, dev, seed, BIAS_GENERATORS[0], (0.0, 0.0))
+            assert params == gemini.params and bias == 0.0, ("matched candidates", seed)
     assert myconet.np is np
 
 
@@ -208,8 +216,9 @@ def main():
                               for s in SEARCH_SEEDS]}
             for spec, dev, tag in ((MAIN, dev_main, "main"), (SYM, dev_sym, "symmetric"))}
     rival = [PerChannelEMAV3Policy.fit_on_dev(*dev_main, MAIN, search_seed=s) for s in SEARCH_SEEDS]
-    out = {"self_check": ("with the bias forced to 0 the fit returns NoUltrastable's parameters exactly; "
-                          "a bias of 0 reproduces Gemini's actions; +100 and -100 give REPAIR on every step and on none"),
+    out = {"self_check": ("with a zero-width bias range the fit returns NoUltrastable's parameters exactly for "
+                          "each search seed; a bias of 0 reproduces Gemini's actions; +100 and -100 give REPAIR "
+                          "on every step and on none"),
            "bias_generators": list(BIAS_GENERATORS), "ranges": {}}
     for name, bias_range in BIAS_RANGES.items():
         out["ranges"][name] = run_range(bias_range, dev_main, dev_sym, fits, rival)

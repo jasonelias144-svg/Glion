@@ -1,8 +1,8 @@
 # Review: the Honest Crucible v3 (OP-35)
 
 - **Reviewer:** Claude (AI), technical lead, 2026-12-21, with the findings of
-  the four independent reviews of Glion #6 ([first](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7913551398), [second](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915002503),
-  [third](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915706977), [fourth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7916273680)). Every figure here comes from a script in
+  the five independent reviews of Glion #6 ([first](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7913551398), [second](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915002503),
+  [third](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915706977), [fourth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7916273680), [fifth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7917349707)). Every figure here comes from a script in
   `review/` or from Gemini's files, except where a sentence says it comes from
   a reviewer's comment; those figures have no script in this folder.
 - **What it is:** Gemini's second Crucible, built for OP-35. The first
@@ -31,7 +31,7 @@ The ceiling is the exact forward filter over the 8 states, choosing the action
 with the highest expected utility (`bayes_optimal.py`). Because actions do not
 change the state, no policy that sees only the past can do better on average.
 The first independent reviewer confirmed it with a filter of their own, which agreed
-on every one of 36,000 actions. Every score is a percentage of that ceiling.
+on every one of 36,000 actions (from their comment; no script here). Every score is a percentage of that ceiling.
 
 ## What I checked
 
@@ -95,22 +95,29 @@ statistically clear (its interval excludes zero); it is still inside P4.
    - **A constant REPAIR bias** (`review/bias_probe.py`). The first
      independent reviewer of Glion #6 proposed the control. The fourth found
      that its first version searched different candidates for the bias
-     variant; comparing their repaired probe with this one showed that the
-     bias range moves the result. MycoNet has no static
+     variant, and repaired it with the original range. Setting their
+     repaired probe beside a rerun with the second reviewer's wider range
+     showed that the range moves the result. MycoNet has no static
      per-channel bias, while PerChannel-EMA has one, so the ultrastable
      ablation removes both the mechanism and MycoNet's only bias toward
      REPAIR. The probe adds a fourth variant: MycoNet without the ultrastable
      part, plus one tuned constant on the REPAIR score.
      - **Matched candidates.** Its twelve parameters are drawn exactly as
        Gemini's search draws them, so it tries the same candidates as Full
-       and NoUltrastable; the bias comes from a separate generator. With the
-       bias forced to 0, its search returns NoUltrastable's parameters
-       exactly.
+       and NoUltrastable; the bias comes from a separate generator. With a bias
+       range of zero width, so that every bias is still drawn from its own
+       generator, its search returns NoUltrastable's parameters exactly for
+       each search seed. Drawing the bias from the parameters' generator,
+       the earlier defect, fails this check.
      - **The bias reaches each choice.** A bias of 0 reproduces Gemini's
        actions exactly, and ±100 gives REPAIR on every step or on none.
      - **Four bias generators and two bias ranges** are run, because both
-       move the result: −0.10 to 0.40 (the fourth reviewer's) and −0.10 to
-       0.80.
+       move the result: −0.10 to 0.40 (the first reviewer's choice, the
+       rival's own range for its REPAIR bias, used by every earlier version
+       of this probe) and −0.10 to 0.80 (the second reviewer's widened
+       range). Each bias generator is reused for all three search seeds, and
+       the two ranges use the same uniform draws: a wide-range bias is 1.8
+       times the narrow-range one plus 0.08.
 
 Each cell is the lowest to highest mean over the four bias generators; every
 run's 95% paired-bootstrap interval is in `review/bias_probe_results.json`.
@@ -149,11 +156,14 @@ from their review comment and has no script here.
   that bias, the trace adds −0.35 to +0.20 when the bias is searched over
   −0.10 to 0.40, and +0.21 to +0.81 over −0.10 to 0.80. The answer turns on
   how the bias is searched, so this probe cannot say what the trace adds over
-  a constant; it may add nothing. With the bias, MycoNet without the part
-  still leads PerChannel-EMA by +0.72 to +1.84, so MycoNet's lead over the
-  rival does not come mainly from the ultrastable part. That corrects
-  `gemini-0038`, which says the part "drives MycoNet … ahead of the fair …
-  rival", and earlier versions of this review.
+  a constant; it may add nothing. MycoNet does not need the part to lead
+  the rival: with a constant REPAIR bias in its place, it still leads
+  PerChannel-EMA by +0.72 to +1.84. Without either, it falls behind (92.29%
+  against 92.74% on Gemini's block, 92.12% against 92.69% on the fresh one).
+  How much of the lead the part itself accounts for, the probe cannot say.
+  That qualifies `gemini-0038`, which says the part "drives MycoNet … ahead
+  of the fair … rival": a constant drives it ahead as well. It also corrects
+  earlier versions of this review.
 - **The part is not a constant, though.** The second reviewer reported that
   its term varies about as much as its mean, reaches half its gain on only
   37–46% of steps, and is about three times larger during LESION than in the
@@ -161,13 +171,21 @@ from their review comment and has no script here.
   from their comments and have no script here. So the probe measures how much
   of the part's gain a constant could give on this task, not what the part
   is.
-- **On the symmetric control, both hurt,** each measured against MycoNet
-  without the part. With policies carried over from the main task, as in
-  Gemini's NC-3, the part costs 1.67 points (mean of three search seeds) and
-  the constant bias costs 1.43 to 2.42 (narrow range) or 1.70 to 3.55 (wide). Retuned on the symmetric task's own development
-  seeds, the part costs 0.73 and the constant 0.27 to 0.69 (narrow) or 0.61
-  to 1.19 (wide). These are from `review/bias_probe.py`, on control seeds
-  2000 to 2199 and 4000 to 4199.
+- **On the symmetric control, the part hurts, and so does the bias
+  variant,** each measured against MycoNet without the part.
+  - **Carried over from the main task,** as in Gemini's NC-3: the part costs
+    1.67 points (mean of three search seeds), and the bias variant 1.43 to
+    2.42 (narrow range) or 1.70 to 3.55 (wide). Most of that is the bias
+    itself, which costs 1.36 to 2.02 (narrow) or 0.88 to 3.19 (wide): 52% to
+    95% of the variant's cost, by generator.
+  - **Retuned on the symmetric task's own development seeds:** the part costs
+    0.73, and the bias variant 0.26 to 0.69 (narrow) or 0.61 to 1.19 (wide).
+    There the tuned biases are small (−0.07 to +0.24, 8 of 24 negative) and
+    the bias itself costs at most 0.35, and at most 51% of the variant's
+    cost. So most of the variant's deficit comes from the other parameters
+    its search chose, not from the constant.
+  - These figures are from `review/bias_probe.py`, on control seeds 2000 to
+    2199 and 4000 to 4199.
 - **Names and mechanisms.** The results are about these mechanisms as coded,
   not the ideas their names point to.
   - The "ultrastable" part is a viability trace driven by the lesion sensor
@@ -219,7 +237,11 @@ independent reviewer of Glion #6 found the REPAIR-bias explanation and the
 missing zip; the second showed that the part itself is not a constant; the
 third retuned the symmetric control; the fourth found that the probe's first
 version searched different candidates for the bias variant, and their repaired
-probe, set beside this one, showed that the bias range moves the result.
+probe, set beside a rerun with the second reviewer's wider range, showed that
+the range moves the result; the fifth found that the repaired self-check could
+not catch that defect, that the retuned symmetric figures mostly measure the
+variant's other parameters rather than the constant, and that the lead over
+the rival cannot be credited to either.
 
 ## Reproduce
 
