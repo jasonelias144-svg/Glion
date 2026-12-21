@@ -149,9 +149,11 @@ only that nothing beats the ceiling.
 
 - **Measured, on every search seed and both blocks:** with the bias in every
   variant, MycoNet leads PerChannel-EMA+Bias, and conductance and the
-  Spitzenkörper filter each add to it. Conductance adds most, about 1.6
-  points over NoConductance, the only MycoNet variant without it (item 6).
-- **The conductance swap is small, but above zero on every seed.** It is a
+  Spitzenkörper filter each add to it. Within MycoNet, conductance adds most,
+  about 1.6 points over NoConductance, the only MycoNet variant without it
+  (item 6).
+- **The conductance swap's measured lead is small, but above zero on every
+  seed.** It is a
   switch, not a gain, so no value of Full's parameters turns it off and item
   5's first check does not apply to it, though its second paragraph lists
   SignOnly's misses. Under the one measure in item 6, Full leads the best
@@ -223,10 +225,15 @@ Two changes would let the next version resolve the small effects:
 
 1. **Warm-start nested searches:** score each variant at its nested variant's
    best parameters, with the extra gain set to 0, before its own search. It
-   could then never score below that variant on the dev seeds.
+   could then never score below that variant on the dev seeds. This covers
+   the two gains only: the swap is a constructor flag, not a parameter, so no
+   parameter value gives SignOnly. For the swap, SignOnly's search can start
+   instead from Full's best weights with the swap off.
 2. **Report the search spread:** use more search seeds (for example 10), and
    put the spread between seeds in the intervals, alongside the spread between
    episodes.
+
+Gemini's OP-60b follow-up takes up both; its review is still to come.
 
 ## Credit
 
