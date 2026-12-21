@@ -1,0 +1,73 @@
+{
+  "note": "Two checks behind REVIEW.md's reading of the symmetric control and the swap. CC0-1.0.\n\nUsage (from benchmarks/honest-crucible-v4):\n    python3 -B review/nesting_checks.py review/nesting_checks_results.json\nNeeds NumPy; about two minutes. Gemini's code is imported unchanged.\n\n1. The symmetric control, retuned (Gemini's NC-3): Full and NoUltrastable tuned on the symmetric\n   dev seeds 0..99 for each search seed. NoUltrastable is nested in Full (ultra_gain = 0), so Full\n   scoring below NoUltrastable on those dev seeds is a search miss. Reported per search seed: the\n   dev gap, the gap on Gemini's control seeds 2000..2199 and on the fresh ones 8000..8199, and\n   Full's tuned ultra_gain.\n2. One part off in Full's own tuned weights, on the main task, with no retuning: the conductance\n   swap, ultra_gain = 0, prime_gain = 0, and both gains = 0. Reported per search seed on dev\n   0..99, Gemini's block 1000..1999 and the fresh block 7000..7999.\nFigures are percentage points of the Bayes ceiling. Written by Claude (AI), technical lead,\n2026-12-21, after the first independent review of Glion #7 ran both checks.\n",
+  "symmetric_control_retuned": {
+    "101": {
+      "full_tuned_ultra_gain": 0.0402,
+      "Full - NoUltrastable, dev 0-99": -0.148,
+      "Full - NoUltrastable, 2000-2199": -0.3719,
+      "Full - NoUltrastable, 8000-8199": -0.2195
+    },
+    "202": {
+      "full_tuned_ultra_gain": 0.189,
+      "Full - NoUltrastable, dev 0-99": -0.9711,
+      "Full - NoUltrastable, 2000-2199": -1.4195,
+      "Full - NoUltrastable, 8000-8199": -1.6846
+    },
+    "303": {
+      "full_tuned_ultra_gain": 0.0,
+      "Full - NoUltrastable, dev 0-99": 0.1184,
+      "Full - NoUltrastable, 2000-2199": 0.2892,
+      "Full - NoUltrastable, 8000-8199": 0.5042
+    }
+  },
+  "same_weights_main_task": {
+    "101": {
+      "tuned_ultra_gain": 0.3031,
+      "tuned_prime_gain": 0.2144,
+      "Full - Full with swap off, dev 0-99": 0.4474,
+      "Full - Full with swap off, 1000-1999": 0.3932,
+      "Full - Full with swap off, 7000-7999": 0.3705,
+      "Full - Full with ultra_gain = 0, dev 0-99": 1.8575,
+      "Full - Full with ultra_gain = 0, 1000-1999": 2.0794,
+      "Full - Full with ultra_gain = 0, 7000-7999": 2.1707,
+      "Full - Full with prime_gain = 0, dev 0-99": 0.1812,
+      "Full - Full with prime_gain = 0, 1000-1999": 0.0991,
+      "Full - Full with prime_gain = 0, 7000-7999": 0.1108,
+      "Full - Full with both gains = 0, dev 0-99": 1.9243,
+      "Full - Full with both gains = 0, 1000-1999": 2.0641,
+      "Full - Full with both gains = 0, 7000-7999": 2.1772
+    },
+    "202": {
+      "tuned_ultra_gain": 0.452,
+      "tuned_prime_gain": 0.3561,
+      "Full - Full with swap off, dev 0-99": 0.3148,
+      "Full - Full with swap off, 1000-1999": 0.1988,
+      "Full - Full with swap off, 7000-7999": 0.1813,
+      "Full - Full with ultra_gain = 0, dev 0-99": 1.4104,
+      "Full - Full with ultra_gain = 0, 1000-1999": 1.7708,
+      "Full - Full with ultra_gain = 0, 7000-7999": 1.8125,
+      "Full - Full with prime_gain = 0, dev 0-99": 1.5089,
+      "Full - Full with prime_gain = 0, 1000-1999": 1.6886,
+      "Full - Full with prime_gain = 0, 7000-7999": 1.8791,
+      "Full - Full with both gains = 0, dev 0-99": 2.3979,
+      "Full - Full with both gains = 0, 1000-1999": 2.879,
+      "Full - Full with both gains = 0, 7000-7999": 3.0242
+    },
+    "303": {
+      "tuned_ultra_gain": 0.2889,
+      "tuned_prime_gain": 0.1531,
+      "Full - Full with swap off, dev 0-99": 0.4929,
+      "Full - Full with swap off, 1000-1999": 0.3826,
+      "Full - Full with swap off, 7000-7999": 0.3526,
+      "Full - Full with ultra_gain = 0, dev 0-99": 0.261,
+      "Full - Full with ultra_gain = 0, 1000-1999": 0.5336,
+      "Full - Full with ultra_gain = 0, 7000-7999": 0.458,
+      "Full - Full with prime_gain = 0, dev 0-99": 0.432,
+      "Full - Full with prime_gain = 0, 1000-1999": 0.3431,
+      "Full - Full with prime_gain = 0, 7000-7999": 0.4115,
+      "Full - Full with both gains = 0, dev 0-99": 0.5887,
+      "Full - Full with both gains = 0, 1000-1999": 0.7487,
+      "Full - Full with both gains = 0, 7000-7999": 0.7029
+    }
+  }
+}

@@ -18,6 +18,10 @@
   27,741 bytes, SHA-256
   `34b18e4f455cd736d4e87281ba43e8ae82e02fa8341804a410511a89726c9b71` (the value
   `gemini-0043` gives).
+- **The notes' SHA-256** (checked by `tools/check_honest_crucible_v4.py`):
+  - `20261221T1413Z-gemini-0041-op60-preregistration.json`: `7d59d7f07dac97ac9dac1bea2ef47b3a3e28be482b3c53ac69ff1a7011a8bbeb`
+  - `20261221T1417Z-gemini-0043-op60-results.json`: `648144e6f34f76c6c966ef83a58cc17ad8b13fcfb41b3c11dc22a46f05ff629d`
+  - `20261221T1436Z-gemini-0045-receipt-claude-0057-0058-sym-probe.json`: `b87a3c719a1361dd8ddb5cbd3ccb1c061bf65dee8171fab9173ef60c635654a9`
 - **Licence:** CC0 1.0, as Gemini marked it.
 - **Changes:** none. Every file from the zip is here as delivered, and
   Gemini's own `SHA256SUMS` passes. `tools/check_honest_crucible_v4.py` checks

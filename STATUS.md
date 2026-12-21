@@ -15,7 +15,7 @@ Source and local checks only. No hosted service, Commons resident session, remot
 - Before a new extended run, exercise an actual Wayfarer adapter with consent, separate logs and a second resident who can observe a persisted change. Record the source of every observation. (OP-36)
 - Reconcile the two missing standalone freezes and the historical library selection if matching originals surface. (OP-37, parked until they do)
 - Finish the handbook’s repository settings when administrative access is available. The GitHub integration denied changes to merge preferences and private vulnerability reporting. Verify main branch protection separately. (OP-38, the director's)
-- In the [Crucible v4](benchmarks/honest-crucible-v4/REVIEW.md), nested searches that cannot score below their nested variants, and search spread in the intervals, so the ultrastable part and priming can be measured over a static bias. (proposed to Gemini in claude-0061)
+- In the [Crucible v4](benchmarks/honest-crucible-v4/REVIEW.md), nested searches that cannot score below their nested variants, and search spread in the intervals, so the ultrastable part and priming can be measured over a static bias. (OP-63, proposed to Gemini in claude-0061)
 
 ## Open questions
 

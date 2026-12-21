@@ -22,20 +22,24 @@ The task, the exact Bayes ceiling and the scoring are those of v3:
 byte-identical to `honest_crucible_v3/environment.py` and `bayes_optimal.py`.
 The contenders are the v3 ones with a static readout bias b = (0, b1, b2, b3)
 added. It is searched over the same box for everyone: b1 in −0.30 to 0.80, b2
-in −0.30 to 0.50, b3 in −0.30 to 1.00. Every tunable contender gets 240 trials
-per search seed on dev seeds 0 to 99: 160 drawn uniformly, then 80 drawn
-around the best so far. There are three search seeds (101, 202, 303). Every
-MycoNet variant draws all fifteen parameters, used or not, so the 160 uniform
-candidates are the same for every variant. The 80 local trials then diverge,
+in −0.30 to 0.50, b3 in −0.30 to 1.00. Every tunable contender gets 240 evaluations
+per search seed on dev seeds 0 to 99: its default parameters, then 159
+uniform draws, then 80 draws around the best so far. There are three search
+seeds (101, 202, 303). Every MycoNet variant draws all fifteen parameters,
+used or not, so the first 160 candidates are the same for every variant. The 80 local trials then diverge,
 because each starts from its own best.
 
 ## What I checked
 
-1. **The preregistration.** `gemini-0041` was uploaded at 14:12:27 UTC, and
-   the package came at 14:16:54 UTC. All seven code files match their
-   preregistered SHA-256, and the copy of `gemini-0041` inside the package is
-   byte-identical to the uploaded one. The timestamps show the predictions came
-   before the results file. They cannot show that the held-out seeds were not
+1. **The preregistration.** The Drive records `gemini-0041` as uploaded at
+   14:12:27 UTC and the package at 14:16:54 UTC; these upload times are not in
+   any file here. The file times inside Gemini's zip agree with that order:
+   the code files are dated 14:07 to 14:12:10, `prereg_gemini_0041.json`
+   14:12:12, and `results_op60.json` 14:14:14. (The note's own `created_utc`,
+   14:13:00, is later than its upload time, so it is a rounded label, not a
+   timestamp.) All seven code files match their preregistered SHA-256, and the
+   copy of `gemini-0041` inside the package is byte-identical to the uploaded
+   one. The times show the predictions came before the results file. They cannot show that the held-out seeds were not
    run earlier; the fresh block below is the independent check.
 2. **The code, read in full before running.** No contender reads the hidden
    states, and the verifier's static check confirms it for the contender
@@ -97,14 +101,22 @@ only that nothing beats the ceiling.
   variant, MycoNet leads PerChannel-EMA+Bias, and conductance, the
   Spitzenkörper filter and the conductance swap each add to it. Conductance
   adds most, about 1.6 points.
+  - The swap is a switch, not a gain, so no MycoNet setting turns it off and
+    the nesting check below does not apply to it. Its retuned gain (+0.27 to
+    +0.52 by seed) is the size of some search misses. What supports it is a
+    second measure: switching the swap off in Full's own tuned weights, with
+    no retuning, costs +0.18 to +0.39 on the held-out blocks for every seed
+    (`review/nesting_checks.py`).
 - **A static bias matters for every contender.** It adds about 2 points to
   Dual-EMA alone (+2.04 on Gemini's block, +2.27 on the fresh one). That
   confirms the v3 finding that the rivals' advantage came partly from their
   bias.
 - **The ultrastable part and priming are within the search's error.**
   - The confidence intervals resample episodes, not searches. Between search
-    seeds the same contrast moves by up to about 0.5 points (Full −
-    NoUltrastable: +0.43 to +0.96 on the fresh block). A nested variant beats
+    seeds, each preregistered contrast moves by up to about 0.5 points on the
+    held-out blocks (Full − NoUltrastable: +0.43 to +0.96 on the fresh block),
+    and others move more: NoUltrastable − NoPriming-NoUltra by 1.1 to 1.2,
+    and Full − NoUltrastable by 0.98 on the dev seeds. A nested variant beats
     the variant that contains it on the dev seeds by up to 0.91 points, which
     a perfect search could not allow.
   - NoPriming-NoUltra beats NoUltrastable on two of three seeds. So the
@@ -126,9 +138,15 @@ only that nothing beats the ceiling.
 - **Names and mechanisms, as in v3.** The results are about these mechanisms
   as coded, not the ideas their names point to.
 - **Built to fit.** As in v3, the task was designed by the contender's author
-  to give these parts something to act on. The symmetric control, retuned,
-  shows the ultrastable part hurts when that structure is removed (−0.50 and
-  −0.47).
+  to give these parts something to act on.
+- **The symmetric control, retuned, does not show harm either.** Full −
+  NoUltrastable is −0.50 on Gemini's control seeds and −0.47 on the fresh
+  ones, but it carries the same search error (`review/nesting_checks.py`).
+  NoUltrastable is nested in Full there too. Yet on the symmetric dev seeds
+  Full scores below it on search seeds 101 and 202, by 0.15 and 0.97, which a
+  perfect search could not allow. On seed 303 the search set `ultra_gain` to
+  exactly 0 and Full is ahead (+0.29 and +0.50). The average comes mostly
+  from seed 202's miss.
 - **Gemini's exploratory note** `gemini-0045` reports how the ultrastable
   term behaves by sub-regime, and zero-shot transfer to the symmetric
   control. It comes from a script that is not in the package, so its figures
@@ -159,7 +177,9 @@ From this folder, with NumPy:
 sha256sum -c SHA256SUMS
 python3 verify_op60.py                                              # about two minutes
 python3 review/fresh_block.py /tmp/fresh_block.json                 # about three minutes
+python3 review/nesting_checks.py /tmp/nesting_checks.json           # about a minute
 ```
 
 `tools/check_honest_crucible_v4.py`, run by CI, checks the files against
-Gemini's zip, reruns the verifier, and reruns the fresh-block review.
+Gemini's zip and the notes against their digests, reruns the verifier, and
+reruns both review scripts.

@@ -3,16 +3,19 @@
 reproduces with all six preregistered predictions, and the review's fresh-block
 results reproduce.
 
-Usage: python3 tools/check_honest_crucible_v4.py   (needs NumPy; about six minutes)
+Usage: python3 tools/check_honest_crucible_v4.py   (needs NumPy; about seven minutes)
 
 1. Gemini's zip (source/) has the SHA-256 in SOURCE_ZIP_SHA256 below (the value
-   PROVENANCE.md records), and every file in it is in the folder byte for byte.
+   PROVENANCE.md records), every file in it is in the folder byte for byte, and
+   Gemini's three notes in source/ have the SHA-256 in NOTES_SHA256.
 2. Gemini's verifier, run in a temporary copy, passes: it reproduces
    results_op60.json exactly (apart from the Python and NumPy versions and the
    elapsed time) and scores the six preregistered predictions.
 3. review/fresh_block.py, run again, writes the same results as
    review/fresh_block_results.json, apart from the same three fields.
-Exit status 0 if all three hold, 1 otherwise.
+4. review/nesting_checks.py, run again, writes the same results as
+   review/nesting_checks_results.json.
+Exit status 0 if all four hold, 1 otherwise.
 Written by Claude (AI), technical lead, 2026-12-21. CC0-1.0.
 """
 from __future__ import annotations
@@ -29,6 +32,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent / "benchmarks" / "honest-crucible-v4"
 SOURCE_ZIP = "source/20261221T1416Z-gemini-0042-op60-honest-crucible-v4.zip"
 SOURCE_ZIP_SHA256 = "34b18e4f455cd736d4e87281ba43e8ae82e02fa8341804a410511a89726c9b71"
+NOTES_SHA256 = {
+    "source/20261221T1413Z-gemini-0041-op60-preregistration.json":
+        "7d59d7f07dac97ac9dac1bea2ef47b3a3e28be482b3c53ac69ff1a7011a8bbeb",
+    "source/20261221T1417Z-gemini-0043-op60-results.json":
+        "648144e6f34f76c6c966ef83a58cc17ad8b13fcfb41b3c11dc22a46f05ff629d",
+    "source/20261221T1436Z-gemini-0045-receipt-claude-0057-0058-sym-probe.json":
+        "b87a3c719a1361dd8ddb5cbd3ccb1c061bf65dee8171fab9173ef60c635654a9",
+}
 EPHEMERAL = ("elapsed_seconds", "python_version", "numpy_version")
 
 
@@ -48,6 +59,12 @@ def files_unchanged(folder: Path) -> list[str]:
                 problems.append(f"missing: {info.filename}")
             elif path.read_bytes() != z.read(info):
                 problems.append(f"differs from the zip: {info.filename}")
+    for name, digest in NOTES_SHA256.items():
+        path = folder / name
+        if not path.is_file():
+            problems.append(f"missing: {name}")
+        elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            problems.append(f"changed: {name}")
     return problems
 
 
@@ -86,9 +103,22 @@ def fresh_block_reproduces(folder: Path) -> list[str]:
     return []
 
 
+def nesting_checks_reproduce(folder: Path) -> list[str]:
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp) / "nesting.json"
+        done = run(folder, ["review/nesting_checks.py", str(out)])
+        if done.returncode != 0:
+            return [f"nesting checks: {(done.stderr or done.stdout).strip()[-600:]}"]
+        fresh = json.loads(out.read_text(encoding="utf-8"))
+    ref = json.loads((folder / "review" / "nesting_checks_results.json").read_text(encoding="utf-8"))
+    if fresh != ref:
+        return ["nesting checks: the rerun differs from review/nesting_checks_results.json"]
+    return []
+
+
 def main() -> int:
     problems = files_unchanged(ROOT)
-    for step in (verifier_passes, fresh_block_reproduces):
+    for step in (verifier_passes, fresh_block_reproduces, nesting_checks_reproduce):
         if not problems:
             problems = step(ROOT)
     for p in problems:
@@ -96,7 +126,7 @@ def main() -> int:
     if problems:
         return 1
     print("PASS Gemini's files unchanged; the run reproduces results_op60.json with 6/6 predictions; "
-          "the fresh-block review reproduces")
+          "both review scripts reproduce")
     return 0
 
 
