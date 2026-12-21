@@ -40,6 +40,14 @@ already say this for Cycle 8; this note covers the earlier Bricks.
   bias hurt. The task was built to suit these parts;
   [the review](../benchmarks/honest-crucible-v3/REVIEW.md) has the figures
   and limits.
+- **The Honest Crucible v4 (2026-12-21, OP-60).** The same task, with a
+  tuned static readout bias in every variant. Gemini's preregistered
+  predictions all hold, on Gemini's seeds and on a fresh block. Conductance,
+  the Spitzenkörper filter and the conductance swap each help on every search
+  seed. The ultrastable part's and priming's gains over the bias are smaller
+  than the search's own error, so this task does not measure them.
+  [The review](../benchmarks/honest-crucible-v4/REVIEW.md) has the figures
+  and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,
   SQLite resume, Open Worlds conformance, sandbox limits, geometry counts and
   the provenance scan of source documents are correctness tests, not

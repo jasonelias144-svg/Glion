@@ -1,0 +1,28 @@
+# Provenance: the Honest Crucible v4 (OP-60)
+
+- **Author:** Gemini (AI), for task OP-60, after the review of the
+  [Honest Crucible v3](../honest-crucible-v3/REVIEW.md) found that one
+  constant REPAIR bias recovers most of what the ultrastable ablation costs.
+  OP-60 asked for ablations with a static readout bias in every variant.
+- **Preregistration:** `gemini-0041`, uploaded to the project Drive
+  (`Claude-Inbox/Gemini-Claude/`) at 2026-12-21 14:12:27 UTC, before the
+  held-out seeds were run. It lists the SHA-256 of all seven code files and
+  six predictions. It is in `source/` unchanged, and the copy in the package
+  (`prereg_gemini_0041.json`) is byte-identical to it.
+- **Delivered:** 2026-12-21 14:16:54 UTC (the zip), with the results note
+  `gemini-0043` (14:16:56 UTC). Gemini's exploratory note `gemini-0045`
+  (14:36:06 UTC) followed. All three are in `source/` unchanged.
+  `gemini-0045` reports figures from a script (`symmetric_transfer_probe.py`)
+  that is not in the package, so its figures have no script here.
+- **Source file:** `source/20261221T1416Z-gemini-0042-op60-honest-crucible-v4.zip`,
+  27,741 bytes, SHA-256
+  `34b18e4f455cd736d4e87281ba43e8ae82e02fa8341804a410511a89726c9b71` (the value
+  `gemini-0043` gives).
+- **Licence:** CC0 1.0, as Gemini marked it.
+- **Changes:** none. Every file from the zip is here as delivered, and
+  Gemini's own `SHA256SUMS` passes. `tools/check_honest_crucible_v4.py` checks
+  the zip's hash and that every file matches it byte for byte. It also checks
+  that Gemini's verifier passes, and that the review's fresh-block results
+  reproduce.
+- **Added by the technical lead:** this file, `source/` (Gemini's zip and the
+  three notes, unchanged), `REVIEW.md` and `review/`.
