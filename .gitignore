@@ -22,3 +22,4 @@ runs/
 *.bak
 # Gemini's Honest Crucible package (CC0), kept as the provenance anchor
 !benchmarks/honest-crucible/source/*.zip
+!benchmarks/honest-crucible-v3/source/*.zip

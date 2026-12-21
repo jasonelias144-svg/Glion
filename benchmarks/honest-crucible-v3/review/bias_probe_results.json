@@ -1,0 +1,1717 @@
+{
+  "self_check": "with a zero-width bias range the fit returns NoUltrastable's parameters exactly for each search seed; a bias of 0 reproduces Gemini's actions; +100 and -100 give REPAIR on every step and on none",
+  "bias_generators": [
+    11,
+    22,
+    33,
+    44
+  ],
+  "ranges": {
+    "narrow": {
+      "bias_range": [
+        -0.1,
+        0.4
+      ],
+      "tuned_biases": {
+        "main": {
+          "11": [
+            0.3507,
+            0.2905,
+            0.1939
+          ],
+          "22": [
+            0.2964,
+            0.2616,
+            0.3263
+          ],
+          "33": [
+            0.2118,
+            0.3042,
+            0.2415
+          ],
+          "44": [
+            0.2506,
+            0.203,
+            0.2523
+          ]
+        },
+        "symmetric": {
+          "11": [
+            -0.0356,
+            -0.0696,
+            0.102
+          ],
+          "22": [
+            -0.0071,
+            0.1062,
+            -0.0284
+          ],
+          "33": [
+            -0.009,
+            0.0501,
+            0.0075
+          ],
+          "44": [
+            0.1615,
+            -0.0267,
+            0.135
+          ]
+        }
+      },
+      "main_task": {
+        "1000-1999": {
+          "11": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 94.09,
+              "NoUltra+bias, bias set to 0": 91.746,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.8001,
+              "ci95_low_pct": 1.6015,
+              "ci95_high_pct": 2.0087,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.1987,
+              "ci95_low_pct": 0.0682,
+              "ci95_high_pct": 0.325,
+              "p_gt_zero": 0.9985
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.3446,
+              "ci95_low_pct": 2.1383,
+              "ci95_high_pct": 2.5588,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.3503,
+              "ci95_low_pct": 1.2267,
+              "ci95_high_pct": 1.4771,
+              "p_gt_zero": 1.0
+            }
+          },
+          "22": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 94.436,
+              "NoUltra+bias, bias set to 0": 91.942,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.1458,
+              "ci95_low_pct": 1.9383,
+              "ci95_high_pct": 2.368,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.1469,
+              "ci95_low_pct": -0.2772,
+              "ci95_high_pct": -0.0149,
+              "p_gt_zero": 0.014
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.4938,
+              "ci95_low_pct": 2.2761,
+              "ci95_high_pct": 2.7211,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.6959,
+              "ci95_low_pct": 1.568,
+              "ci95_high_pct": 1.8264,
+              "p_gt_zero": 1.0
+            }
+          },
+          "33": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 94.342,
+              "NoUltra+bias, bias set to 0": 91.828,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.0514,
+              "ci95_low_pct": 1.8664,
+              "ci95_high_pct": 2.2527,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.0525,
+              "ci95_low_pct": -0.1812,
+              "ci95_high_pct": 0.0711,
+              "p_gt_zero": 0.206
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.5134,
+              "ci95_low_pct": 2.3181,
+              "ci95_high_pct": 2.7138,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.6016,
+              "ci95_low_pct": 1.481,
+              "ci95_high_pct": 1.7214,
+              "p_gt_zero": 1.0
+            }
+          },
+          "44": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 94.556,
+              "NoUltra+bias, bias set to 0": 92.183,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.2663,
+              "ci95_low_pct": 2.0881,
+              "ci95_high_pct": 2.4574,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.2674,
+              "ci95_low_pct": -0.3875,
+              "ci95_high_pct": -0.1458,
+              "p_gt_zero": 0.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.373,
+              "ci95_low_pct": 2.1874,
+              "ci95_high_pct": 2.5686,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.8164,
+              "ci95_low_pct": 1.6922,
+              "ci95_high_pct": 1.9417,
+              "p_gt_zero": 1.0
+            }
+          }
+        },
+        "3000-3999": {
+          "11": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 94.091,
+              "NoUltra+bias, bias set to 0": 91.625,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.9724,
+              "ci95_low_pct": 1.7613,
+              "ci95_high_pct": 2.1858,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.1305,
+              "ci95_low_pct": 0.001,
+              "ci95_high_pct": 0.2618,
+              "p_gt_zero": 0.976
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.4657,
+              "ci95_low_pct": 2.2485,
+              "ci95_high_pct": 2.6794,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.3974,
+              "ci95_low_pct": 1.2664,
+              "ci95_high_pct": 1.5281,
+              "p_gt_zero": 1.0
+            }
+          },
+          "22": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 94.439,
+              "NoUltra+bias, bias set to 0": 91.813,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.3204,
+              "ci95_low_pct": 2.096,
+              "ci95_high_pct": 2.5372,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.2175,
+              "ci95_low_pct": -0.3518,
+              "ci95_high_pct": -0.0872,
+              "p_gt_zero": 0.001
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.626,
+              "ci95_low_pct": 2.398,
+              "ci95_high_pct": 2.8557,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.7454,
+              "ci95_low_pct": 1.6155,
+              "ci95_high_pct": 1.8754,
+              "p_gt_zero": 1.0
+            }
+          },
+          "33": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 94.398,
+              "NoUltra+bias, bias set to 0": 91.751,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.2793,
+              "ci95_low_pct": 2.0846,
+              "ci95_high_pct": 2.4731,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.1764,
+              "ci95_low_pct": -0.3046,
+              "ci95_high_pct": -0.0492,
+              "p_gt_zero": 0.0025
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.6462,
+              "ci95_low_pct": 2.4458,
+              "ci95_high_pct": 2.8472,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.7043,
+              "ci95_low_pct": 1.5823,
+              "ci95_high_pct": 1.8317,
+              "p_gt_zero": 1.0
+            }
+          },
+          "44": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 94.53,
+              "NoUltra+bias, bias set to 0": 92.05,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.4118,
+              "ci95_low_pct": 2.2174,
+              "ci95_high_pct": 2.6012,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.3089,
+              "ci95_low_pct": -0.4296,
+              "ci95_high_pct": -0.1851,
+              "p_gt_zero": 0.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.4799,
+              "ci95_low_pct": 2.288,
+              "ci95_high_pct": 2.6747,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.8368,
+              "ci95_low_pct": 1.7028,
+              "ci95_high_pct": 1.9654,
+              "p_gt_zero": 1.0
+            }
+          }
+        },
+        "5000-5999": {
+          "11": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 94.281,
+              "NoUltra+bias, bias set to 0": 91.923,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.8431,
+              "ci95_low_pct": 1.6407,
+              "ci95_high_pct": 2.0392,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.0686,
+              "ci95_low_pct": -0.0508,
+              "ci95_high_pct": 0.1941,
+              "p_gt_zero": 0.872
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.3577,
+              "ci95_low_pct": 2.1537,
+              "ci95_high_pct": 2.5642,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.4004,
+              "ci95_low_pct": 1.2748,
+              "ci95_high_pct": 1.5273,
+              "p_gt_zero": 1.0
+            }
+          },
+          "22": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 94.612,
+              "NoUltra+bias, bias set to 0": 92.08,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.1748,
+              "ci95_low_pct": 1.9608,
+              "ci95_high_pct": 2.3844,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.2631,
+              "ci95_low_pct": -0.3879,
+              "ci95_high_pct": -0.137,
+              "p_gt_zero": 0.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.5323,
+              "ci95_low_pct": 2.3188,
+              "ci95_high_pct": 2.7484,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.732,
+              "ci95_low_pct": 1.5989,
+              "ci95_high_pct": 1.8626,
+              "p_gt_zero": 1.0
+            }
+          },
+          "33": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 94.537,
+              "NoUltra+bias, bias set to 0": 91.995,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.0996,
+              "ci95_low_pct": 1.9093,
+              "ci95_high_pct": 2.2829,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.1879,
+              "ci95_low_pct": -0.3117,
+              "ci95_high_pct": -0.0632,
+              "p_gt_zero": 0.001
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.5423,
+              "ci95_low_pct": 2.3545,
+              "ci95_high_pct": 2.7307,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.6569,
+              "ci95_low_pct": 1.5355,
+              "ci95_high_pct": 1.7827,
+              "p_gt_zero": 1.0
+            }
+          },
+          "44": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 94.699,
+              "NoUltra+bias, bias set to 0": 92.339,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 2.2618,
+              "ci95_low_pct": 2.0795,
+              "ci95_high_pct": 2.4397,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": -0.3501,
+              "ci95_low_pct": -0.4675,
+              "ci95_high_pct": -0.2381,
+              "p_gt_zero": 0.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.3605,
+              "ci95_low_pct": 2.1768,
+              "ci95_high_pct": 2.5419,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.819,
+              "ci95_low_pct": 1.6855,
+              "ci95_high_pct": 1.9557,
+              "p_gt_zero": 1.0
+            }
+          }
+        }
+      },
+      "symmetric_carried_over": {
+        "11": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 92.43,
+            "NoUltra+bias, bias set to 0": 94.455
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -2.419,
+            "ci95_low_pct": -2.7191,
+            "ci95_high_pct": -2.116,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.7516,
+            "ci95_low_pct": 0.5224,
+            "ci95_high_pct": 1.0202,
+            "p_gt_zero": 1.0
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -2.0246,
+            "ci95_low_pct": -2.3305,
+            "ci95_high_pct": -1.7275,
+            "p_gt_zero": 0.0
+          }
+        },
+        "22": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 92.689,
+            "NoUltra+bias, bias set to 0": 94.616
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -2.1603,
+            "ci95_low_pct": -2.4682,
+            "ci95_high_pct": -1.8435,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.4929,
+            "ci95_low_pct": 0.2567,
+            "ci95_high_pct": 0.7378,
+            "p_gt_zero": 1.0
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -1.9272,
+            "ci95_low_pct": -2.2508,
+            "ci95_high_pct": -1.5975,
+            "p_gt_zero": 0.0
+          }
+        },
+        "33": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 92.912,
+            "NoUltra+bias, bias set to 0": 94.494
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -1.937,
+            "ci95_low_pct": -2.2184,
+            "ci95_high_pct": -1.6457,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.2695,
+            "ci95_low_pct": 0.0216,
+            "ci95_high_pct": 0.5214,
+            "p_gt_zero": 0.984
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -1.5819,
+            "ci95_low_pct": -1.8731,
+            "ci95_high_pct": -1.3005,
+            "p_gt_zero": 0.0
+          }
+        },
+        "44": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 93.421,
+            "NoUltra+bias, bias set to 0": 94.777
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -1.4284,
+            "ci95_low_pct": -1.7019,
+            "ci95_high_pct": -1.1382,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": -0.2391,
+            "ci95_low_pct": -0.4663,
+            "ci95_high_pct": -0.002,
+            "p_gt_zero": 0.0245
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -1.3566,
+            "ci95_low_pct": -1.636,
+            "ci95_high_pct": -1.0595,
+            "p_gt_zero": 0.0
+          }
+        }
+      },
+      "symmetric_retuned": {
+        "11": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 94.334,
+            "NoUltra+bias, bias set to 0": 94.436
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -0.2646,
+            "ci95_low_pct": -0.3732,
+            "ci95_high_pct": -0.157,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": -0.462,
+            "ci95_low_pct": -0.6891,
+            "ci95_high_pct": -0.2616,
+            "p_gt_zero": 0.0
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -0.1017,
+            "ci95_low_pct": -0.1728,
+            "ci95_high_pct": -0.0336,
+            "p_gt_zero": 0.002
+          }
+        },
+        "22": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 94.136,
+            "NoUltra+bias, bias set to 0": 94.135
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -0.463,
+            "ci95_low_pct": -0.6298,
+            "ci95_high_pct": -0.2942,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": -0.2636,
+            "ci95_low_pct": -0.4492,
+            "ci95_high_pct": -0.081,
+            "p_gt_zero": 0.0025
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": 0.001,
+            "ci95_low_pct": -0.0661,
+            "ci95_high_pct": 0.0672,
+            "p_gt_zero": 0.514
+          }
+        },
+        "33": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 94.2,
+            "NoUltra+bias, bias set to 0": 94.195
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -0.3988,
+            "ci95_low_pct": -0.5775,
+            "ci95_high_pct": -0.233,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": -0.3278,
+            "ci95_low_pct": -0.6003,
+            "ci95_high_pct": -0.0681,
+            "p_gt_zero": 0.007
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": 0.0049,
+            "ci95_low_pct": -0.0375,
+            "ci95_high_pct": 0.0484,
+            "p_gt_zero": 0.592
+          }
+        },
+        "44": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 93.914,
+            "NoUltra+bias, bias set to 0": 94.265
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -0.6851,
+            "ci95_low_pct": -0.8757,
+            "ci95_high_pct": -0.4985,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": -0.0415,
+            "ci95_low_pct": -0.1767,
+            "ci95_high_pct": 0.0869,
+            "p_gt_zero": 0.268
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -0.3514,
+            "ci95_low_pct": -0.5025,
+            "ci95_high_pct": -0.1965,
+            "p_gt_zero": 0.0
+          }
+        }
+      },
+      "summary_min_max_mean_diff_pct": {
+        "main_task (3 blocks x 4 generators)": {
+          "ablation costs (Full - NoUltra)": [
+            1.912,
+            2.103
+          ],
+          "bias variant recovers (NoUltra+bias - NoUltra)": [
+            1.8,
+            2.412
+          ],
+          "trace over the bias (Full - NoUltra+bias)": [
+            -0.35,
+            0.199
+          ],
+          "bias itself (NoUltra+bias - same parameters, bias 0)": [
+            2.345,
+            2.646
+          ],
+          "NoUltra+bias - PerChannel": [
+            1.35,
+            1.837
+          ]
+        },
+        "symmetric_carried_over (4 generators)": {
+          "ablation costs (Full - NoUltra)": [
+            -1.667,
+            -1.667
+          ],
+          "bias variant recovers (NoUltra+bias - NoUltra)": [
+            -2.419,
+            -1.428
+          ],
+          "trace over the bias (Full - NoUltra+bias)": [
+            -0.239,
+            0.752
+          ],
+          "bias itself (NoUltra+bias - same parameters, bias 0)": [
+            -2.025,
+            -1.357
+          ]
+        },
+        "symmetric_retuned (4 generators)": {
+          "ablation costs (Full - NoUltra)": [
+            -0.727,
+            -0.727
+          ],
+          "bias variant recovers (NoUltra+bias - NoUltra)": [
+            -0.685,
+            -0.265
+          ],
+          "trace over the bias (Full - NoUltra+bias)": [
+            -0.462,
+            -0.042
+          ],
+          "bias itself (NoUltra+bias - same parameters, bias 0)": [
+            -0.351,
+            0.005
+          ]
+        }
+      },
+      "trace_over_bias_intervals_main_task": {
+        "above zero": 2,
+        "include zero": 2,
+        "below zero": 8
+      }
+    },
+    "wide": {
+      "bias_range": [
+        -0.1,
+        0.8
+      ],
+      "tuned_biases": {
+        "main": {
+          "11": [
+            0.2179,
+            0.1494,
+            0.2636
+          ],
+          "22": [
+            0.0672,
+            0.2712,
+            0.3103
+          ],
+          "33": [
+            0.2757,
+            0.1703,
+            0.2629
+          ],
+          "44": [
+            0.2448,
+            0.4454,
+            0.323
+          ]
+        },
+        "symmetric": {
+          "11": [
+            0.0159,
+            -0.0452,
+            0.1637
+          ],
+          "22": [
+            0.0672,
+            -0.0064,
+            0.0289
+          ],
+          "33": [
+            0.0638,
+            0.1703,
+            0.0934
+          ],
+          "44": [
+            0.1497,
+            0.0319,
+            0.2448
+          ]
+        }
+      },
+      "main_task": {
+        "1000-1999": {
+          "11": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 93.863,
+              "NoUltra+bias, bias set to 0": 91.487,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.5729,
+              "ci95_low_pct": 1.4186,
+              "ci95_high_pct": 1.7355,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.426,
+              "ci95_low_pct": 0.3068,
+              "ci95_high_pct": 0.5347,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.3758,
+              "ci95_low_pct": 2.2131,
+              "ci95_high_pct": 2.5415,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.123,
+              "ci95_low_pct": 1.0001,
+              "ci95_high_pct": 1.2468,
+              "p_gt_zero": 1.0
+            }
+          },
+          "22": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 93.479,
+              "NoUltra+bias, bias set to 0": 91.44,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.1891,
+              "ci95_low_pct": 1.0118,
+              "ci95_high_pct": 1.3689,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.8098,
+              "ci95_low_pct": 0.6913,
+              "ci95_high_pct": 0.9281,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.0388,
+              "ci95_low_pct": 1.8718,
+              "ci95_high_pct": 2.204,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 0.7392,
+              "ci95_low_pct": 0.6091,
+              "ci95_high_pct": 0.8688,
+              "p_gt_zero": 1.0
+            }
+          },
+          "33": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 93.965,
+              "NoUltra+bias, bias set to 0": 91.72,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.6746,
+              "ci95_low_pct": 1.5065,
+              "ci95_high_pct": 1.8602,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.3243,
+              "ci95_low_pct": 0.1977,
+              "ci95_high_pct": 0.4458,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.2446,
+              "ci95_low_pct": 2.0632,
+              "ci95_high_pct": 2.4388,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.2247,
+              "ci95_low_pct": 1.1009,
+              "ci95_high_pct": 1.3469,
+              "p_gt_zero": 1.0
+            }
+          },
+          "44": {
+            "pct_of_bayes": {
+              "Full": 94.289,
+              "NoUltra": 92.29,
+              "NoUltra+bias": 93.969,
+              "NoUltra+bias, bias set to 0": 91.904,
+              "PerChannel": 92.74
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9989,
+              "ci95_low_pct": 1.8212,
+              "ci95_high_pct": 2.1721,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.6789,
+              "ci95_low_pct": 1.4329,
+              "ci95_high_pct": 1.9376,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.32,
+              "ci95_low_pct": 0.1664,
+              "ci95_high_pct": 0.4804,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.0649,
+              "ci95_low_pct": 1.8217,
+              "ci95_high_pct": 2.3263,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.229,
+              "ci95_low_pct": 1.0794,
+              "ci95_high_pct": 1.3748,
+              "p_gt_zero": 1.0
+            }
+          }
+        },
+        "3000-3999": {
+          "11": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 93.843,
+              "NoUltra+bias, bias set to 0": 91.417,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.7245,
+              "ci95_low_pct": 1.5611,
+              "ci95_high_pct": 1.8917,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.3784,
+              "ci95_low_pct": 0.2636,
+              "ci95_high_pct": 0.4935,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.4258,
+              "ci95_low_pct": 2.2603,
+              "ci95_high_pct": 2.5937,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.1495,
+              "ci95_low_pct": 1.0189,
+              "ci95_high_pct": 1.2807,
+              "p_gt_zero": 1.0
+            }
+          },
+          "22": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 93.413,
+              "NoUltra+bias, bias set to 0": 91.278,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.2942,
+              "ci95_low_pct": 1.125,
+              "ci95_high_pct": 1.4661,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.8087,
+              "ci95_low_pct": 0.6923,
+              "ci95_high_pct": 0.9238,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.1342,
+              "ci95_low_pct": 1.971,
+              "ci95_high_pct": 2.2963,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 0.7192,
+              "ci95_low_pct": 0.5862,
+              "ci95_high_pct": 0.8564,
+              "p_gt_zero": 1.0
+            }
+          },
+          "33": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 93.972,
+              "NoUltra+bias, bias set to 0": 91.57,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.8532,
+              "ci95_low_pct": 1.6671,
+              "ci95_high_pct": 2.0335,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.2496,
+              "ci95_low_pct": 0.1187,
+              "ci95_high_pct": 0.3783,
+              "p_gt_zero": 0.9995
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.4019,
+              "ci95_low_pct": 2.2124,
+              "ci95_high_pct": 2.5883,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.2782,
+              "ci95_low_pct": 1.1482,
+              "ci95_high_pct": 1.4088,
+              "p_gt_zero": 1.0
+            }
+          },
+          "44": {
+            "pct_of_bayes": {
+              "Full": 94.221,
+              "NoUltra": 92.118,
+              "NoUltra+bias": 93.913,
+              "NoUltra+bias, bias set to 0": 91.769,
+              "PerChannel": 92.693
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 2.1029,
+              "ci95_low_pct": 1.933,
+              "ci95_high_pct": 2.2793,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.795,
+              "ci95_low_pct": 1.5413,
+              "ci95_high_pct": 2.0434,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.3079,
+              "ci95_low_pct": 0.1583,
+              "ci95_high_pct": 0.4742,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.1444,
+              "ci95_low_pct": 1.8875,
+              "ci95_high_pct": 2.3938,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.22,
+              "ci95_low_pct": 1.0688,
+              "ci95_high_pct": 1.3607,
+              "p_gt_zero": 1.0
+            }
+          }
+        },
+        "5000-5999": {
+          "11": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 94.004,
+              "NoUltra+bias, bias set to 0": 91.616,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.5666,
+              "ci95_low_pct": 1.4078,
+              "ci95_high_pct": 1.7218,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.3451,
+              "ci95_low_pct": 0.2335,
+              "ci95_high_pct": 0.4608,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.3878,
+              "ci95_low_pct": 2.2224,
+              "ci95_high_pct": 2.5427,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.1239,
+              "ci95_low_pct": 0.9955,
+              "ci95_high_pct": 1.2508,
+              "p_gt_zero": 1.0
+            }
+          },
+          "22": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 93.624,
+              "NoUltra+bias, bias set to 0": 91.568,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.1865,
+              "ci95_low_pct": 1.0238,
+              "ci95_high_pct": 1.3414,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.7252,
+              "ci95_low_pct": 0.6138,
+              "ci95_high_pct": 0.8361,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.0557,
+              "ci95_low_pct": 1.8976,
+              "ci95_high_pct": 2.209,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 0.7438,
+              "ci95_low_pct": 0.6109,
+              "ci95_high_pct": 0.8781,
+              "p_gt_zero": 1.0
+            }
+          },
+          "33": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 94.138,
+              "NoUltra+bias, bias set to 0": 91.872,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.7007,
+              "ci95_low_pct": 1.5197,
+              "ci95_high_pct": 1.8684,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.211,
+              "ci95_low_pct": 0.0904,
+              "ci95_high_pct": 0.332,
+              "p_gt_zero": 1.0
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.2662,
+              "ci95_low_pct": 2.0832,
+              "ci95_high_pct": 2.4499,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.258,
+              "ci95_low_pct": 1.1331,
+              "ci95_high_pct": 1.3859,
+              "p_gt_zero": 1.0
+            }
+          },
+          "44": {
+            "pct_of_bayes": {
+              "Full": 94.349,
+              "NoUltra": 92.437,
+              "NoUltra+bias": 94.121,
+              "NoUltra+bias, bias set to 0": 92.037,
+              "PerChannel": 92.88
+            },
+            "ablation costs (Full - NoUltra)": {
+              "mean_diff_pct": 1.9117,
+              "ci95_low_pct": 1.7458,
+              "ci95_high_pct": 2.0771,
+              "p_gt_zero": 1.0
+            },
+            "bias variant recovers (NoUltra+bias - NoUltra)": {
+              "mean_diff_pct": 1.6832,
+              "ci95_low_pct": 1.4373,
+              "ci95_high_pct": 1.9275,
+              "p_gt_zero": 1.0
+            },
+            "trace over the bias (Full - NoUltra+bias)": {
+              "mean_diff_pct": 0.2286,
+              "ci95_low_pct": 0.0769,
+              "ci95_high_pct": 0.382,
+              "p_gt_zero": 0.998
+            },
+            "bias itself (NoUltra+bias - same parameters, bias 0)": {
+              "mean_diff_pct": 2.0832,
+              "ci95_low_pct": 1.8399,
+              "ci95_high_pct": 2.3204,
+              "p_gt_zero": 1.0
+            },
+            "NoUltra+bias - PerChannel": {
+              "mean_diff_pct": 1.2404,
+              "ci95_low_pct": 1.0976,
+              "ci95_high_pct": 1.3831,
+              "p_gt_zero": 1.0
+            }
+          }
+        }
+      },
+      "symmetric_carried_over": {
+        "11": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 93.151,
+            "NoUltra+bias, bias set to 0": 94.033
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -1.6979,
+            "ci95_low_pct": -1.9498,
+            "ci95_high_pct": -1.4294,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.0305,
+            "ci95_low_pct": -0.2017,
+            "ci95_high_pct": 0.2636,
+            "p_gt_zero": 0.5985
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -0.8814,
+            "ci95_low_pct": -1.1392,
+            "ci95_high_pct": -0.6247,
+            "p_gt_zero": 0.0
+          }
+        },
+        "22": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 92.334,
+            "NoUltra+bias, bias set to 0": 93.715
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -2.5154,
+            "ci95_low_pct": -2.7772,
+            "ci95_high_pct": -2.2518,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.848,
+            "ci95_low_pct": 0.6188,
+            "ci95_high_pct": 1.0979,
+            "p_gt_zero": 1.0
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -1.3812,
+            "ci95_low_pct": -1.6311,
+            "ci95_high_pct": -1.147,
+            "p_gt_zero": 0.0
+          }
+        },
+        "33": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 92.83,
+            "NoUltra+bias, bias set to 0": 94.466
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -2.0187,
+            "ci95_low_pct": -2.303,
+            "ci95_high_pct": -1.7362,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.3512,
+            "ci95_low_pct": 0.1052,
+            "ci95_high_pct": 0.5912,
+            "p_gt_zero": 0.9965
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -1.636,
+            "ci95_low_pct": -1.9026,
+            "ci95_high_pct": -1.3683,
+            "p_gt_zero": 0.0
+          }
+        },
+        "44": {
+          "pct_of_bayes": {
+            "Full": 93.182,
+            "NoUltra": 94.849,
+            "NoUltra+bias": 91.302,
+            "NoUltra+bias, bias set to 0": 94.488
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -1.6675,
+            "ci95_low_pct": -1.9124,
+            "ci95_high_pct": -1.4205,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -3.5474,
+            "ci95_low_pct": -3.9242,
+            "ci95_high_pct": -3.1676,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 1.8799,
+            "ci95_low_pct": 1.5897,
+            "ci95_high_pct": 2.185,
+            "p_gt_zero": 1.0
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -3.1864,
+            "ci95_low_pct": -3.5563,
+            "ci95_high_pct": -2.8194,
+            "p_gt_zero": 0.0
+          }
+        }
+      },
+      "symmetric_retuned": {
+        "11": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 93.835,
+            "NoUltra+bias, bias set to 0": 93.984
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -0.7641,
+            "ci95_low_pct": -0.9152,
+            "ci95_high_pct": -0.614,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.0375,
+            "ci95_low_pct": -0.1985,
+            "ci95_high_pct": 0.2587,
+            "p_gt_zero": 0.627
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -0.1491,
+            "ci95_low_pct": -0.233,
+            "ci95_high_pct": -0.0652,
+            "p_gt_zero": 0.0005
+          }
+        },
+        "22": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 93.794,
+            "NoUltra+bias, bias set to 0": 93.842
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -0.8046,
+            "ci95_low_pct": -1.0218,
+            "ci95_high_pct": -0.5953,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.078,
+            "ci95_low_pct": -0.1639,
+            "ci95_high_pct": 0.3228,
+            "p_gt_zero": 0.7205
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -0.0474,
+            "ci95_low_pct": -0.1214,
+            "ci95_high_pct": 0.0217,
+            "p_gt_zero": 0.0935
+          }
+        },
+        "33": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 93.988,
+            "NoUltra+bias, bias set to 0": 94.195
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -0.6111,
+            "ci95_low_pct": -0.852,
+            "ci95_high_pct": -0.3919,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": -0.1155,
+            "ci95_low_pct": -0.3702,
+            "ci95_high_pct": 0.156,
+            "p_gt_zero": 0.185
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -0.2073,
+            "ci95_low_pct": -0.3732,
+            "ci95_high_pct": -0.0612,
+            "p_gt_zero": 0.004
+          }
+        },
+        "44": {
+          "pct_of_bayes": {
+            "Full": 93.872,
+            "NoUltra": 94.599,
+            "NoUltra+bias": 93.41,
+            "NoUltra+bias, bias set to 0": 93.642
+          },
+          "ablation costs (Full - NoUltra)": {
+            "mean_diff_pct": -0.7266,
+            "ci95_low_pct": -0.9103,
+            "ci95_high_pct": -0.5528,
+            "p_gt_zero": 0.0
+          },
+          "bias variant recovers (NoUltra+bias - NoUltra)": {
+            "mean_diff_pct": -1.1886,
+            "ci95_low_pct": -1.4384,
+            "ci95_high_pct": -0.9507,
+            "p_gt_zero": 0.0
+          },
+          "trace over the bias (Full - NoUltra+bias)": {
+            "mean_diff_pct": 0.462,
+            "ci95_low_pct": 0.2389,
+            "ci95_high_pct": 0.6841,
+            "p_gt_zero": 1.0
+          },
+          "bias itself (NoUltra+bias - same parameters, bias 0)": {
+            "mean_diff_pct": -0.232,
+            "ci95_low_pct": -0.3998,
+            "ci95_high_pct": -0.0711,
+            "p_gt_zero": 0.002
+          }
+        }
+      },
+      "summary_min_max_mean_diff_pct": {
+        "main_task (3 blocks x 4 generators)": {
+          "ablation costs (Full - NoUltra)": [
+            1.912,
+            2.103
+          ],
+          "bias variant recovers (NoUltra+bias - NoUltra)": [
+            1.187,
+            1.853
+          ],
+          "trace over the bias (Full - NoUltra+bias)": [
+            0.211,
+            0.81
+          ],
+          "bias itself (NoUltra+bias - same parameters, bias 0)": [
+            2.039,
+            2.426
+          ],
+          "NoUltra+bias - PerChannel": [
+            0.719,
+            1.278
+          ]
+        },
+        "symmetric_carried_over (4 generators)": {
+          "ablation costs (Full - NoUltra)": [
+            -1.667,
+            -1.667
+          ],
+          "bias variant recovers (NoUltra+bias - NoUltra)": [
+            -3.547,
+            -1.698
+          ],
+          "trace over the bias (Full - NoUltra+bias)": [
+            0.03,
+            1.88
+          ],
+          "bias itself (NoUltra+bias - same parameters, bias 0)": [
+            -3.186,
+            -0.881
+          ]
+        },
+        "symmetric_retuned (4 generators)": {
+          "ablation costs (Full - NoUltra)": [
+            -0.727,
+            -0.727
+          ],
+          "bias variant recovers (NoUltra+bias - NoUltra)": [
+            -1.189,
+            -0.611
+          ],
+          "trace over the bias (Full - NoUltra+bias)": [
+            -0.116,
+            0.462
+          ],
+          "bias itself (NoUltra+bias - same parameters, bias 0)": [
+            -0.232,
+            -0.047
+          ]
+        }
+      },
+      "trace_over_bias_intervals_main_task": {
+        "above zero": 12,
+        "include zero": 0,
+        "below zero": 0
+      }
+    }
+  }
+}

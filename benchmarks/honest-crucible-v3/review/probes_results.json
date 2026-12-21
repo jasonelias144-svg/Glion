@@ -1,0 +1,50 @@
+{
+  "A_trials120": {
+    "pct": {
+      "pc": 92.693,
+      "my": 94.221,
+      "nu": 92.118
+    },
+    "my_minus_pc": {
+      "mean_diff_pct": 1.5279,
+      "ci95_low_pct": 1.3733,
+      "ci95_high_pct": 1.6762,
+      "p_gt_zero": 1.0
+    },
+    "my_minus_noultra": {
+      "mean_diff_pct": 2.1029,
+      "ci95_low_pct": 1.933,
+      "ci95_high_pct": 2.2793,
+      "p_gt_zero": 1.0
+    }
+  },
+  "A_trials600": {
+    "pct": {
+      "pc": 92.889,
+      "my": 94.387,
+      "nu": 92.366
+    },
+    "my_minus_pc": {
+      "mean_diff_pct": 1.4982,
+      "ci95_low_pct": 1.3389,
+      "ci95_high_pct": 1.657,
+      "p_gt_zero": 1.0
+    },
+    "my_minus_noultra": {
+      "mean_diff_pct": 2.0207,
+      "ci95_low_pct": 1.8596,
+      "ci95_high_pct": 2.1825,
+      "p_gt_zero": 1.0
+    }
+  },
+  "B_nc3_retuned": {
+    "full_pct": 93.872,
+    "noultra_pct": 94.599,
+    "full_minus_noultra": {
+      "mean_diff_pct": -0.7266,
+      "ci95_low_pct": -0.9103,
+      "ci95_high_pct": -0.5528,
+      "p_gt_zero": 0.0
+    }
+  }
+}

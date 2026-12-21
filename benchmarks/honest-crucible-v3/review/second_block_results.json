@@ -1,0 +1,449 @@
+{
+  "benchmark": "Honest-Crucible-v3-OP35",
+  "license": "CC0-1.0",
+  "mode": "held_out",
+  "python_version": "3.11.18",
+  "numpy_version": "2.4.6",
+  "elapsed_seconds": 52.5,
+  "spec": {
+    "n_meta": 2,
+    "n_sub": 4,
+    "n_actions": 4,
+    "n_obs": 5,
+    "n_steps": 180,
+    "p_stay_meta": 0.965,
+    "channel_amps": [
+      0.82,
+      0.62,
+      0.74,
+      0.56
+    ],
+    "polarity_cue_amp": 0.45,
+    "sigma": 0.48,
+    "symmetric_sub_control": false,
+    "zero_signal_control": false
+  },
+  "dev_seed_range": [
+    0,
+    99
+  ],
+  "eval_seed_range": [
+    3000,
+    3999
+  ],
+  "neg_control_seed_range": [
+    4000,
+    4199
+  ],
+  "search_seeds": [
+    101,
+    202,
+    303
+  ],
+  "tuning_trials_per_seed": 120,
+  "contenders": {
+    "Bayes-Optimal-Ceiling": {
+      "param_count": 0,
+      "dev_updates": 0,
+      "mean_utility": 0.775747,
+      "pct_of_bayes": 100.0,
+      "search_seed_pcts": [
+        100.0
+      ],
+      "spread_min_pct": 100.0,
+      "spread_max_pct": 100.0,
+      "spread_sd_pct": 0.0
+    },
+    "Naive-Instant-Argmax": {
+      "param_count": 0,
+      "dev_updates": 0,
+      "mean_utility": 0.573686,
+      "pct_of_bayes": 73.9527,
+      "search_seed_pcts": [
+        73.9527
+      ],
+      "spread_min_pct": 73.9527,
+      "spread_max_pct": 73.9527,
+      "spread_sd_pct": 0.0
+    },
+    "Dual-EMA-Symmetric": {
+      "param_count": 2,
+      "dev_updates": 120,
+      "mean_utility": 0.706788,
+      "pct_of_bayes": 91.1106,
+      "search_seed_pcts": [
+        91.1531,
+        91.1266,
+        91.0521
+      ],
+      "spread_min_pct": 91.0521,
+      "spread_max_pct": 91.1531,
+      "spread_sd_pct": 0.0428
+    },
+    "PerChannel-EMA-Argmax": {
+      "param_count": 9,
+      "dev_updates": 120,
+      "mean_utility": 0.719066,
+      "pct_of_bayes": 92.6934,
+      "search_seed_pcts": [
+        92.8085,
+        92.739,
+        92.5326
+      ],
+      "spread_min_pct": 92.5326,
+      "spread_max_pct": 92.8085,
+      "spread_sd_pct": 0.1172
+    },
+    "PerChannel-EMA-EU": {
+      "param_count": 10,
+      "dev_updates": 120,
+      "mean_utility": 0.718687,
+      "pct_of_bayes": 92.6445,
+      "search_seed_pcts": [
+        92.8649,
+        92.9376,
+        92.1311
+      ],
+      "spread_min_pct": 92.1311,
+      "spread_max_pct": 92.9376,
+      "spread_sd_pct": 0.3643
+    },
+    "MycoNet-Full-Argmax": {
+      "param_count": 12,
+      "dev_updates": 120,
+      "mean_utility": 0.730919,
+      "pct_of_bayes": 94.2212,
+      "search_seed_pcts": [
+        94.373,
+        94.1458,
+        94.145
+      ],
+      "spread_min_pct": 94.145,
+      "spread_max_pct": 94.373,
+      "spread_sd_pct": 0.1073,
+      "telemetry": [
+        {
+          "search_seed": 101,
+          "swap_count": 8526,
+          "max_pair_gap_at_swap": 0.671572,
+          "priming_active_rate": 0.9866,
+          "max_priming_delta": 0.416695,
+          "ultra_active_rate": 0.8702,
+          "max_ultra_delta": 0.271824
+        },
+        {
+          "search_seed": 202,
+          "swap_count": 7613,
+          "max_pair_gap_at_swap": 0.632677,
+          "priming_active_rate": 0.9896,
+          "max_priming_delta": 0.261314,
+          "ultra_active_rate": 0.7599,
+          "max_ultra_delta": 0.533365
+        },
+        {
+          "search_seed": 303,
+          "swap_count": 8767,
+          "max_pair_gap_at_swap": 0.647521,
+          "priming_active_rate": 0.9895,
+          "max_priming_delta": 0.922776,
+          "ultra_active_rate": 0.8202,
+          "max_ultra_delta": 0.374316
+        }
+      ]
+    },
+    "MycoNet-Full-EU": {
+      "param_count": 13,
+      "dev_updates": 120,
+      "mean_utility": 0.729169,
+      "pct_of_bayes": 93.9956,
+      "search_seed_pcts": [
+        94.2982,
+        93.9463,
+        93.7425
+      ],
+      "spread_min_pct": 93.7425,
+      "spread_max_pct": 94.2982,
+      "spread_sd_pct": 0.2295,
+      "telemetry": [
+        {
+          "search_seed": 101,
+          "swap_count": 8461,
+          "max_pair_gap_at_swap": 0.736419,
+          "priming_active_rate": 0.989,
+          "max_priming_delta": 0.595492,
+          "ultra_active_rate": 0.903,
+          "max_ultra_delta": 0.622484
+        },
+        {
+          "search_seed": 202,
+          "swap_count": 7139,
+          "max_pair_gap_at_swap": 0.688298,
+          "priming_active_rate": 0.9888,
+          "max_priming_delta": 0.417675,
+          "ultra_active_rate": 0.625,
+          "max_ultra_delta": 0.46463
+        },
+        {
+          "search_seed": 303,
+          "swap_count": 6435,
+          "max_pair_gap_at_swap": 0.668763,
+          "priming_active_rate": 0.9885,
+          "max_priming_delta": 0.433517,
+          "ultra_active_rate": 0.8016,
+          "max_ultra_delta": 0.272898
+        }
+      ]
+    },
+    "MycoNet-SignOnly": {
+      "param_count": 12,
+      "dev_updates": 120,
+      "mean_utility": 0.727659,
+      "pct_of_bayes": 93.801,
+      "search_seed_pcts": [
+        93.9435,
+        93.7089,
+        93.7505
+      ],
+      "spread_min_pct": 93.7089,
+      "spread_max_pct": 93.9435,
+      "spread_sd_pct": 0.1022,
+      "telemetry": [
+        {
+          "search_seed": 101,
+          "swap_count": 0,
+          "max_pair_gap_at_swap": 0.0,
+          "priming_active_rate": 0.9866,
+          "max_priming_delta": 0.416686,
+          "ultra_active_rate": 0.8702,
+          "max_ultra_delta": 0.271824
+        },
+        {
+          "search_seed": 202,
+          "swap_count": 0,
+          "max_pair_gap_at_swap": 0.0,
+          "priming_active_rate": 0.9896,
+          "max_priming_delta": 0.26128,
+          "ultra_active_rate": 0.7599,
+          "max_ultra_delta": 0.533365
+        },
+        {
+          "search_seed": 303,
+          "swap_count": 0,
+          "max_pair_gap_at_swap": 0.0,
+          "priming_active_rate": 0.9895,
+          "max_priming_delta": 0.922705,
+          "ultra_active_rate": 0.8202,
+          "max_ultra_delta": 0.374316
+        }
+      ]
+    },
+    "MycoNet-NoPriming": {
+      "param_count": 12,
+      "dev_updates": 120,
+      "mean_utility": 0.731508,
+      "pct_of_bayes": 94.2972,
+      "search_seed_pcts": [
+        94.3587,
+        93.9915,
+        94.5416
+      ],
+      "spread_min_pct": 93.9915,
+      "spread_max_pct": 94.5416,
+      "spread_sd_pct": 0.2287,
+      "telemetry": [
+        {
+          "search_seed": 101,
+          "swap_count": 8526,
+          "max_pair_gap_at_swap": 0.671572,
+          "priming_active_rate": 0.0,
+          "max_priming_delta": 0.0,
+          "ultra_active_rate": 0.8702,
+          "max_ultra_delta": 0.271824
+        },
+        {
+          "search_seed": 202,
+          "swap_count": 8123,
+          "max_pair_gap_at_swap": 0.668693,
+          "priming_active_rate": 0.0,
+          "max_priming_delta": 0.0,
+          "ultra_active_rate": 0.7401,
+          "max_ultra_delta": 0.218389
+        },
+        {
+          "search_seed": 303,
+          "swap_count": 8767,
+          "max_pair_gap_at_swap": 0.647521,
+          "priming_active_rate": 0.0,
+          "max_priming_delta": 0.0,
+          "ultra_active_rate": 0.8202,
+          "max_ultra_delta": 0.374316
+        }
+      ]
+    },
+    "MycoNet-NoUltrastable": {
+      "param_count": 12,
+      "dev_updates": 120,
+      "mean_utility": 0.714606,
+      "pct_of_bayes": 92.1184,
+      "search_seed_pcts": [
+        92.1109,
+        91.9845,
+        92.2597
+      ],
+      "spread_min_pct": 91.9845,
+      "spread_max_pct": 92.2597,
+      "spread_sd_pct": 0.1125,
+      "telemetry": [
+        {
+          "search_seed": 101,
+          "swap_count": 8576,
+          "max_pair_gap_at_swap": 0.738949,
+          "priming_active_rate": 0.9895,
+          "max_priming_delta": 0.247353,
+          "ultra_active_rate": 0.0,
+          "max_ultra_delta": 0.0
+        },
+        {
+          "search_seed": 202,
+          "swap_count": 7613,
+          "max_pair_gap_at_swap": 0.632677,
+          "priming_active_rate": 0.9896,
+          "max_priming_delta": 0.261314,
+          "ultra_active_rate": 0.0,
+          "max_ultra_delta": 0.0
+        },
+        {
+          "search_seed": 303,
+          "swap_count": 9136,
+          "max_pair_gap_at_swap": 0.668726,
+          "priming_active_rate": 0.9884,
+          "max_priming_delta": 1.446106,
+          "ultra_active_rate": 0.0,
+          "max_ultra_delta": 0.0
+        }
+      ]
+    },
+    "MycoNet-NoPriming-NoUltra": {
+      "param_count": 12,
+      "dev_updates": 120,
+      "mean_utility": 0.716297,
+      "pct_of_bayes": 92.3363,
+      "search_seed_pcts": [
+        92.1928,
+        92.2308,
+        92.5854
+      ],
+      "spread_min_pct": 92.1928,
+      "spread_max_pct": 92.5854,
+      "spread_sd_pct": 0.1768,
+      "telemetry": [
+        {
+          "search_seed": 101,
+          "swap_count": 8576,
+          "max_pair_gap_at_swap": 0.738949,
+          "priming_active_rate": 0.0,
+          "max_priming_delta": 0.0,
+          "ultra_active_rate": 0.0,
+          "max_ultra_delta": 0.0
+        },
+        {
+          "search_seed": 202,
+          "swap_count": 8123,
+          "max_pair_gap_at_swap": 0.668693,
+          "priming_active_rate": 0.0,
+          "max_priming_delta": 0.0,
+          "ultra_active_rate": 0.0,
+          "max_ultra_delta": 0.0
+        },
+        {
+          "search_seed": 303,
+          "swap_count": 9136,
+          "max_pair_gap_at_swap": 0.668726,
+          "priming_active_rate": 0.0,
+          "max_priming_delta": 0.0,
+          "ultra_active_rate": 0.0,
+          "max_ultra_delta": 0.0
+        }
+      ]
+    }
+  },
+  "paired_bootstrap_95ci_pct": {
+    "MycoNet-Full-Argmax - Dual-EMA-Symmetric": {
+      "mean_diff_pct": 3.1106,
+      "ci95_low_pct": 2.8895,
+      "ci95_high_pct": 3.3283,
+      "p_gt_zero": 1.0
+    },
+    "MycoNet-Full-Argmax - PerChannel-EMA-Argmax": {
+      "mean_diff_pct": 1.5279,
+      "ci95_low_pct": 1.3733,
+      "ci95_high_pct": 1.6762,
+      "p_gt_zero": 1.0
+    },
+    "MycoNet-Full-EU - MycoNet-Full-Argmax": {
+      "mean_diff_pct": -0.2256,
+      "ci95_low_pct": -0.3058,
+      "ci95_high_pct": -0.1487,
+      "p_gt_zero": 0.0
+    },
+    "MycoNet-Full-EU - PerChannel-EMA-EU": {
+      "mean_diff_pct": 1.3511,
+      "ci95_low_pct": 1.2025,
+      "ci95_high_pct": 1.4991,
+      "p_gt_zero": 1.0
+    },
+    "PerChannel-EMA-EU - PerChannel-EMA-Argmax": {
+      "mean_diff_pct": -0.0488,
+      "ci95_low_pct": -0.1451,
+      "ci95_high_pct": 0.0529,
+      "p_gt_zero": 0.17
+    },
+    "MycoNet-Full-Argmax - MycoNet-SignOnly": {
+      "mean_diff_pct": 0.4203,
+      "ci95_low_pct": 0.364,
+      "ci95_high_pct": 0.477,
+      "p_gt_zero": 1.0
+    },
+    "MycoNet-Full-Argmax - MycoNet-NoPriming": {
+      "mean_diff_pct": -0.076,
+      "ci95_low_pct": -0.1491,
+      "ci95_high_pct": -0.0074,
+      "p_gt_zero": 0.0165
+    },
+    "MycoNet-Full-Argmax - MycoNet-NoUltrastable": {
+      "mean_diff_pct": 2.1029,
+      "ci95_low_pct": 1.933,
+      "ci95_high_pct": 2.2793,
+      "p_gt_zero": 1.0
+    },
+    "MycoNet-Full-Argmax - MycoNet-NoPriming-NoUltra": {
+      "mean_diff_pct": 1.8849,
+      "ci95_low_pct": 1.7037,
+      "ci95_high_pct": 2.0649,
+      "p_gt_zero": 1.0
+    }
+  },
+  "negative_controls": {
+    "NC1_zero_signal": {
+      "bayes_utility": 0.481687,
+      "myconet_full_utility": 0.330584,
+      "dual_ema_utility": 0.325409,
+      "myconet_minus_bayes": -0.151103
+    },
+    "NC2_fixed_polarity": {
+      "bayes_utility": 0.791904,
+      "myconet_full_pct": 96.6376,
+      "myconet_signonly_pct": 96.6328,
+      "full_minus_signonly_pct": 0.0048,
+      "swap_count_on_fixed_polarity": 557
+    },
+    "NC3_symmetric_sub_regime": {
+      "bayes_utility": 0.844125,
+      "myconet_full_pct": 93.4933,
+      "myconet_no_priming_pct": 93.3008,
+      "myconet_no_ultrastable_pct": 94.6335,
+      "full_minus_no_priming_pct": 0.1925,
+      "full_minus_no_ultrastable_pct": -1.1402
+    }
+  }
+}

@@ -29,6 +29,17 @@ already say this for Cycle 8; this note covers the earlier Bricks.
   task. I reproduced the run and checked
   it on fresh seeds; [the review](../benchmarks/honest-crucible/REVIEW.md) has
   the figures and limits.
+- **The Honest Crucible v3 (2026-12-21, OP-35).** On an uneven,
+  multi-timescale task built for the three parts the first Crucible found
+  idle, Gemini's preregistered predictions all hold, on Gemini's held-out
+  seeds and on a fresh block. The conductance swap helps a little; priming
+  does not. The ultrastable part's ablation costs about 2 points, but on this
+  task one constant bias toward REPAIR recovers most or all of them, so the
+  task does not show that the part adds anything over a constant. The part
+  itself is not a constant, and on a symmetric control both it and such a
+  bias hurt. The task was built to suit these parts;
+  [the review](../benchmarks/honest-crucible-v3/REVIEW.md) has the figures
+  and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,
   SQLite resume, Open Worlds conformance, sandbox limits, geometry counts and
   the provenance scan of source documents are correctness tests, not
