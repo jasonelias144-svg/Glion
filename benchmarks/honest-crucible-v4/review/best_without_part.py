@@ -13,7 +13,8 @@ the two gains, Full's own tuned weights with that part switched off and no retun
 (review/nesting_checks_results.json). NoConductance lacks the swap too, since the swap needs
 conductance. The rivals (PerChannel-EMA and the others) lack every MycoNet part and are left out,
 so the figures are measured within MycoNet. Full's lead over the picked candidate on the two
-held-out blocks is reported. Picking on dev and scoring on held-out blocks treats every part alike, and a
+held-out blocks is reported, with each part's candidates, so a change to the sets shows in the
+results. Picking on dev and scoring on held-out blocks treats every part alike, and a
 candidate that a variant's own search missed can still be picked.
 
 Also listed: the search misses that the same-weights candidates expose. When Full's weights with a
@@ -80,7 +81,8 @@ for part, cands in CANDIDATES.items():
     for i, seed in enumerate(SEEDS):
         name = min(cands, key=lambda n: cands[n]["dev"][i])  # smallest lead on dev = best candidate
         c = cands[name]
-        rows.append({"search_seed": int(seed), "picked_on_dev": name, "full_lead_dev": r4(c["dev"][i]),
+        rows.append({"search_seed": int(seed), "candidates": sorted(cands), "picked_on_dev": name,
+                     "full_lead_dev": r4(c["dev"][i]),
                      "full_lead_gemini_block": r4(c["gemini_block"][i]),
                      "full_lead_fresh_block": r4(c["fresh_block"][i])})
     best[part] = rows

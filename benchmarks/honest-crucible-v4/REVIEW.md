@@ -115,9 +115,11 @@ only that nothing beats the ceiling.
    includes priming's share.
    - **Within MycoNet.** The rivals lack every MycoNet part but are left out.
      Counted, PerChannel-EMA+Bias would be picked for conductance on all three
-     seeds, and conductance's figure would fall to +0.81 to +1.14; it would
-     also be picked for the Spitzenkörper filter on seeds 202 and 303. The
-     swap, ultrastable and priming rows would not change.
+     seeds, and conductance's figure would fall to +0.81 to +1.14. It would
+     also be picked for the Spitzenkörper filter on seeds 202 and 303, where
+     that figure would rise (on seed 202, from +0.78 to +1.14 on Gemini's
+     block and from +0.84 to +1.08 on the fresh one). The swap, ultrastable
+     and priming rows would not change.
    - **Unequal candidate counts.** Conductance and the Spitzenkörper filter
      have one candidate each, the swap three and each gain four, and more
      candidates give more chances of a small lead. On seed 101 the ultrastable
@@ -135,28 +137,34 @@ only that nothing beats the ceiling.
 
    Any one candidate can only overstate, on the dev seeds, what a part adds
    over the best setting without it; that is why the best is picked. For the
-   gains, Full's weights with a gain off overstate a lot, because Full's other
-   weights were tuned with the gains on: on seed 101, both gains = 0 in Full's
-   weights costs 2.06 points on Gemini's block, against 0.00 for
-   NoPriming-NoUltra, retuned. For the swap, Full's weights with the swap off
-   did better on the dev seeds than SignOnly's own search on two seeds (101
-   and 202).
+   gains, Full's weights with a gain off usually overstate, often by a lot,
+   because Full's other weights were tuned with the gains on: on seed 101,
+   both gains = 0 in Full's weights costs 2.06 points on Gemini's block,
+   against 0.00 for NoPriming-NoUltra, retuned. But on the dev seeds they did
+   better than NoPriming's own search on seed 101 and NoUltrastable's on seed
+   303, as Full's weights with the swap off did better than SignOnly's on
+   seeds 101 and 202 (item 5).
 
 ## What the results mean, and what they do not
 
 - **Measured, on every search seed and both blocks:** with the bias in every
   variant, MycoNet leads PerChannel-EMA+Bias, and conductance and the
   Spitzenkörper filter each add to it. Conductance adds most, about 1.6
-  points over the other MycoNet variants (item 6).
+  points over NoConductance, the only MycoNet variant without it (item 6).
 - **The conductance swap is small, but above zero on every seed.** It is a
-  switch, not a gain, so no MycoNet setting turns it off and item 5's first
-  check does not apply to it, though its second paragraph lists SignOnly's
-  misses. Under the one measure in item 6, Full leads the best candidate
-  without the swap by +0.18 to +0.52 on the held-out blocks. Like the
-  ultrastable part and priming, this is within reach of the search's error:
-  SignOnly's own search missed by 0.30 on seed 101, more than the swap's
-  smallest figure, and a better search can only shrink these leads. So the
-  task shows the swap above zero here, but not how much it adds. The same
+  switch, not a gain, so no value of Full's parameters turns it off and item
+  5's first check does not apply to it, though its second paragraph lists
+  SignOnly's misses. Under the one measure in item 6, Full leads the best
+  candidate without the swap by +0.18 to +0.52 on the held-out blocks. Like
+  the ultrastable part and priming, this is within reach of the search's
+  error, which runs both ways. SignOnly's own search missed by 0.30 on seed
+  101, more than the swap's smallest figure, and Full's own search missed by
+  0.34 on seed 202 (item 5). A better search for the variants without the
+  swap could only shrink Full's lead on the dev seeds, and not always on the
+  held-out blocks: on seed 101, Full's weights with the swap off beat SignOnly
+  on dev, yet Full leads them by more on Gemini's block (+0.39 against +0.27).
+  So the measured lead is above zero on every seed, but the task does not show
+  how much the swap adds. The same
   measure gives the ultrastable part +0.34 to +0.50 on seeds 202 and 303, and
   +0.00 to +0.03 on seed 101. So, as far as this measure can tell (the two
   rows have different candidates; item 6), the swap's difference from the
