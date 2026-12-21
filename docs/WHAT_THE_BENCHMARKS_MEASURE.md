@@ -33,9 +33,10 @@ already say this for Cycle 8; this note covers the earlier Bricks.
   multi-timescale task built for the three parts the first Crucible found
   idle, Gemini's preregistered predictions all hold, on Gemini's held-out
   seeds and on a fresh block. The conductance swap helps a little; priming
-  does not. The ultrastable part's ablation costs about 2 points, but one
-  constant bias toward REPAIR recovers most of them, so as coded the part is
-  mostly that bias. The task was built to suit these parts;
+  does not. The ultrastable part's ablation costs about 2 points, but on this
+  task one constant bias toward REPAIR recovers most of them; the part itself
+  is not constant, and costs much less than such a bias on a symmetric
+  control. The task was built to suit these parts;
   [the review](../benchmarks/honest-crucible-v3/REVIEW.md) has the figures
   and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,

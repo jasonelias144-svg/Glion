@@ -101,11 +101,16 @@ def fit_noultra_bias(dev, seed):
 
 
 def self_check(dev):
-    """A bias of 0 must reproduce Gemini's run_batch exactly."""
+    """A bias of 0 must reproduce Gemini's run_batch exactly, and the bias must
+    reach the final choice: +100 gives REPAIR (action 3) on every step, -100 on
+    none. (The second independent reviewer of Glion #6 suggested the second
+    check, since a bias of 0 cannot show that the wrapper is reached.)"""
     obs, _ = dev
     for flags in ({}, {"use_ultrastable": False}):
         pol = MycoNetV11V3Policy(MycoNetV3Params(), spec=SPEC, **flags)
         assert np.array_equal(pol.run_batch(obs), actions(MycoNetV3Params(), obs, 0.0, **flags)), flags
+        assert np.all(actions(MycoNetV3Params(), obs, 100.0, **flags) == 3), flags
+        assert not np.any(actions(MycoNetV3Params(), obs, -100.0, **flags) == 3), flags
     assert myconet.np is np
 
 

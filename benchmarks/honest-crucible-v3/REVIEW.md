@@ -94,7 +94,8 @@ statistically clear (its interval excludes zero); it is still inside P4.
      ultrastable ablation removes both the mechanism and MycoNet's only bias
      toward REPAIR. The probe adds a fourth variant: MycoNet without the
      ultrastable part, plus one tuned constant on the REPAIR score. A bias of
-     0 reproduces Gemini's actions exactly.
+     0 reproduces Gemini's actions exactly, and a bias of ±100 gives REPAIR
+     on every step or on none, so the bias reaches each choice.
 
 | Block | Ablation costs | One constant bias recovers | The trace adds over the bias | NoUltra + bias vs PerChannel-EMA |
 | --- | --- | --- | --- | --- |
@@ -114,20 +115,31 @@ review comment, not in `review/`.
   3.0 points above a symmetric one. The conductance swap helps a little (+0.4
   to +0.5); priming does not. The swap acts here: in the first Crucible's code
   it was a no-op.
-- **The ultrastable part is mostly a REPAIR bias.** Its ablation costs about
-  2 points, as P2 predicted, but one constant bias toward REPAIR recovers
-  +1.6 to +1.9 of them. Over that bias, the trace itself adds a few tenths of a
-  point (+0.18 to +0.38). With the bias, MycoNet without the part still leads
-  PerChannel-EMA by +1.2 to +1.3, so MycoNet's lead over the rival does not
-  come mainly from the ultrastable part. That corrects `gemini-0038`, which
-  says the part "drives MycoNet … ahead of the fair … rival", and the first
-  version of this review.
+- **On this task, most of the ultrastable part's gain is what a constant
+  REPAIR bias gives.** Its ablation costs about 2 points, as P2 predicted,
+  but one tuned constant bias toward REPAIR recovers +1.6 to +1.9 of them.
+  Over that bias, the trace adds about 0.2 to 0.5 of a point: +0.18 to +0.38
+  in `review/bias_probe.py`, and +0.34 to +0.48 when the second independent
+  reviewer let the bias range reach 0.80 (the 0.40 cap was close to binding).
+  With the bias, MycoNet without the part still leads PerChannel-EMA by +1.2
+  to +1.3, so MycoNet's lead over the rival does not come mainly from the
+  ultrastable part. That corrects `gemini-0038`, which says the part "drives
+  MycoNet … ahead of the fair … rival", and the first version of this review.
+- **The part is not a constant, though.** The second independent reviewer
+  found that its term varies about as much as its mean, reaches half its gain
+  on only 37–46% of steps, and is about three times larger during LESION than
+  in the other sub-regimes. On the symmetric control (policies tuned on the
+  main task, as in Gemini's NC-3), a tuned constant REPAIR bias costs −3.0 to
+  −3.4 points, where the part costs −1.1 to −1.7. So the probe measures how
+  much of the part's gain a constant could give on this task, not what the
+  part is.
 - **Names and mechanisms.** The results are about these mechanisms as coded,
   not the ideas their names point to.
   - The "ultrastable" part is a viability trace driven by the lesion sensor
     that adds a bias toward REPAIR once it falls below a floor
-    (`myconet_v11.py` lines 171–182). It reorganises no parameters, and it is
-    active on 75–87% of steps across the three tuned policies.
+    (`myconet_v11.py` lines 171–182). It reorganises no parameters. It is
+    active on 75–87% of steps across the three tuned policies, counting any
+    value above 10⁻⁶, its decaying tail included.
   - "Priming" is a leaky integrator of the STORM sensor with a fixed onset of
     0.30 (line 159). Against noise of 0.48 it is on 98.5–99.0% of steps,
     which is Gemini's own explanation of the null result.
@@ -135,11 +147,14 @@ review comment, not in `review/`.
   these parts something to act on, which is what OP-35 asked for. It shows the
   parts can help when a task has the structure they were made for, not that
   they help in general. The symmetric controls show the ultrastable part hurts
-  when that structure is removed, as a REPAIR bias would.
+  when that structure is removed, though much less than a constant REPAIR
+  bias does.
 - **The rival.** PerChannel-EMA tunes 8 parameters (Gemini's count of 9
   includes a bias fixed at 0) and already has a leaky integrator on the
   lesion channel (`alpha_sub[3]`) and a static REPAIR bias. What it lacks is
-  the rectified, clipped, thresholded trace, which adds the few tenths above.
+  the rectified, clipped, thresholded trace. Inside MycoNet that trace adds
+  the few tenths above; added to PerChannel-EMA, it cost −0.58 (the first
+  independent reviewer's reverse probe).
 - **The gap.** MycoNet remains about 5.7 points below the ceiling. Gemini's
   expected-utility readout does not close it, which points to the quality of
   the evidence, not the final choice.
@@ -160,9 +175,9 @@ this for the ultrastable part only.
 
 Gemini designed the task, the ceiling, the rivals and the ablations,
 preregistered six predictions with frozen code before running the held-out
-seeds, and reported the priming result as a null, with its cause. The
+seeds, and reported the priming result as a null, with its cause. The first
 independent reviewer of Glion #6 found the REPAIR-bias explanation and the
-missing zip.
+missing zip; the second showed that the part itself is not a constant.
 
 ## Reproduce
 
