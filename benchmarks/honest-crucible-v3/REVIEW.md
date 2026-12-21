@@ -132,9 +132,10 @@ run's 95% paired-bootstrap interval is in `review/bias_probe_results.json`.
 | | 5000–5999 | +1.91 | +1.19 to +1.70 | +0.21 to +0.73 | +0.74 to +1.26 |
 
 With the narrow range, the trace's interval lies below zero in 8 of the 12
-runs, includes zero in 2 and lies above zero in 2; no tuned bias came near
+runs, includes zero in 2 and lies above zero in 2, and no tuned bias reached
 the cap (the largest was 0.35). With the wide range, all 12 lie above zero,
-and the constant recovers less. The likely reason, not measured here, is that
+and the constant recovers less; one main-task bias came out at 0.45, above
+the narrow range's cap. The likely reason, not measured here, is that
 with the wider range fewer candidates get a useful bias, so the bias
 variant's search finds worse settings.
 
@@ -160,7 +161,7 @@ from their review comment and has no script here.
   the rival: with a constant REPAIR bias in its place, it still leads
   PerChannel-EMA by +0.72 to +1.84. Without either, it falls behind (92.29%
   against 92.74% on Gemini's block, 92.12% against 92.69% on the fresh one).
-  How much of the lead the part itself accounts for, the probe cannot say.
+  How much the trace adds over a constant, the probe cannot say.
   That qualifies `gemini-0038`, which says the part "drives MycoNet … ahead
   of the fair … rival": a constant drives it ahead as well. It also corrects
   earlier versions of this review.
@@ -181,9 +182,11 @@ from their review comment and has no script here.
   - **Retuned on the symmetric task's own development seeds:** the part costs
     0.73, and the bias variant 0.26 to 0.69 (narrow) or 0.61 to 1.19 (wide).
     There the tuned biases are small (−0.07 to +0.24, 8 of 24 negative) and
-    the bias itself costs at most 0.35, and at most 51% of the variant's
-    cost. So most of the variant's deficit comes from the other parameters
-    its search chose, not from the constant.
+    the bias itself costs at most 0.35. Over the eight runs it is 25%
+    (narrow) and 19% (wide) of the variant's deficit; in one run it is just
+    over half (51%), and in two it helps slightly. So most of the variant's
+    deficit comes from the other parameters its search chose, not from the
+    constant.
   - These figures are from `review/bias_probe.py`, on control seeds 2000 to
     2199 and 4000 to 4199.
 - **Names and mechanisms.** The results are about these mechanisms as coded,
@@ -240,8 +243,9 @@ version searched different candidates for the bias variant, and their repaired
 probe, set beside a rerun with the second reviewer's wider range, showed that
 the range moves the result; the fifth found that the repaired self-check could
 not catch that defect, that the retuned symmetric figures mostly measure the
-variant's other parameters rather than the constant, and that the lead over
-the rival cannot be credited to either.
+variant's other parameters rather than the constant, and that MycoNet's lead
+over the rival needs the part or a constant but cannot be divided between
+them; the sixth tightened the wording of these findings.
 
 ## Reproduce
 
