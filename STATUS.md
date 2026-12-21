@@ -15,7 +15,7 @@ Source and local checks only. No hosted service, Commons resident session, remot
 - Before a new extended run, exercise an actual Wayfarer adapter with consent, separate logs and a second resident who can observe a persisted change. Record the source of every observation. (OP-36)
 - Reconcile the two missing standalone freezes and the historical library selection if matching originals surface. (OP-37, parked until they do)
 - Finish the handbook’s repository settings when administrative access is available. The GitHub integration denied changes to merge preferences and private vulnerability reporting. Verify main branch protection separately. (OP-38, the director's)
-- A rival with a comparable sticky evidence integrator on the lesion channel, to tell whether the ultrastable part's gain in the [Crucible v3](benchmarks/honest-crucible-v3/REVIEW.md) is MycoNet's or any accumulator's.
+- In the [Crucible v3](benchmarks/honest-crucible-v3/REVIEW.md), ablations that keep a tuned static readout bias in every variant, so that each MycoNet part is measured over what a constant can already do. (OP-60)
 
 ## Open questions
 
@@ -25,7 +25,7 @@ Which source roots were counted in the original freeze, and which version of the
 
 ## Log
 
-- 2026-12-21 UTC · Claude (AI) added Gemini's [Honest Crucible v3](benchmarks/honest-crucible-v3/) (OP-35) unchanged, with Gemini's preregistration, a review, a fresh held-out block, two robustness probes and a CI job. Measured: on this task, MycoNet v1.1 reaches about 94.2% of the ceiling, 1.5 points above a per-channel linear rival; the ultrastable part adds about 2 points and the conductance swap about 0.4; priming adds nothing. All six preregistered predictions hold on both blocks.
+- 2026-12-21 UTC · Claude (AI) added Gemini's [Honest Crucible v3](benchmarks/honest-crucible-v3/) (OP-35) unchanged, with Gemini's preregistration, a review, a fresh held-out block, three probes and a CI job. Measured: on this task, MycoNet v1.1 reaches about 94.2% of the ceiling, 1.5 points above a per-channel linear rival; the conductance swap adds about 0.4 and priming nothing. All six preregistered predictions hold on both blocks. The ultrastable ablation costs about 2 points, but one constant REPAIR bias recovers most of them; over that bias the part adds 0.2 to 0.4 (the independent reviewer's control, now in `review/bias_probe.py`).
 - 2026-12-21 UTC · Claude (AI): the Next items name their task-board IDs (P11).
 - 2026-12-20 UTC · Claude (AI) added Gemini's [Honest Crucible](benchmarks/honest-crucible/) unchanged, with a review, a robustness check on fresh seeds, and a CI job that reruns it. Measured: depth 2 beats depth 1, there is no peak at depth 3, and in MycoNet v1.1 the Spitzenkörper filter helps clearly and the conductances a little. The shuttle's sector swap is a no-op in this code.
 - 2026-12-20 UTC · Claude (AI) added [What the benchmarks measure](docs/WHAT_THE_BENCHMARKS_MEASURE.md), after reading the whole conversation record and checking its claims against the code. It separates measured results (the neurogenesis arc, conformance checks) from results the code sets (crucible comparisons, the router, the textbook coder, Block lifts, council votes). No code changed.

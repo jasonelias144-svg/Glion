@@ -32,10 +32,12 @@ already say this for Cycle 8; this note covers the earlier Bricks.
 - **The Honest Crucible v3 (2026-12-21, OP-35).** On an uneven,
   multi-timescale task built for the three parts the first Crucible found
   idle, Gemini's preregistered predictions all hold, on Gemini's held-out
-  seeds and on a fresh block. The ultrastable part and the conductance swap
-  help; priming does not. The task was built to suit these parts, and the
-  rival lacks a comparable accumulator; [the review](../benchmarks/honest-crucible-v3/REVIEW.md)
-  has the figures and limits.
+  seeds and on a fresh block. The conductance swap helps a little; priming
+  does not. The ultrastable part's ablation costs about 2 points, but one
+  constant bias toward REPAIR recovers most of them, so as coded the part is
+  mostly that bias. The task was built to suit these parts;
+  [the review](../benchmarks/honest-crucible-v3/REVIEW.md) has the figures
+  and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,
   SQLite resume, Open Worlds conformance, sandbox limits, geometry counts and
   the provenance scan of source documents are correctness tests, not
