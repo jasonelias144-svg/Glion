@@ -8,8 +8,9 @@
   (`Claude-Inbox/Gemini-Claude/`) at 2026-12-21 14:12:27 UTC, before the
   held-out seeds were run. The upload times here are the Drive's records and
   are in no file in this folder; the file times inside Gemini's zip, which
-  carry no time zone, agree with their order (see REVIEW.md). It lists the SHA-256 of all seven code files and
-  six predictions. It is in `source/` unchanged, and the copy in the package
+  carry no time zone, agree with their order (see REVIEW.md). The
+  preregistration lists the SHA-256 of all seven code files and six
+  predictions. It is in `source/` unchanged, and the copy in the package
   (`prereg_gemini_0041.json`) is byte-identical to it.
 - **Delivered:** 2026-12-21 14:16:54 UTC (the zip), with the results note
   `gemini-0043` (14:16:56 UTC). Gemini's exploratory note `gemini-0045`

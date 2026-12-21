@@ -5,13 +5,15 @@ Usage (from benchmarks/honest-crucible-v4):
     python3 -B review/best_without_part.py review/best_without_part_results.json
 Reads only the committed results files; no NumPy, under a second.
 
-For each MycoNet part and each search seed (101, 202, 303), every candidate that lacks the part
-is listed, and the one that scores best on the dev seeds 0..99 is picked. The candidates are the
-variants Gemini tuned (results_op60.json for Gemini's block 1000..1999,
+For each MycoNet part and each search seed (101, 202, 303), the MycoNet candidates that lack the
+part are listed, and the one that scores best on the dev seeds 0..99 is picked. The candidates are
+the MycoNet variants Gemini tuned (results_op60.json for Gemini's block 1000..1999,
 review/fresh_block_results.json for dev and the fresh block 7000..7999), plus, for the swap and
 the two gains, Full's own tuned weights with that part switched off and no retuning
-(review/nesting_checks_results.json). Full's lead over the picked candidate on the two held-out
-blocks is reported. Picking on dev and scoring on held-out blocks treats every part alike, and a
+(review/nesting_checks_results.json). NoConductance lacks the swap too, since the swap needs
+conductance. The rivals (PerChannel-EMA and the others) lack every MycoNet part and are left out,
+so the figures are measured within MycoNet. Full's lead over the picked candidate on the two
+held-out blocks is reported. Picking on dev and scoring on held-out blocks treats every part alike, and a
 candidate that a variant's own search missed can still be picked.
 
 Also listed: the search misses that the same-weights candidates expose. When Full's weights with a
@@ -50,6 +52,7 @@ CANDIDATES = {
     "conductance": {"NoConductance, tuned": tuned("MycoNet-NoConductance+Bias")},
     "Spitzenkorper filter": {"NoSpitzenkorper, tuned": tuned("MycoNet-NoSpitzenkorper+Bias")},
     "conductance swap": {"SignOnly, tuned": tuned("MycoNet-SignOnly+Bias"),
+                         "NoConductance, tuned": tuned("MycoNet-NoConductance+Bias"),
                          "Full's weights, swap off": same_weights("swap off")},
     "ultrastable part": {"NoUltrastable, tuned": tuned("MycoNet-NoUltrastable+Bias"),
                          "NoPriming-NoUltra, tuned": tuned("MycoNet-NoPriming-NoUltra+Bias"),

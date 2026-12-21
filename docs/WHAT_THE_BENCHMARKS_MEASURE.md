@@ -46,9 +46,9 @@ already say this for Cycle 8; this note covers the earlier Bricks.
   and the Spitzenkörper filter help clearly on every search seed. The
   conductance swap's gain is small but above zero on every seed. The
   ultrastable part's gain is comparable on two seeds and about zero on the
-  third, and priming's is smaller; together the two add about 0.35 points on
-  average, but the search cannot divide that between them. All three are
-  within reach of the search's own error.
+  third, and priming's is smaller on two of the three; together those two add
+  about 0.35 points on average, but the search cannot divide that between
+  them. All three are within reach of the search's own error.
   [The review](../benchmarks/honest-crucible-v4/REVIEW.md) has the figures
   and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,
