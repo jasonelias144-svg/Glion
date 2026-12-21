@@ -34,9 +34,10 @@ already say this for Cycle 8; this note covers the earlier Bricks.
   idle, Gemini's preregistered predictions all hold, on Gemini's held-out
   seeds and on a fresh block. The conductance swap helps a little; priming
   does not. The ultrastable part's ablation costs about 2 points, but on this
-  task one constant bias toward REPAIR recovers most of them. The part itself
-  is not a constant, though on a symmetric control it and such a bias cost
-  about the same once both are retuned there. The task was built to suit these parts;
+  task one constant bias toward REPAIR recovers most or all of them, so the
+  task does not show that the part adds anything over a constant. The part
+  itself is not a constant, and on a symmetric control both it and such a
+  bias hurt. The task was built to suit these parts;
   [the review](../benchmarks/honest-crucible-v3/REVIEW.md) has the figures
   and limits.
 - **Conformance and engineering checks.** The cryptographic test vectors,
