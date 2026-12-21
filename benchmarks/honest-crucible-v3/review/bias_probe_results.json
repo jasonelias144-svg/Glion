@@ -1,5 +1,5 @@
 {
-  "self_check": "a bias of 0 reproduces Gemini's actions exactly",
+  "self_check": "a bias of 0 reproduces Gemini's actions exactly; +100 and -100 give REPAIR on every step and on none",
   "repair_bias_per_search_seed": {
     "101": 0.3695,
     "202": 0.3138,

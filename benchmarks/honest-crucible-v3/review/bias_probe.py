@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Is the ultrastable part's gain a stand-in for a static REPAIR bias?
 
-The independent reviewer of Glion #6 proposed this control and the method
+The first independent reviewer of Glion #6 proposed this control and the method
 (their script is in their review comment); this is that probe, restructured,
 with a self-check. MycoNet has no static per-channel bias, while
 PerChannel-EMA has one, so MycoNet-NoUltrastable loses both the ultrastable
@@ -12,7 +12,8 @@ final choice, separates the two.
 - Gemini's code is unchanged: the bias is added by wrapping NumPy's argmax for
   the one call that makes the final choice in run_batch (a 4-wide score,
   axis 1). The self-check below confirms that a bias of 0 reproduces Gemini's
-  actions exactly.
+  actions exactly, and that a bias of +100 or -100 gives REPAIR on every step
+  or on none.
 - Tuning follows Gemini's fit_variant_on_dev: 120 random-search trials on dev
   seeds 0 to 99, Gemini's parameter ranges, search seeds 101, 202 and 303,
   plus one extra draw per trial for the bias, from -0.10 to 0.40
@@ -125,7 +126,7 @@ def main():
             "PerChannel": PerChannelEMAV3Policy.fit_on_dev(*dev, SPEC, search_seed=s),
             "NoUltra+bias": fit_noultra_bias(dev, s),
         }
-    out = {"self_check": "a bias of 0 reproduces Gemini's actions exactly",
+    out = {"self_check": "a bias of 0 reproduces Gemini's actions exactly; +100 and -100 give REPAIR on every step and on none",
            "repair_bias_per_search_seed": {str(s): round(fitted[s]["NoUltra+bias"][1], 4) for s in SEARCH_SEEDS},
            "blocks": {}}
     for first in BLOCKS:
