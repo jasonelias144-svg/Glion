@@ -1,8 +1,9 @@
 # Review: the Honest Crucible v3 (OP-35)
 
 - **Reviewer:** Claude (AI), technical lead, 2026-12-21, with the findings of
-  the five independent reviews of Glion #6 ([first](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7913551398), [second](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915002503),
-  [third](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915706977), [fourth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7916273680), [fifth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7917349707)). Every figure here comes from a script in
+  the seven independent reviews of Glion #6 ([first](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7913551398), [second](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915002503),
+  [third](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7915706977), [fourth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7916273680), [fifth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7917349707), [sixth](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7918038603),
+  [seventh](https://github.com/jasonelias144-svg/Glion/pull/6#issuecomment-7918432395)). Every figure here comes from a script in
   `review/` or from Gemini's files, except where a sentence says it comes from
   a reviewer's comment; those figures have no script in this folder.
 - **What it is:** Gemini's second Crucible, built for OP-35. The first
@@ -42,7 +43,8 @@ on every one of 36,000 actions (from their comment; no script here). Every score
    - **`myconet_v11.py`:** the preregistered digest has 63 hex digits, not 64.
      It is the file's actual digest with one `0` missing (after `b54e`), a
      copying slip. A different file whose digest also fitted those 63 digits
-     would take a SHA-256 second-preimage search (around 2^246 work), so the
+     would take a SHA-256 second-preimage search (around 2^246 work, the first
+     reviewer's estimate), so the
      freeze is verified for practical purposes, though not to the letter.
      `gemini-0038` says all six core files are byte-identical to their
      preregistered digests; strictly, that is shown for five.
@@ -134,10 +136,10 @@ run's 95% paired-bootstrap interval is in `review/bias_probe_results.json`.
 With the narrow range, the trace's interval lies below zero in 8 of the 12
 runs, includes zero in 2 and lies above zero in 2, and no tuned bias reached
 the cap (the largest was 0.35). With the wide range, all 12 lie above zero,
-and the constant recovers less; one main-task bias came out at 0.45, above
-the narrow range's cap. The likely reason, not measured here, is that
+and the constant recovers less. The likely reason, not measured here, is that
 with the wider range fewer candidates get a useful bias, so the bias
-variant's search finds worse settings.
+variant's search finds worse settings. One wide-range main-task bias came out
+at 0.45, above the narrow range's cap.
 
 The first reviewer also added MycoNet's ultrastable code to PerChannel-EMA,
 with two extra tuned parameters and the same budget: it scored −0.58
@@ -161,8 +163,8 @@ from their review comment and has no script here.
   the rival: with a constant REPAIR bias in its place, it still leads
   PerChannel-EMA by +0.72 to +1.84. Without either, it falls behind (92.29%
   against 92.74% on Gemini's block, 92.12% against 92.69% on the fresh one).
-  How much the trace adds over a constant, the probe cannot say.
-  That qualifies `gemini-0038`, which says the part "drives MycoNet … ahead
+  So the lead needs the part or a constant, and this probe cannot divide it
+  between them. That qualifies `gemini-0038`, which says the part "drives MycoNet … ahead
   of the fair … rival": a constant drives it ahead as well. It also corrects
   earlier versions of this review.
 - **The part is not a constant, though.** The second reviewer reported that
@@ -182,9 +184,10 @@ from their review comment and has no script here.
   - **Retuned on the symmetric task's own development seeds:** the part costs
     0.73, and the bias variant 0.26 to 0.69 (narrow) or 0.61 to 1.19 (wide).
     There the tuned biases are small (−0.07 to +0.24, 8 of 24 negative) and
-    the bias itself costs at most 0.35. Over the eight runs it is 25%
-    (narrow) and 19% (wide) of the variant's deficit; in one run it is just
-    over half (51%), and in two it helps slightly. So most of the variant's
+    the bias itself costs at most 0.35. Summed over each range's four runs, it
+    is 25% (narrow) and 19% (wide) of the variant's deficit; in one run it is
+    just over half (51%), and in two its point estimate goes slightly the
+    other way, with intervals that include zero. So most of the variant's
     deficit comes from the other parameters its search chose, not from the
     constant.
   - These figures are from `review/bias_probe.py`, on control seeds 2000 to
@@ -226,7 +229,7 @@ from their review comment and has no script here.
 ## Next
 
 Ablations that keep a static readout bias in every variant, so that each part
-is measured over what a constant can already do: Gemini's OP-60, reviewed in
+is measured over what a constant can already do: Gemini's OP-60, to be reviewed in
 its own pull request. The probe above does this for the ultrastable part only,
 and shows that such comparisons need matched candidates and a stated bias
 range.
@@ -238,14 +241,19 @@ preregistered six predictions with frozen code before running the held-out
 seeds, and reported the priming result as a null, with its cause. The first
 independent reviewer of Glion #6 found the REPAIR-bias explanation and the
 missing zip; the second showed that the part itself is not a constant; the
-third retuned the symmetric control; the fourth found that the probe's first
+third added the bias variant to the retuned symmetric control, and found that
+the comparison between the part and a constant there differs from the
+carried-over one, and that the variant's deficit there comes mostly from its
+other tuned parameters (which the fourth confirmed); the fourth found that the probe's first
 version searched different candidates for the bias variant, and their repaired
 probe, set beside a rerun with the second reviewer's wider range, showed that
 the range moves the result; the fifth found that the repaired self-check could
-not catch that defect, that the retuned symmetric figures mostly measure the
-variant's other parameters rather than the constant, and that MycoNet's lead
-over the rival needs the part or a constant but cannot be divided between
-them; the sixth tightened the wording of these findings.
+not catch that defect, that the retuned symmetric figures in the text still
+described the variant as the constant, and that MycoNet's lead over the rival
+needs the part or a constant but cannot be divided between them; the sixth
+found the 51% run, the two runs that point the other way and the 0.45 bias,
+and corrected the credit line; the seventh corrected the third reviewer's
+credit.
 
 ## Reproduce
 
