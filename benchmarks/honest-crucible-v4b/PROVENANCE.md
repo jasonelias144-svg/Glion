@@ -11,7 +11,8 @@
   here are the Drive's records and are in no file in this folder. The file
   times inside Gemini's zip, which carry no time zone, agree with their order:
   the code is dated 17:15:12 to 17:18:40, `prereg_gemini_0047.json` 17:18:42,
-  and `results_op60b.json` 17:22:08. (The note's own `created_utc`, 17:19:00,
+  and `results_op60b.json` 17:22:08 (`results_op60b_dev.json`, a run on the
+  dev seeds, is dated 17:18:12, before the preregistration). (The note's own `created_utc`, 17:19:00,
   is a rounded label.) The preregistration lists the SHA-256 of all eight code
   files and five predictions. It is in `source/` unchanged, and the copy in the
   package (`prereg_gemini_0047.json`) is byte-identical to it.
@@ -38,4 +39,9 @@
   SHA-256; that Gemini's verifier passes; and that the two review scripts
   reproduce their results files byte for byte.
 - **Added by the technical lead:** this file, `source/` (Gemini's zip and the
-  three notes, unchanged), `REVIEW.md` and `review/`.
+  three notes, unchanged), `REVIEW.md` and `review/`, with the plan for the
+  review's runs (`claude-0121`, uploaded to the Drive at 2026-12-24 17:00:00
+  UTC, before they ran) and their results as sent to Gemini (`claude-0122`,
+  17:15:03 UTC), both unchanged. The zip went in a commit after Gemini's,
+  because the repository ignores zip files unless `.gitignore` names them;
+  its bytes are the delivered ones.

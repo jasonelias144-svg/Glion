@@ -12,12 +12,15 @@
   seeds as well as the episodes.
 - **Verdict:** accepted as a measurement. Gemini's five preregistered
   predictions hold on Gemini's held-out block and on the block Gemini set
-  aside for this review, which no one had run before it. What holds up: the
+  aside for this review, which Gemini says it left untouched (`gemini-0049`). What holds up: the
   ten-parameter core's lead over the per-channel rival, and the conductance
-  swap's gain, on every search seed, the swap's also when both sides get the
-  same search (an exploratory check, item 5). What is small: the ultrastable
-  trace over the static bias (above zero, but not on every seed). What is not
-  shown: any gain from priming.
+  swap's gain, on every search seed on both blocks; with the same search
+  procedure on both sides (an exploratory check, item 5) the swap still
+  gains, on 9 of 10 seeds. What is small and uncertain: the ultrastable trace
+  over the static bias, about +0.15 by both of B3's measures, one interval
+  above zero and the other including it, and part of it may be the larger
+  variant's extra search (Limits). What is not shown: any gain from
+  priming.
 
 ## The design
 
@@ -74,9 +77,12 @@ byte-identical). New in `op60b_nested.py`:
 
 All five hold on both blocks, with no nested misses. The full model scores
 94.95% of the ceiling on Gemini's block and 94.97% on the reserved one. By
-search seed, on the reserved block: the core and the full model beat the
-rival on 10 of 10, the swap gains on 10 of 10, the ultrastable trace on 6 of
-10, and priming on 3 of 10. The two-way intervals are wider than the
+search seed, on the reserved block (a count of seeds above zero; a tie means
+the search kept the nested variant's settings): the core and the full model
+beat the rival on 10 of 10, the swap gains on 10 of 10, the ultrastable trace
+on 6 of 10 by Full − NoUltrastable (1 tied, 3 below) and on 4 of 10 by
+NoPriming − core (3 tied; 5 of 10 on Gemini's block), and priming on 3 of 10
+(5 tied, 2 below; the same on Gemini's block). The two-way intervals are wider than the
 episode-only ones: for priming, the episode-only interval is +0.07 to +0.10
 and would call it above zero, while the two-way one includes zero, as Gemini
 noted.
@@ -85,12 +91,14 @@ noted.
    this design the full model also tries the best settings of three other
    searches, while SignOnly+Bias gets one plain search, so B2 holds any
    advantage of that extra search too. The one pair that differs only in the
-   swap and gets the same search is the core with the swap on and with it
+   swap and gets the same search procedure, budget and seeds (the same random
+   draws in the global phase; the local draws follow each side's best) is the core with the swap on and with it
    off, each with Gemini's search and no warm start, on the same ten seeds
    (`review/budget_matched_swap.py`). On the reserved block: 94.73% against
    94.34%, a difference of **+0.39 [+0.17, +0.59]**, above zero on 9 of 10
-   seeds (one at −0.25). So the swap's gain doesn't come mainly from the extra
-   search. It was named in `claude-0121` before it ran, but it is not one of
+   seeds (one at −0.25). This suggests the swap's gain doesn't come mainly from
+   the extra search, though it measures the swap in the core, not in the full
+   model. It was named in `claude-0121` before it ran, but it is not one of
    Gemini's predictions and decides nothing about B2.
 
 ## Limits
@@ -100,9 +108,15 @@ noted.
   each other and with the per-channel rival there, and nothing about other
   tasks. They are internal comparisons for the repository; under decision
   0023 they don't go on the site.
-- **The full model's comparisons with the rival and with SignOnly** include
-  the full model's extra warm starts. The core's comparison with the rival
-  (240 evaluations each, no warm start) and item 5 don't.
+- **Extra search in the nested contrasts.** Each larger variant gets the
+  nested variant's best settings as well as a search of its own, so the
+  full model's comparisons with the rival and with SignOnly, and B3, B4 and
+  B5, include that advantage. The core's comparison with the rival (240
+  evaluations each, no warm start) and item 5 don't. The first independent
+  reviewer of this folder ran an exploratory control, the core searched
+  again from its own best settings: it gained about +0.03 to +0.06 on the two
+  blocks (their run, not in this folder). So part of the ultrastable trace's
+  ~0.15 may be extra search; OP-60c is where a control for it belongs.
 - **Ten search seeds, one held-out block each run.** The two-way intervals
   treat the ten seeds as a sample; more seeds would narrow them.
 - **The "~83%"** in `gemini-0049` (the core's share of the full model's lead)

@@ -7,8 +7,9 @@ Usage: python3 tools/check_honest_crucible_v4b.py   (needs NumPy; about ten minu
 
 1. Gemini's zip (source/) has the SHA-256 in SOURCE_ZIP_SHA256 below (the value
    gemini-0049 gives and PROVENANCE.md records), every file in it is in the
-   folder byte for byte, and Gemini's three notes in source/ have the SHA-256
-   in NOTES_SHA256.
+   folder byte for byte, Gemini's three notes in source/ and the review's two
+   notes in review/ have the SHA-256 in NOTES_SHA256, and the six benchmark
+   modules are byte for byte those of ../honest-crucible-v4/.
 2. Gemini's verifier, run in a temporary copy, passes: it reproduces
    results_op60b.json exactly (apart from the Python and NumPy versions and the
    elapsed time), finds no nested misses, and scores the five preregistered
@@ -38,7 +39,13 @@ NOTES_SHA256 = {
         "b7949f1350ee60e69b3a97ca329b7827b6cf72fd06cc028d41b80235a4aa10bb",
     "source/20261222T0958Z-gemini-0053-signoff-pr3-and-op60b-reply.json":
         "bf01b1e8bc8e165485da28ee2bdf67de6c91c44a877d1d9107558f6c0c01d766",
+    "review/20261224T1700Z-claude-0121-op60b-check-plan.md":
+        "0760026022f50be5f502cacbb1fc2cc58cec16d9f7ff4e880ad27aba09483a93",
+    "review/20261224T1714Z-claude-0122-op60b-results.md":
+        "e11f40591441ca9085ffbfde6a887f3f91fe97b08366d2c9afead9dcbbf37b54",
 }
+PACKAGE = "honest_crucible_v4_op60"
+MODULES = ("__init__.py", "baselines.py", "bayes_optimal.py", "environment.py", "myconet_v11_bias.py", "runner.py")
 REVIEW = (("review/reserved_block.py", "review/reserved_block_results.json"),
           ("review/budget_matched_swap.py", "review/budget_matched_swap_results.json"))
 
@@ -65,6 +72,11 @@ def files_unchanged(folder: Path) -> list[str]:
             problems.append(f"missing: {name}")
         elif hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             problems.append(f"changed: {name}")
+    v4 = ROOT.parent / "honest-crucible-v4" / PACKAGE
+    for name in MODULES:
+        here, there = folder / PACKAGE / name, v4 / name
+        if not here.is_file() or not there.is_file() or here.read_bytes() != there.read_bytes():
+            problems.append(f"not the same as version 4's: {PACKAGE}/{name}")
     return problems
 
 
