@@ -46,6 +46,7 @@ The original experiment scripts can modify evidence files. The two commands abov
 | [Honest Crucible](benchmarks/honest-crucible/) | Depth and MycoNet compared with the answer hidden, against the Bayes-optimal ceiling |
 | [Honest Crucible v3](benchmarks/honest-crucible-v3/) | Gemini's uneven, multi-timescale task (OP-35): which MycoNet parts help, with preregistered predictions |
 | [Honest Crucible v4](benchmarks/honest-crucible-v4/) | Gemini's ablations on the v3 task with a static readout bias in every variant (OP-60) |
+| [Honest Crucible v4b](benchmarks/honest-crucible-v4b/) | Gemini's follow-up (OP-60b): nested searches by warm start, ten search seeds, intervals over seeds and episodes |
 | [File index](history/source-map.csv) | Every original file, its source package and its destination in this edition |
 | [Recovery guide](docs/rebuild_glion95.md) | How the archive owner can reproduce the original private tree |
 | [Current status](STATUS.md) | Maintenance, tests and next steps |

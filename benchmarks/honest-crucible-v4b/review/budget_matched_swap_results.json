@@ -1,0 +1,57 @@
+{
+ "dev_utility_on_minus_off_per_seed": [
+  0.004338,
+  0.004031,
+  0.000724,
+  0.003792,
+  0.005466,
+  0.002506,
+  0.004028,
+  0.004449,
+  0.00195,
+  0.003153
+ ],
+ "eval_seed_range": [
+  11000,
+  11999
+ ],
+ "on_minus_off_pct": {
+  "episode_only_ci95_high_pct": 0.4472,
+  "episode_only_ci95_low_pct": 0.3323,
+  "mean_diff_pct": 0.3892,
+  "per_seed_mean_diffs_pct": [
+   0.3773,
+   0.5219,
+   0.0115,
+   0.3434,
+   0.9353,
+   0.5436,
+   0.7704,
+   0.4247,
+   -0.253,
+   0.2165
+  ],
+  "seed_max_pct": 0.9353,
+  "seed_min_pct": -0.253,
+  "seed_sd_pct": 0.3276,
+  "seeds_gt_zero": 9,
+  "twoway_ci95_high_pct": 0.5944,
+  "twoway_ci95_low_pct": 0.1728,
+  "twoway_p_gt_zero": 0.9995
+ },
+ "search_seeds": [
+  101,
+  202,
+  303,
+  404,
+  505,
+  606,
+  707,
+  808,
+  909,
+  1010
+ ],
+ "swap_off_eval_pct": 94.3378,
+ "swap_on_eval_pct": 94.727,
+ "what": "Exploratory, not preregistered: NoPriming-NoUltra+Bias, swap on - swap off, identical search (claude-0121, step 3)"
+}
