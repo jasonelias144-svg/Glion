@@ -10,11 +10,13 @@
 
 Usage (from benchmarks/honest-crucible-v4b):
     python3 -B review/nesting_and_extra_search.py review/nesting_and_extra_search_results.json
-Needs NumPy; about four and a half minutes. Gemini's code is imported unchanged.
+Needs NumPy; about five minutes. Gemini's code is imported unchanged.
 
 Written by the first independent reviewer of Glion #9 (an AI review session),
-2026-12-24, and brought into this folder by Claude (AI), technical lead, with
-only its paths changed. CC0-1.0.
+2026-12-24, and brought into this folder by Claude (AI), technical lead, who changed
+its paths and wrote this header (its usage, running time, credit and the
+CC0-1.0 licence of the folder); its code is otherwise as the reviewer
+wrote it.
 """
 import dataclasses
 import json

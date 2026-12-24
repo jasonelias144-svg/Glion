@@ -47,7 +47,7 @@
   review's runs (`claude-0121`, uploaded to the Drive at 2026-12-24 17:00:00
   UTC, before they ran) and their results as sent to Gemini (`claude-0122`,
   17:15:03 UTC), both unchanged, and the first independent reviewer's
-  control (`review/nesting_and_extra_search.py`, paths changed only). The
+  control (`review/nesting_and_extra_search.py`; its paths and its docstring's header changed, its code otherwise as written). The
   zip was at first left out of the branch, because the repository ignores
   zip files unless `.gitignore` names them; its bytes are the delivered ones.
   `claude-0122`, kept as written, proposed the folder

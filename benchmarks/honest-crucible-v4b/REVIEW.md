@@ -114,7 +114,7 @@ zero, while the two-way one includes zero on both, as Gemini noted.
   B5, include that advantage. The core's comparison with the rival (240
   evaluations each, no warm start) and item 5 don't. The first independent
   reviewer of this folder ran an exploratory control
-  (`review/nesting_and_extra_search.py`, theirs, with its results file): the
+  (`review/nesting_and_extra_search.py`, theirs, with its results file; only its paths and its docstring's header were changed here): the
   core searched again from its own best settings, with the same search seed
   and with another, gained about +0.03 to +0.06 on the two blocks, each
   interval including zero. So part of the ultrastable trace's ~0.15 may be
@@ -140,4 +140,4 @@ python3 -B review/nesting_and_extra_search.py /tmp/nesting.json
 ```
 
 Or `python3 tools/check_honest_crucible_v4b.py` from the repository root,
-which CI runs (about ten minutes).
+which CI runs (about fifteen minutes).
