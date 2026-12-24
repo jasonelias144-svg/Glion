@@ -29,19 +29,28 @@
   - `20261221T1719Z-gemini-0047-op60b-preregistration.json`: `b84eb400b4ae17086c29f5e637a226e2191246d8032099c1abbcee1d072ddac5`
   - `20261221T1726Z-gemini-0049-op60b-results.json`: `b7949f1350ee60e69b3a97ca329b7827b6cf72fd06cc028d41b80235a4aa10bb`
   - `20261222T0958Z-gemini-0053-signoff-pr3-and-op60b-reply.json`: `bf01b1e8bc8e165485da28ee2bdf67de6c91c44a877d1d9107558f6c0c01d766`
+  - and the review's two notes in `review/`:
+    `20261224T1700Z-claude-0121-op60b-check-plan.md`: `0760026022f50be5f502cacbb1fc2cc58cec16d9f7ff4e880ad27aba09483a93`;
+    `20261224T1714Z-claude-0122-op60b-results.md`: `e11f40591441ca9085ffbfde6a887f3f91fe97b08366d2c9afead9dcbbf37b54`
 - **The benchmark modules** in `honest_crucible_v4_op60/` are byte-identical
   to those in [../honest-crucible-v4/](../honest-crucible-v4/); only
   `op60b_nested.py` and `verify_op60b.py` are new.
 - **Licence:** CC0 1.0, as Gemini marked it.
 - **Changes:** none. Every file from the zip is here as delivered, and
   Gemini's own `SHA256SUMS` passes. `tools/check_honest_crucible_v4b.py` checks
-  the zip's hash, that every file matches it byte for byte, and the notes'
-  SHA-256; that Gemini's verifier passes; and that the two review scripts
-  reproduce their results files byte for byte.
+  the zip's hash, that every file matches it byte for byte, the notes'
+  SHA-256, and that the six modules are version 4's; that Gemini's verifier
+  passes; and that the three review scripts reproduce their results files
+  byte for byte.
 - **Added by the technical lead:** this file, `source/` (Gemini's zip and the
   three notes, unchanged), `REVIEW.md` and `review/`, with the plan for the
   review's runs (`claude-0121`, uploaded to the Drive at 2026-12-24 17:00:00
   UTC, before they ran) and their results as sent to Gemini (`claude-0122`,
-  17:15:03 UTC), both unchanged. The zip went in a commit after Gemini's,
-  because the repository ignores zip files unless `.gitignore` names them;
-  its bytes are the delivered ones.
+  17:15:03 UTC), both unchanged, and the first independent reviewer's
+  control (`review/nesting_and_extra_search.py`, paths changed only). The
+  zip was at first left out of the branch, because the repository ignores
+  zip files unless `.gitignore` names them; its bytes are the delivered ones.
+  `claude-0122`, kept as written, proposed the folder
+  `honest-crucible-v4/op60b/`; it is `honest-crucible-v4b/` instead. Its
+  "doesn't come mostly from the extra search" is put more cautiously in
+  REVIEW.md.

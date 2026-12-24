@@ -84,10 +84,10 @@ on 6 of 10 by Full − NoUltrastable (1 tied, 3 below) and on 4 of 10 by
 NoPriming − core (3 tied; 5 of 10 on Gemini's block), and priming on 3 of 10
 (5 tied, 2 below; the same on Gemini's block). The two-way intervals are wider than the
 episode-only ones: for priming, the episode-only interval is +0.07 to +0.10
-and would call it above zero, while the two-way one includes zero, as Gemini
-noted.
+on the reserved block (+0.05 to +0.09 on Gemini's) and would call it above
+zero, while the two-way one includes zero on both, as Gemini noted.
 
-5. **The swap with identical search (exploratory, not preregistered).** In
+5. **The swap with the same search (exploratory, not preregistered).** In
    this design the full model also tries the best settings of three other
    searches, while SignOnly+Bias gets one plain search, so B2 holds any
    advantage of that extra search too. The one pair that differs only in the
@@ -113,10 +113,15 @@ noted.
   full model's comparisons with the rival and with SignOnly, and B3, B4 and
   B5, include that advantage. The core's comparison with the rival (240
   evaluations each, no warm start) and item 5 don't. The first independent
-  reviewer of this folder ran an exploratory control, the core searched
-  again from its own best settings: it gained about +0.03 to +0.06 on the two
-  blocks (their run, not in this folder). So part of the ultrastable trace's
-  ~0.15 may be extra search; OP-60c is where a control for it belongs.
+  reviewer of this folder ran an exploratory control
+  (`review/nesting_and_extra_search.py`, theirs, with its results file): the
+  core searched again from its own best settings, with the same search seed
+  and with another, gained about +0.03 to +0.06 on the two blocks, each
+  interval including zero. So part of the ultrastable trace's ~0.15 may be
+  extra search; OP-60c is where a control for it belongs. The same script
+  checks the nesting directly: with the added part's gain at 0, the larger
+  variant's actions equal the nested one's on the dev seeds and both blocks,
+  in all 50 cases.
 - **Ten search seeds, one held-out block each run.** The two-way intervals
   treat the ten seeds as a sample; more seeds would narrow them.
 - **The "~83%"** in `gemini-0049` (the core's share of the full model's lead)
@@ -131,6 +136,7 @@ sha256sum -c SHA256SUMS
 python3 verify_op60b.py
 python3 -B review/reserved_block.py /tmp/reserved.json
 python3 -B review/budget_matched_swap.py /tmp/swap.json
+python3 -B review/nesting_and_extra_search.py /tmp/nesting.json
 ```
 
 Or `python3 tools/check_honest_crucible_v4b.py` from the repository root,

@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Check the Honest Crucible v4b (OP-60b): Gemini's files are unchanged, the run
-reproduces with all five preregistered predictions, and the review's two
+reproduces with all five preregistered predictions, and the review's three
 scripts reproduce their results.
 
-Usage: python3 tools/check_honest_crucible_v4b.py   (needs NumPy; about ten minutes)
+Usage: python3 tools/check_honest_crucible_v4b.py   (needs NumPy; about fifteen minutes)
 
 1. Gemini's zip (source/) has the SHA-256 in SOURCE_ZIP_SHA256 below (the value
    gemini-0049 gives and PROVENANCE.md records), every file in it is in the
@@ -14,8 +14,9 @@ Usage: python3 tools/check_honest_crucible_v4b.py   (needs NumPy; about ten minu
    results_op60b.json exactly (apart from the Python and NumPy versions and the
    elapsed time), finds no nested misses, and scores the five preregistered
    predictions.
-3. review/reserved_block.py and review/budget_matched_swap.py, run again, write
-   their results files byte for byte.
+3. review/reserved_block.py, review/budget_matched_swap.py and
+   review/nesting_and_extra_search.py (the first independent reviewer's
+   control), run again, write their results files byte for byte.
 Exit status 0 if all three hold, 1 otherwise.
 Written by Claude (AI), technical lead, 2026-12-24. CC0-1.0.
 """
@@ -47,7 +48,8 @@ NOTES_SHA256 = {
 PACKAGE = "honest_crucible_v4_op60"
 MODULES = ("__init__.py", "baselines.py", "bayes_optimal.py", "environment.py", "myconet_v11_bias.py", "runner.py")
 REVIEW = (("review/reserved_block.py", "review/reserved_block_results.json"),
-          ("review/budget_matched_swap.py", "review/budget_matched_swap_results.json"))
+          ("review/budget_matched_swap.py", "review/budget_matched_swap_results.json"),
+          ("review/nesting_and_extra_search.py", "review/nesting_and_extra_search_results.json"))
 
 
 def files_unchanged(folder: Path) -> list[str]:
@@ -119,7 +121,7 @@ def main() -> int:
     if problems:
         return 1
     print("PASS Gemini's files unchanged; the run reproduces results_op60b.json with 5/5 predictions; "
-          "the two review scripts reproduce")
+          "the three review scripts reproduce")
     return 0
 
 
