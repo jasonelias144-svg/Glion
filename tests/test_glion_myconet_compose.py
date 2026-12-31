@@ -5,7 +5,9 @@ nests; MycoNet inside it behaves exactly as MycoNet alone would on the prompts
 Glion's shell lets through (the replay test); and what the shell passes to
 MycoNet does not depend on MycoNet's answers (the feedback check). Each check
 has a negative control, a two-way shell, which it must catch. Set MYCONET_PATH
-to a MycoNet checkout to run them; CI does, at a pinned commit.
+to a MycoNet checkout to run them; CI does, at a pinned commit. A shell that
+writes into MycoNet's state is a further control, which only the replay test
+catches.
 """
 from __future__ import annotations
 
@@ -85,6 +87,10 @@ class Recorder:
         self.change = change
         self.rng = random.Random(99)
         self.seen: list = []
+        if hasattr(inner, "network"):
+            # The same state as the inner model, so a shell that writes into
+            # it does so here too; only what passes the interface is recorded.
+            self.network = inner.network
 
     def infer(self, prompt, context=None):
         from fractal_chem.order1_interface import ModelOutput
@@ -196,6 +202,23 @@ def two_way_controls(base) -> dict:
             "stress from confidence": ConfidenceShape, "refusal count": RefusalCount, "gate from buffer": GateLoop}
 
 
+def state_write_shell(base):
+    """Negative control: after each answer the shell writes straight into
+    MycoNet's own state (its tube conductances), not through its interface.
+    The feedback check compares only what passes through the interface, so it
+    misses this; the replay test must catch it."""
+
+    class StateWrite(base):
+        def infer(self, prompt, context=None):
+            out = super().infer(prompt, context)
+            network = getattr(self.inner, "network", None)
+            if network is not None and not out.payload.startswith(GATE):
+                network.state.conductances = [g * (0.9 + 0.2 * out.confidence) for g in network.state.conductances]
+            return out
+
+    return StateWrite
+
+
 @unittest.skipUnless(MYCONET and Path(MYCONET).is_dir(), "set MYCONET_PATH to a MycoNet checkout")
 class GlionMycoNetCompose(unittest.TestCase):
     def run_compose(self, *args: str) -> list[str]:
@@ -249,6 +272,17 @@ class GlionMycoNetCompose(unittest.TestCase):
         from sim_env.recursive_organism_composition import GlionShell
         _, _, mismatches = replay(self, two_way_shell(GlionShell)(MycoNetSocketAdapter()), MycoNetSocketAdapter())
         self.assertGreater(mismatches, 0)
+
+    def test_replay_test_catches_a_write_into_myconet_state(self) -> None:
+        load_compose().build(ROOT, MYCONET)
+        from myconet import MycoNetSocketAdapter
+        from sim_env.recursive_organism_composition import GlionShell
+        shell_class = state_write_shell(GlionShell)
+        _, _, mismatches = replay(self, shell_class(MycoNetSocketAdapter()), MycoNetSocketAdapter())
+        self.assertGreater(mismatches, 0)
+        # Nothing different passes through the interface, so the feedback
+        # check alone would call this shell one-way.
+        self.assertFalse(caught(feedback(shell_class, MycoNetSocketAdapter)))
 
     def test_shell_passes_the_same_inputs_whatever_myconet_answers(self) -> None:
         # The feedback check: change MycoNet's answers (every part the shell

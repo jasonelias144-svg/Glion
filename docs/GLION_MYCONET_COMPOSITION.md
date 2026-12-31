@@ -8,7 +8,7 @@ The card's wording, "a one-way composite architecture, not yet a coupled one",
 is the founder's choice: the technical lead proposed it, explaining that "The
 coupled version is the one that could earn the name of a new architecture, if
 it shows a measured ability neither part has alone", and the founder answered,
-"Yes, use the one-way composite wording" (2026-12-31). He had asked: "if this
+"Yes, use the one-way composite wording" (2026-12-31). He had written: "if this
 model composition: Glion[MycoNet] does nothing to warrant being considered its
 own unique architecture, we should say that. My thought was, theoretically,
 the composite is a new architecture." A survey of other fields' terms the same
@@ -38,11 +38,12 @@ this in two ways:
 
 - **The replay test** runs a second MycoNet on its own, fed the composite's
   own inputs for the prompts the shell lets through, and finds the same
-  answers as the MycoNet inside the shell. It shows that MycoNet's inputs
-  arrive unchanged and that nothing reaches MycoNet's state except through
-  its interface: a loop that changes MycoNet's inputs in a way that changes
-  its answers, or a write straight into MycoNet's state, makes it fail. It
-  misses a loop that changes only inputs MycoNet ignores.
+  answers as the MycoNet inside the shell. It shows that MycoNet answers as
+  it would with its inputs unchanged, and that nothing reaches MycoNet's
+  state except through its interface: a loop that changes inputs MycoNet
+  reads, or a write straight into MycoNet's state, makes it fail. It misses a
+  loop that changes only inputs MycoNet ignores, or one that closes through
+  the gate alone.
 - **The feedback check** runs the shell over the same inputs three times:
   with MycoNet's own answers; with every answer that is not a refusal changed
   (new text, confidence 1 - c, no metadata); and with a seeded scramble that
@@ -53,17 +54,21 @@ this in two ways:
   answer the shell reads; it is read together with the shell's code, which
   has no path back.
 
-Five two-way shells serve as negative controls, each closing the loop by a
+Six coupled shells serve as negative controls, each closing the loop by a
 different channel: the running average written into MycoNet's
 `stress_thermal`; a hazard flag after each refusal; stress set from how far
 MycoNet's last confidence was from 0.5; a count of refusals in a context key
-MycoNet ignores; and a gate that tightens when the running average is low.
-The feedback check catches all five; its simpler change alone misses three,
-which is why the scramble is there. The replay test catches the first three,
-misses the refusal count (MycoNet ignores that key), and trips on the gate
-control's extra refusals. So the two checks together, not either alone, give
-the evidence. Neither would catch coupling that a separate MycoNet would also
-see, such as a shared file or the environment; this shell has none.
+MycoNet ignores; a gate that tightens when the running average is low; and a
+write straight into MycoNet's tube conductances after each answer. The
+feedback check catches the first five; its simpler change alone misses three,
+which is why the scramble is there. It misses the state write, which passes
+nothing different through the interface. The replay test catches the first
+three and the state write, and misses the refusal count (MycoNet ignores that
+key) and the gate (the test's own gate assertion trips on the extra refusals,
+but the replay comparison itself finds no mismatch). So the two checks
+together, not either alone, give the evidence. Neither would catch coupling
+that a separate MycoNet would also see, such as a shared file or the
+environment; this shell has none.
 
 Shells nest (`compose.py --depth 3` gives
 `Glion[Glion[Glion[myconet-base-v1]]]`), but each extra shell only wraps the
@@ -75,34 +80,40 @@ not yet a coupled one.
 
 ## Two labels: wiring and ability
 
-Every card gives both, for example "one-way composite architecture; no new
-ability measured".
+Every composite's card gives both, for example "one-way composite
+architecture; no new ability measured".
 
-- **Wiring:** one-way until the feedback check fails and the channel that
-  carries influence back is named (the prompts and contexts passed through
-  the interface, shared state, or joint training); then coupled (two-way).
-  The replay test is a separate check, of how the inner model is reached; it
-  is not a condition for coupled wiring, since a loop that closes through the
-  gate alone can pass it.
+- **Wiring:** one-way until a channel that carries influence back to
+  MycoNet is found and named (the prompts and contexts passed through the
+  interface, shared state, or joint training), whether by the feedback check,
+  by a replay-test failure traced to the shell (such as a write into
+  MycoNet's state), or in the shell's code; then coupled (two-way). A replay
+  test that passes does not show one-way wiring, since a loop that closes
+  through the gate alone can pass it.
 - **Ability:** "no new ability measured" until a measurement planned in
   advance shows, on a held-out task, an ability neither part has alone, as
   set out below.
 - **A new architecture of its own** is a coupled composite with a measured
   new ability, as the technical lead proposed in the explanation quoted
-  above; the founder chose the wording, and the rule is open for him to
+  above; the founder approved the wording, and the rule is open for him to
   change (policy handbook STATUS). A one-way
   composite can show a new ability too (see Terms); it is then reported as a
   one-way composite with that ability, not as a new architecture.
 
-## What a coupled version must show
+## What a new architecture of its own must show
 
-Each of these is shown by a test that CI runs, or, where an ability needs
-training, by a recorded run anyone can reproduce:
+A composite is coupled once item 1 holds. All five are what the technical
+lead proposes before calling one a new architecture of its own, a criterion
+open for the founder (policy handbook STATUS). Each is shown by a test that
+CI runs, or, where an ability needs training, by a recorded run anyone can
+reproduce:
 
-1. **The feedback check fails, and influence runs both ways:** what the shell
-   passes MycoNet depends on MycoNet's earlier answers, by a named channel,
-   and MycoNet's answers change Glion's decisions, not only its bookkeeping.
-   If the loop runs through MycoNet's inputs, the replay test fails too.
+1. **Influence runs both ways, by a named channel:** what reaches MycoNet
+   (through its interface or its state) depends on MycoNet's earlier
+   answers, found by the feedback check, a replay failure traced to the shell
+   or the shell's code, and MycoNet's answers change Glion's decisions, not
+   only its bookkeeping. If the loop runs through inputs MycoNet reads, the
+   replay test fails too.
 2. **The shell depends on what is inside it,** rather than treating every
    inner model the same.
 3. **A measured ability neither part has alone,** on a held-out task, with
@@ -137,8 +148,10 @@ If the coupled version never shows a measured gain, that is reported too.
   the closest existing loop. Each step, a salience from Glion's binder goes
   into MycoNet's prompt (line 83), and MycoNet's proposed action goes back to
   Glion's avatar. Whether the loop does anything neither part does alone has
-  not been measured: its reported score divides by a fixed baseline of 3.40
-  (line 351).
+  not been measured: its reported score divides by the better of the
+  operator's score alone and a fixed 3.40 standing in for Glion alone (line
+  351; `model_avatar/glion_model_avatar.py`, line 233), so Glion alone is
+  never run.
 
 ## Open choices
 
