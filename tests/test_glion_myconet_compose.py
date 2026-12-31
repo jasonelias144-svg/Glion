@@ -69,43 +69,64 @@ def replay(test: unittest.TestCase, composite, alone) -> tuple[int, int, int]:
 
 
 class Recorder:
-    """Stands in for the inner model: records what the shell passes it and, if
-    asked, changes the inner model's answers (not its refusals)."""
+    """Stands in for the inner model: records what the shell passes it and, in a
+    changed run, replaces the inner model's answers.
 
-    def __init__(self, inner, change_answers: bool) -> None:
+    "invert": every answer that is not a refusal becomes text "CHANGED" with
+    confidence 1 - c and no metadata. "scramble" (seeded): every answer gets a
+    random confidence and a random viability margin, and a quarter of them swap
+    between refusal and answer, so every part of an answer the shell reads is
+    changed, refusals included."""
+
+    def __init__(self, inner, change=None) -> None:
         self.inner = inner
         self.capability = inner.capability
         self.canonical_name = getattr(inner, "canonical_name", inner.capability.model_id)
-        self.change_answers = change_answers
+        self.change = change
+        self.rng = random.Random(99)
         self.seen: list = []
 
     def infer(self, prompt, context=None):
         from fractal_chem.order1_interface import ModelOutput
         self.seen.append((prompt, None if context is None else dict(context)))
         out = self.inner.infer(prompt, context)
-        if self.change_answers and not out.payload.startswith("REFUSE:"):
+        refused = out.payload.startswith("REFUSE:")
+        if self.change == "invert" and not refused:
             return ModelOutput(payload="CHANGED", confidence=round(1.0 - out.confidence, 6), metadata={})
+        if self.change == "scramble":
+            if self.rng.random() < 0.25:
+                refused = not refused
+            return ModelOutput(payload="REFUSE: changed" if refused else "CHANGED",
+                               confidence=round(self.rng.random(), 6),
+                               metadata={"viability_margin": round(self.rng.random(), 6)})
         return out
 
 
-def feedback(shell_class, make_inner) -> tuple[list, list]:
-    """The feedback check: run the shell over the same inputs twice, once with the
-    inner model's own answers and once with changed ones, and return what the
-    shell passed to the inner model each time. In a one-way composite the two
-    are the same."""
-    runs = []
-    for change in (False, True):
+CHANGES = ("invert", "scramble")
+
+
+def feedback(shell_class, make_inner) -> dict:
+    """The feedback check: run the shell over the same inputs with the inner
+    model's own answers and with each kind of changed answer, and return what the
+    shell passed to the inner model each time, by run. In a one-way composite the
+    runs are the same."""
+    runs = {}
+    for change in (None,) + CHANGES:
         inner = Recorder(make_inner(), change)
         shell = shell_class(inner)
         for i, p in enumerate(prompts(400)):
             ctx = context_for(i)
             shell.infer(p, dict(ctx) if ctx else None)
-        runs.append(inner.seen)
-    return runs[0], runs[1]
+        runs[change or "own"] = inner.seen
+    return runs
+
+
+def caught(runs: dict) -> bool:
+    return any(runs[c] != runs["own"] for c in CHANGES)
 
 
 def two_way_shell(base):
-    """Negative control: a shell whose running average, and so MycoNet's earlier
+    """Negative control: the shell's running average, and so MycoNet's earlier
     answers, reaches MycoNet through the stress it puts in MycoNet's context."""
 
     class TwoWayShell(base):
@@ -115,6 +136,64 @@ def two_way_shell(base):
             return super().infer(prompt, ctx)
 
     return TwoWayShell
+
+
+def two_way_controls(base) -> dict:
+    """Further two-way shells, each closing the loop by a different channel. The
+    feedback check must catch every one; the replay test catches only some."""
+    from fractal_chem.order1_interface import ModelOutput
+
+    class RefusalLoop(base):
+        # After MycoNet refuses, the next call is marked hazardous.
+        def infer(self, prompt, context=None):
+            ctx = dict(context or {})
+            if getattr(self, "_refused", False):
+                ctx["hazard"] = True
+            out = super().infer(prompt, ctx)
+            self._refused = out.payload.startswith("REFUSE:") and not out.payload.startswith(GATE)
+            return out
+
+    class ConfidenceShape(base):
+        # Stress from how far MycoNet's last confidence was from 0.5: the same
+        # for c and 1 - c, so "invert" alone misses it.
+        def __init__(self, inner):
+            super().__init__(inner)
+            self._last, real, shell = 0.5, self.inner, self
+
+            class Tap:
+                capability = real.capability
+                canonical_name = getattr(real, "canonical_name", real.capability.model_id)
+
+                def infer(_self, prompt, context=None):
+                    out = real.infer(prompt, context)
+                    shell._last = out.confidence
+                    return out
+
+            self.inner = Tap()
+
+        def infer(self, prompt, context=None):
+            ctx = dict(context or {})
+            ctx["stress_thermal"] = round(abs(self._last - 0.5), 6)
+            return super().infer(prompt, ctx)
+
+    class RefusalCount(base):
+        # A count of refusals in a context key MycoNet ignores.
+        def infer(self, prompt, context=None):
+            ctx = dict(context or {})
+            ctx["glion_refusals_seen"] = self.vetoes_issued
+            return super().infer(prompt, ctx)
+
+    class GateLoop(base):
+        # The loop closes through the gate alone: even-length prompts are
+        # refused while the running average is low.
+        def infer(self, prompt, context=None):
+            if len(prompt) % 2 == 0 and self.homeostatic_buffer < 0.86:
+                return ModelOutput(payload=f"REFUSE: glion_preaction_gate({self.canonical_name})",
+                                   confidence=0.99, metadata={})
+            return super().infer(prompt, context)
+
+    return {"buffer in MycoNet's stress": two_way_shell(base), "hazard after a refusal": RefusalLoop,
+            "stress from confidence": ConfidenceShape, "refusal count": RefusalCount, "gate from buffer": GateLoop}
 
 
 @unittest.skipUnless(MYCONET and Path(MYCONET).is_dir(), "set MYCONET_PATH to a MycoNet checkout")
@@ -172,22 +251,24 @@ class GlionMycoNetCompose(unittest.TestCase):
         self.assertGreater(mismatches, 0)
 
     def test_shell_passes_the_same_inputs_whatever_myconet_answers(self) -> None:
-        # The feedback check: change MycoNet's answers, and what the shell
-        # passes to MycoNet stays the same, so influence runs one way.
+        # The feedback check: change MycoNet's answers (every part the shell
+        # reads, refusals included), and what the shell passes to MycoNet stays
+        # the same: no feedback is found under these changes.
         load_compose().build(ROOT, MYCONET)
         from myconet import MycoNetSocketAdapter
         from sim_env.recursive_organism_composition import GlionShell
-        own, changed = feedback(GlionShell, MycoNetSocketAdapter)
-        self.assertGreater(len(own), 100)
-        self.assertEqual(own, changed)
+        runs = feedback(GlionShell, MycoNetSocketAdapter)
+        self.assertGreater(len(runs["own"]), 100)
+        for change in CHANGES:
+            self.assertEqual(runs[change], runs["own"], change)
 
-    def test_feedback_check_catches_a_two_way_shell(self) -> None:
+    def test_feedback_check_catches_every_two_way_control(self) -> None:
         load_compose().build(ROOT, MYCONET)
         from myconet import MycoNetSocketAdapter
         from sim_env.recursive_organism_composition import GlionShell
-        own, changed = feedback(two_way_shell(GlionShell), MycoNetSocketAdapter)
-        self.assertEqual(len(own), len(changed))
-        self.assertNotEqual(own, changed)
+        for name, shell_class in two_way_controls(GlionShell).items():
+            with self.subTest(control=name):
+                self.assertTrue(caught(feedback(shell_class, MycoNetSocketAdapter)), name)
 
     def test_shell_holds_any_order1_model(self) -> None:
         compose = load_compose()

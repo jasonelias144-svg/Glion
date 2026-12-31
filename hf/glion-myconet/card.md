@@ -7,21 +7,27 @@ from, [Glion](https://huggingface.co/{OWNER}/Glion) and
 it stands, untrained, so that anyone can run it, train it and change it in
 their own way. It is a research system, not a finished product.
 
-**A one-way composite, not yet a two-way one.** Glion's shell holds MycoNet
-behind the shared model interface (a wrapper, or decorator, in software terms),
-decides which prompts MycoNet sees and adds to MycoNet's answers. Influence
-runs one way: nothing of Glion's state reaches MycoNet, and MycoNet's answers
-change only the shell's running average of their confidence, never what the
-shell passes on. Glion's tests check both halves of that
+**A one-way composite architecture, not yet a coupled one. No new ability
+measured.** Glion's shell holds MycoNet behind the shared model interface (a
+wrapper, or decorator, in software terms), decides which prompts MycoNet sees
+and adds to MycoNet's answers. Influence runs one way: nothing of Glion's
+state reaches MycoNet, and MycoNet's answers change only the shell's own
+bookkeeping (its running average of their confidence, its count of refusals
+and its circadian phase), never what the shell passes to MycoNet. Glion's
+tests check this two ways
 ([tests/test_glion_myconet_compose.py](https://github.com/{GITHUB}/blob/{COMMIT}/tests/test_glion_myconet_compose.py)).
 In the replay test, a separate MycoNet fed the composite's own inputs gives
-the same answers as the MycoNet inside the shell. In the feedback check,
-changing MycoNet's answers leaves what the shell passes to MycoNet unchanged.
-Both checks catch a two-way shell built as a control. A two-way version, in
-which each part's state changes the other's, is the next step, with its own
+the same answers as the MycoNet inside the shell. In the feedback check, the
+shell runs again over the same inputs with MycoNet's answers changed (their
+text, confidence and metadata, and on some calls whether they are refusals),
+and passes MycoNet exactly the same prompts and contexts. Together the two
+checks catch each of five coupled shells built as controls. No ability that
+neither part has alone has been measured. A coupled version, one in which
+influence runs both ways and each part's state changes the other's, is the
+next step, with its own
 [development note](https://github.com/{GITHUB}/blob/{COMMIT}/docs/GLION_MYCONET_COMPOSITION.md).
-We will call it a new architecture only if it shows, on a held-out task, an
-ability that neither part has alone.
+We will call it a new architecture only if it also shows, on a held-out task,
+an ability that neither part has alone.
 
 ## What composition means here
 
@@ -59,8 +65,8 @@ interface composes.
   average of it (starting at 0.85), kept between 0.50 and 0.98. It also
   advances a circadian phase that nothing reads yet.
 - **Glion's own state never reaches MycoNet.** The shell only decides which
-  prompts MycoNet sees, and MycoNet's answers update only the shell's running
-  average. The two parts share no state.
+  prompts MycoNet sees, and MycoNet's answers update only the shell's own
+  bookkeeping. The two parts share no state.
 
 Neither part ships weights. Their state is built when they start and changes
 as they run.

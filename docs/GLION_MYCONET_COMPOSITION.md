@@ -1,12 +1,21 @@
-# Glion[MycoNet]: from a one-way composite to a two-way one
+# Glion[MycoNet]: from a one-way composite to a coupled one
 
 A development note, started 2026-12-31 by Claude (AI), technical lead, when
 Glion[MycoNet] was first prepared for release as the simplest demonstration of
-how the project's models compose. CC0-1.0. "One-way composite" is the
-founder's choice of wording (2026-12-31: "Yes, use the one-way composite
-wording"). The same day a survey of other fields' terms (see Terms, below)
-led to "two-way" in place of a bare "coupled" for the next step, and to a
-second test.
+how the project's models compose. CC0-1.0.
+
+The card's wording, "a one-way composite architecture, not yet a coupled one",
+is the founder's choice: the technical lead proposed it, explaining that "The
+coupled version is the one that could earn the name of a new architecture, if
+it shows a measured ability neither part has alone", and the founder answered,
+"Yes, use the one-way composite wording" (2026-12-31). He had asked: "if this
+model composition: Glion[MycoNet] does nothing to warrant being considered its
+own unique architecture, we should say that. My thought was, theoretically,
+the composite is a new architecture." A survey of other fields' terms the same
+day (see Terms, below) found that "coupled" needs defining, since one-way
+coupling is still coupling in cybernetics and physics; so here "coupled" means
+two-way, and the tests use "two-way" for their controls. The survey also led
+to a second test.
 
 ## Where it stands
 
@@ -19,8 +28,9 @@ released as the Glion-MycoNet folder) puts MycoNet's base network
   phrases) and passes the others, with any context, unchanged;
 - from MycoNet's answer it reads whether it is a refusal, its confidence and a
   copy of its metadata, and it wraps the answer's payload;
-- MycoNet's answers update the shell's running average of their confidence,
-  but nothing of Glion's own state reaches MycoNet, and the two share no
+- MycoNet's answers change only the shell's own bookkeeping (its running
+  average of their confidence, its count of refusals and its circadian
+  phase); nothing of Glion's own state reaches MycoNet, and the two share no
   state.
 
 `tests/test_glion_myconet_compose.py` (also in the GitHub repository) checks
@@ -28,73 +38,99 @@ this in two ways:
 
 - **The replay test** runs a second MycoNet on its own, fed the composite's
   own inputs for the prompts the shell lets through, and finds the same
-  answers as the MycoNet inside the shell. It shows that MycoNet is reached
-  only through its interface and that the shell passes its inputs unchanged.
-- **The feedback check** runs the shell twice over the same inputs, once
-  with MycoNet's own answers and once with changed ones, and finds that the
-  shell passes MycoNet exactly the same prompts and contexts both times. It
-  shows that influence runs one way. The replay test alone would not show
-  this for every shell: a part inside a loop, replayed on the inputs it
-  actually received, also gives the same answers.
+  answers as the MycoNet inside the shell. It shows that MycoNet's inputs
+  arrive unchanged and that nothing reaches MycoNet's state except through
+  its interface: a loop that changes MycoNet's inputs in a way that changes
+  its answers, or a write straight into MycoNet's state, makes it fail. It
+  misses a loop that changes only inputs MycoNet ignores.
+- **The feedback check** runs the shell over the same inputs three times:
+  with MycoNet's own answers; with every answer that is not a refusal changed
+  (new text, confidence 1 - c, no metadata); and with a seeded scramble that
+  gives every answer a random confidence and viability margin and swaps a
+  quarter of them between refusal and answer. The shell passes MycoNet
+  exactly the same prompts and contexts in all three runs. A pass means no
+  feedback was found under these changes, which change every part of an
+  answer the shell reads; it is read together with the shell's code, which
+  has no path back.
 
-Both have a negative control, a two-way shell that writes its running average
-into MycoNet's `stress_thermal`, and both catch it. Neither check would catch
-coupling through something outside the interface, such as a shared file or
-environment; this shell has none. Shells nest
-(`compose.py --depth 3` gives `Glion[Glion[Glion[myconet-base-v1]]]`), but
-each extra shell only wraps the answer and blends the confidence again.
+Five two-way shells serve as negative controls, each closing the loop by a
+different channel: the running average written into MycoNet's
+`stress_thermal`; a hazard flag after each refusal; stress set from how far
+MycoNet's last confidence was from 0.5; a count of refusals in a context key
+MycoNet ignores; and a gate that tightens when the running average is low.
+The feedback check catches all five; its simpler change alone misses three,
+which is why the scramble is there. The replay test catches the first three,
+misses the refusal count (MycoNet ignores that key), and trips on the gate
+control's extra refusals. So the two checks together, not either alone, give
+the evidence. Neither would catch coupling that a separate MycoNet would also
+see, such as a shared file or the environment; this shell has none.
+
+Shells nest (`compose.py --depth 3` gives
+`Glion[Glion[Glion[myconet-base-v1]]]`), but each extra shell only wraps the
+answer and blends the confidence again.
 
 An independent check on 2026-12-31 (three investigators, an assessor and a
 skeptic) found the same: as it stands, Glion[MycoNet] is a one-way composite,
-not yet a two-way one.
+not yet a coupled one.
 
-## When a two-way version counts as a new architecture
+## Two labels: wiring and ability
 
-All of these, each shown by a test that CI runs:
+Every card gives both, for example "one-way composite architecture; no new
+ability measured".
 
-1. **The replay test fails.** A separate MycoNet, fed the composite's own
-   inputs for the prompts the shell lets through, no longer gives the same
-   answers as the MycoNet inside, because Glion's state now changes it. A
-   recording taken from inside the running composite, or a copy fed what the
-   shell passes on, always matches, so neither can show this.
-2. **The feedback check fails, and influence runs both ways:** what the shell
-   passes MycoNet now depends on MycoNet's earlier answers, and MycoNet's
-   answers change Glion's decisions, not only its confidence. Say which
-   channel carries it: the prompts and contexts passed through the interface,
-   shared state, or joint training.
-3. **The shell depends on what is inside it,** rather than treating every
+- **Wiring:** one-way until the feedback check fails and the channel that
+  carries influence back is named (the prompts and contexts passed through
+  the interface, shared state, or joint training); then coupled (two-way).
+  The replay test is a separate check, of how the inner model is reached; it
+  is not a condition for coupled wiring, since a loop that closes through the
+  gate alone can pass it.
+- **Ability:** "no new ability measured" until a measurement planned in
+  advance shows, on a held-out task, an ability neither part has alone, as
+  set out below.
+- **A new architecture of its own** is a coupled composite with a measured
+  new ability, as the technical lead proposed in the explanation quoted
+  above; the founder chose the wording, and the rule is open for him to
+  change (policy handbook STATUS). A one-way
+  composite can show a new ability too (see Terms); it is then reported as a
+  one-way composite with that ability, not as a new architecture.
+
+## What a coupled version must show
+
+Each of these is shown by a test that CI runs, or, where an ability needs
+training, by a recorded run anyone can reproduce:
+
+1. **The feedback check fails, and influence runs both ways:** what the shell
+   passes MycoNet depends on MycoNet's earlier answers, by a named channel,
+   and MycoNet's answers change Glion's decisions, not only its bookkeeping.
+   If the loop runs through MycoNet's inputs, the replay test fails too.
+2. **The shell depends on what is inside it,** rather than treating every
    inner model the same.
-4. **A measured ability neither part has alone,** on a held-out task, with
+3. **A measured ability neither part has alone,** on a held-out task, with
    each channel cut and each side replaced by a stub in turn. The task, the
    measures and the comparisons are written down before the runs, and the
    result is reported whatever it is.
-5. **It can be trained or grown as one unit,** with joint outcomes changing
+4. **It can be trained or grown as one unit,** with joint outcomes changing
    shared state.
-6. **The loop is stable.** A feedback loop around a resting state can
+5. **The loop is stable.** A feedback loop around a resting state can
    contract (settle), hold a steady cycle, or expand (grow without bound),
    like a spiral turning inward or outward. Over long runs, and after a
-   deliberate disturbance, the two-way state stays within bounds and settles
+   deliberate disturbance, the coupled state stays within bounds and settles
    again or returns to its cycle. A loop that spirals out fails, whatever else
    it does. The shell's own buffer is already a contracting loop: each step
    keeps 0.82 of the old value, so differences shrink.
 
-Until all six hold, cards and the site say "a one-way composite". If the
-two-way version never shows a measured gain, that is reported too. The two
-labels are separate: a one-way composite can also show an ability neither
-part has (CALM and adversarial reprogramming did; see Terms), and a two-way
-one can fail to. So the card always gives both, for example "one-way
-composite; no new ability measured".
+If the coupled version never shows a measured gain, that is reported too.
 
 ## Starting points
 
 - **Glion into MycoNet:** MycoNet's `infer` already reads stress from its
   context (`stress_thermal`, `stress_desiccation`, `hazard`,
   `obstacle_angle_deg`; MycoNet's `myconet/core.py`). The shell's buffer
-  could set them, as the tests' negative control does.
+  could set them, as the tests' first negative control does.
 - **MycoNet into Glion:** MycoNet reports `viability_margin` and its stress
   priming in its metadata. These could tighten Glion's gate or change its
   decisions.
-- **The rest of Glion:** the shell uses none of Glion's organism. A two-way
+- **The rest of Glion:** the shell uses none of Glion's organism. A coupled
   version could use Glion's memory or its `PreActionGate` instead of three
   fixed phrases.
 - **Brick 188's copilot loop** (`sim_env/glion_myconet_hybrid_engine.py`) is
@@ -110,7 +146,7 @@ composite; no new ability measured".
   composition Bricks 201 to 207 used. Glion's note on its benchmarks
   ([WHAT_THE_BENCHMARKS_MEASURE.md](WHAT_THE_BENCHMARKS_MEASURE.md)) says
   which results from Brick 194 on are set by the code.
-- **Its name:** a two-way version is released under a new version or name,
+- **Its name:** a coupled version is released under a new version or name,
   so that the posted one-way composite stays what it is.
 - **Who builds it,** and when. It is not started.
 
@@ -128,8 +164,8 @@ its vocabulary:
 | shared model interface ("Order-1" in Glion's code) | interface, contract, signature (DSPy); provided interface (UML) |
 | shell | wrapper, or Decorator: an object that "conforms to the interface of the component it decorates" (Gamma et al. 1994) |
 | nesting, `X[Y]` | closure, the Composite pattern ("a decorator can be viewed as a degenerate composite with only one component", Gamma et al. 1994); substitution in an operad of wiring diagrams (Spivak 2013) |
-| one-way composite | series connection (Åström and Murray 2008, §8.3); in Ashby's terms the shell "dominates" the inner model (Ashby 1956, §4/6–4/11); unidirectional or drive–response coupling (Boccaletti et al. 2002) |
-| two-way composite | feedback connection, closed loop (Åström and Murray 2008, §1.1, §8.3); coupling with feedback (Ashby 1956); bidirectional coupling (Boccaletti et al. 2002) |
+| one-way composite | series connection (Åström and Murray 2008, §8.3); unidirectional coupling (Boccaletti et al. 2002) |
+| coupled (two-way) composite | feedback connection, closed loop (Åström and Murray 2008, §1.1, §8.3); feedback, where each part affects the other (Ashby 1956, §4/11); bidirectional coupling (Boccaletti et al. 2002) |
 | replay test | open-loop evaluation on recorded data (Dauner et al. 2023); driving a copy of a response system with the same signal (Pecora and Carroll 1990, as described by Boccaletti et al. 2002) |
 | socket network | compound AI system (Zaharia et al. 2024); wiring diagram (Spivak 2013); for brain-region networks, cognitive architecture (Laird, Lebiere and Rosenbloom 2017) |
 | a measured ability neither part has | generative effect (Fong and Spivak 2019, ch. 1) |
@@ -138,30 +174,36 @@ its vocabulary:
 
 - **"Coupled" on its own.** In cybernetics and physics one-way coupling is
   still coupling, and in software design coupling is a dependence that good
-  design keeps low. Say "two-way" or "feedback-coupled".
+  design keeps low. Define it on first use as two-way, or say "two-way" or
+  "feedback-coupled".
 - **"Order-1"** reads to machine-learning readers as first-order, as in
   first-order meta-learning (Nichol, Achiam and Schulman 2018). In outside
   writing, say "the shared model interface".
-- **"Shell"** is also an expert system shell (the EMYCIN tradition: an empty
-  engine that a knowledge base is put into; van Melle, Shortliffe and
-  Buchanan 1984) and a command line. Define it on first use.
+- **"Shell"** is also an expert system shell (the EMYCIN tradition of an
+  empty engine that a knowledge base is put into, described by van Melle,
+  Shortliffe and Buchanan 1984 and later called expert system shells) and a
+  command line. Define it on first use.
 - **"Open-loop test"** suggests more than a replay shows; hence "replay test"
   plus the feedback check.
 - **"Cascade"** in machine learning means escalating to a larger model when a
   smaller one is unsure (FrugalGPT, Chen, Zaharia and Zou 2023), and
   "correction cascades" are a known hazard of stacked models (Sculley et al.
   2015). Say "series" or "feed-forward".
-- **"Emergent"** in machine learning means "appears with scale" (Wei et al.
-  2022), and is disputed (Schaeffer, Miranda and Koyejo 2023). Say "a new
-  ability" or "generative effect".
+- **"Emergent"** in machine learning means, roughly, appearing with scale:
+  "We consider an ability to be emergent if it is not present in smaller
+  models but is present in larger models" (Wei et al. 2022). The idea is
+  disputed (Schaeffer, Miranda and Koyejo 2023). Say "a new ability" or
+  "generative effect".
 
-**Two cautions from the reading.** One-way composites have shown abilities
-neither part had: CALM, which composes two frozen language models through
-cross-attention (Bansal et al. 2024), and adversarial reprogramming, which
-wraps a frozen model's inputs and outputs (Elsayed, Goodfellow and
-Sohl-Dickstein 2019). That is why the card reports wiring and ability as two
-labels. And learning even a series composite needs a backward channel
-(Fong, Spivak and Tuyéras 2019), so a two-way version trained as one unit
+**Two cautions from the reading.** A one-way composite can show an ability
+neither part had: adversarial reprogramming wraps a frozen model's inputs and
+outputs and gets it to do a task it was not trained for (Elsayed, Goodfellow
+and Sohl-Dickstein 2019). CALM, which composes two frozen language models
+through cross-attention, also shows an ability neither model had (Bansal et
+al. 2024), but each generated token goes back into both models, so by this
+note's terms it is coupled through its inputs. That is why the card reports
+wiring and ability as two labels. And learning even a series composite needs a backward channel
+(Fong, Spivak and Tuyéras 2019), so a coupled version trained as one unit
 will need one.
 
 **What the surveys did not find under one settled name:** a machine-learning
