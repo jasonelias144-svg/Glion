@@ -311,7 +311,8 @@ class GlionMycoNetCompose(unittest.TestCase):
         for i, p in enumerate(prompts(400)):
             ctx = context_for(i)
             shell.infer(p, dict(ctx) if ctx else None)
-        self.assertNotEqual(made[0].network.state.conductances, plain.network.state.conductances)
+        for inner in made:  # the own run and both changed runs
+            self.assertNotEqual(inner.network.state.conductances, plain.network.state.conductances)
 
     def test_a_fixed_template_fails_replay_but_is_not_a_channel_back(self) -> None:
         load_compose().build(ROOT, MYCONET)
