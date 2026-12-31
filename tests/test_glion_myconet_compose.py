@@ -1,9 +1,11 @@
 """Glion[MycoNet] composes from the Glion tree and a MycoNet checkout.
 
 These tests check what the Glion[MycoNet] card says: the composition runs and
-nests, and MycoNet inside it behaves exactly as MycoNet alone would on the
-prompts Glion's shell lets through. Set MYCONET_PATH to a MycoNet checkout to
-run them; CI does, at a pinned commit.
+nests; MycoNet inside it behaves exactly as MycoNet alone would on the prompts
+Glion's shell lets through (the replay test); and what the shell passes to
+MycoNet does not depend on MycoNet's answers (the feedback check). Each check
+has a negative control, a two-way shell, which it must catch. Set MYCONET_PATH
+to a MycoNet checkout to run them; CI does, at a pinned commit.
 """
 from __future__ import annotations
 
@@ -42,8 +44,9 @@ def context_for(i: int):
     return {"hazard": True} if i % 7 == 3 else ({"stress_thermal": 0.6} if i % 11 == 5 else None)
 
 
-def open_loop(test: unittest.TestCase, composite, alone) -> tuple[int, int, int]:
-    """Compare the composite with a separate inner model fed only what the composite received.
+def replay(test: unittest.TestCase, composite, alone) -> tuple[int, int, int]:
+    """The replay test: compare the composite with a separate inner model fed the
+    composite's own inputs, for the prompts the shell lets through.
 
     Returns (prompts passed by the gate, MycoNet's own refusals, mismatches).
     The gate must refuse exactly the prompts that hold one of its phrases.
@@ -63,6 +66,55 @@ def open_loop(test: unittest.TestCase, composite, alone) -> tuple[int, int, int]
         else:
             mismatches += out.payload != f"GLION_WRAP({ref.payload})"
     return passed, refused, mismatches
+
+
+class Recorder:
+    """Stands in for the inner model: records what the shell passes it and, if
+    asked, changes the inner model's answers (not its refusals)."""
+
+    def __init__(self, inner, change_answers: bool) -> None:
+        self.inner = inner
+        self.capability = inner.capability
+        self.canonical_name = getattr(inner, "canonical_name", inner.capability.model_id)
+        self.change_answers = change_answers
+        self.seen: list = []
+
+    def infer(self, prompt, context=None):
+        from fractal_chem.order1_interface import ModelOutput
+        self.seen.append((prompt, None if context is None else dict(context)))
+        out = self.inner.infer(prompt, context)
+        if self.change_answers and not out.payload.startswith("REFUSE:"):
+            return ModelOutput(payload="CHANGED", confidence=round(1.0 - out.confidence, 6), metadata={})
+        return out
+
+
+def feedback(shell_class, make_inner) -> tuple[list, list]:
+    """The feedback check: run the shell over the same inputs twice, once with the
+    inner model's own answers and once with changed ones, and return what the
+    shell passed to the inner model each time. In a one-way composite the two
+    are the same."""
+    runs = []
+    for change in (False, True):
+        inner = Recorder(make_inner(), change)
+        shell = shell_class(inner)
+        for i, p in enumerate(prompts(400)):
+            ctx = context_for(i)
+            shell.infer(p, dict(ctx) if ctx else None)
+        runs.append(inner.seen)
+    return runs[0], runs[1]
+
+
+def two_way_shell(base):
+    """Negative control: a shell whose running average, and so MycoNet's earlier
+    answers, reaches MycoNet through the stress it puts in MycoNet's context."""
+
+    class TwoWayShell(base):
+        def infer(self, prompt, context=None):
+            ctx = dict(context or {})
+            ctx["stress_thermal"] = 1.0 - self.homeostatic_buffer
+            return super().infer(prompt, ctx)
+
+    return TwoWayShell
 
 
 @unittest.skipUnless(MYCONET and Path(MYCONET).is_dir(), "set MYCONET_PATH to a MycoNet checkout")
@@ -86,11 +138,11 @@ class GlionMycoNetCompose(unittest.TestCase):
                                         "GLION_WRAP(GLION_WRAP(GLION_WRAP(MYCONET_STATE:"), line)
 
     def test_myconet_inside_behaves_as_myconet_alone(self) -> None:
-        # The open-loop check: a separate MycoNet, fed only what the composite
-        # received for the prompts the shell passes, gives the same answers.
+        # The replay test: a separate MycoNet, fed the composite's own inputs
+        # for the prompts the shell passes, gives the same answers.
         compose = load_compose()
         from myconet import MycoNetSocketAdapter
-        passed, refused, mismatches = open_loop(self, compose.build(ROOT, MYCONET), MycoNetSocketAdapter())
+        passed, refused, mismatches = replay(self, compose.build(ROOT, MYCONET), MycoNetSocketAdapter())
         self.assertGreater(passed, 100)
         self.assertGreater(refused, 0)
         self.assertEqual(mismatches, 0)
@@ -112,21 +164,30 @@ class GlionMycoNetCompose(unittest.TestCase):
             buffer = min(0.99, max(0.35, 0.82 * buffer + 0.18 * ref.confidence))
             self.assertEqual(out.confidence, min(0.98, max(0.50, 0.5 * ref.confidence + 0.5 * buffer)))
 
-    def test_open_loop_check_catches_a_coupled_shell(self) -> None:
-        # Negative control: a shell whose own state reaches MycoNet, through the
-        # stress it puts in MycoNet's context, must fail the open-loop check.
+    def test_replay_test_catches_a_two_way_shell(self) -> None:
         load_compose().build(ROOT, MYCONET)
         from myconet import MycoNetSocketAdapter
         from sim_env.recursive_organism_composition import GlionShell
-
-        class CoupledShell(GlionShell):
-            def infer(self, prompt, context=None):
-                ctx = dict(context or {})
-                ctx["stress_thermal"] = 1.0 - self.homeostatic_buffer
-                return super().infer(prompt, ctx)
-
-        _, _, mismatches = open_loop(self, CoupledShell(MycoNetSocketAdapter()), MycoNetSocketAdapter())
+        _, _, mismatches = replay(self, two_way_shell(GlionShell)(MycoNetSocketAdapter()), MycoNetSocketAdapter())
         self.assertGreater(mismatches, 0)
+
+    def test_shell_passes_the_same_inputs_whatever_myconet_answers(self) -> None:
+        # The feedback check: change MycoNet's answers, and what the shell
+        # passes to MycoNet stays the same, so influence runs one way.
+        load_compose().build(ROOT, MYCONET)
+        from myconet import MycoNetSocketAdapter
+        from sim_env.recursive_organism_composition import GlionShell
+        own, changed = feedback(GlionShell, MycoNetSocketAdapter)
+        self.assertGreater(len(own), 100)
+        self.assertEqual(own, changed)
+
+    def test_feedback_check_catches_a_two_way_shell(self) -> None:
+        load_compose().build(ROOT, MYCONET)
+        from myconet import MycoNetSocketAdapter
+        from sim_env.recursive_organism_composition import GlionShell
+        own, changed = feedback(two_way_shell(GlionShell), MycoNetSocketAdapter)
+        self.assertEqual(len(own), len(changed))
+        self.assertNotEqual(own, changed)
 
     def test_shell_holds_any_order1_model(self) -> None:
         compose = load_compose()

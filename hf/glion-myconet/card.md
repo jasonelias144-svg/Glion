@@ -7,27 +7,30 @@ from, [Glion](https://huggingface.co/{OWNER}/Glion) and
 it stands, untrained, so that anyone can run it, train it and change it in
 their own way. It is a research system, not a finished product.
 
-**A one-way composite architecture, not yet a coupled one.** The two parts
-work together through one interface, and influence runs one way. Glion's state
-never reaches MycoNet. MycoNet's answers change only the shell's running
-average of their confidence, not what the shell lets through. So MycoNet
-inside the shell behaves exactly as MycoNet alone would on the prompts the
-shell lets through. Glion's tests check this, and check that the same test
-catches a shell that is coupled to MycoNet
+**A one-way composite, not yet a two-way one.** Glion's shell holds MycoNet
+behind the shared model interface (a wrapper, or decorator, in software terms),
+decides which prompts MycoNet sees and adds to MycoNet's answers. Influence
+runs one way: nothing of Glion's state reaches MycoNet, and MycoNet's answers
+change only the shell's running average of their confidence, never what the
+shell passes on. Glion's tests check both halves of that
 ([tests/test_glion_myconet_compose.py](https://github.com/{GITHUB}/blob/{COMMIT}/tests/test_glion_myconet_compose.py)).
-A coupled version, in which each part's state changes the other's, is the next
-step, with its own
+In the replay test, a separate MycoNet fed the composite's own inputs gives
+the same answers as the MycoNet inside the shell. In the feedback check,
+changing MycoNet's answers leaves what the shell passes to MycoNet unchanged.
+Both checks catch a two-way shell built as a control. A two-way version, in
+which each part's state changes the other's, is the next step, with its own
 [development note](https://github.com/{GITHUB}/blob/{COMMIT}/docs/GLION_MYCONET_COMPOSITION.md).
-We will call a coupled version a new architecture only if it shows, on a
-held-out task, an ability that neither part has alone.
+We will call it a new architecture only if it shows, on a held-out task, an
+ability that neither part has alone.
 
 ## What composition means here
 
 In Glion's notation, `X[Y]` is a shell `X` around an inner model `Y`. A
-shell can hold any model with Glion's Order-1 interface: a `capability` (a
-`ModelCapability`, giving the model's name and cost) and
-`infer(prompt, context=None)`, which returns a `ModelOutput`. A shell has
-that interface too, so shells nest: `Glion[Glion[MycoNet]]`,
+shell can hold any model with the shared model interface (Glion's code calls
+it Order-1): a `capability` (a `ModelCapability`, giving the model's name and
+cost) and `infer(prompt, context=None)`, which returns a `ModelOutput`. A
+shell has that interface too, so a shell around a model is again a model, and
+shells nest: `Glion[Glion[MycoNet]]`,
 `Glion[Glion[Glion[MycoNet]]]`, and so on. As it stands, each extra shell
 wraps the answer again and blends the confidence again, so the numbers shift,
 but it adds no new kind of behaviour yet. Every shell refuses the same
