@@ -1,0 +1,48 @@
+# Glion[MycoNet]
+
+Glion wrapped around MycoNet: the composition of two packages shared
+alongside this one, [Glion](https://huggingface.co/{OWNER}/Glion) and
+[MycoNet](https://huggingface.co/{OWNER}/MycoNet). Like them, it is shared as
+it stands, untrained, so that anyone can run it, train it and change it in
+their own way. It is a research system, not a finished product.
+
+## What it is
+
+In Glion's notation, `X[Y]` is a shell `X` around an inner model `Y`. Both
+use one interface, `infer(prompt) -> output`, so either can stand inside the
+other. Here Glion's shell, `GlionShell` (in Glion's
+`sim_env/recursive_organism_composition.py`), wraps MycoNet's
+`MycoNetSocketAdapter` (in MycoNet's `myconet/core.py`):
+
+- Glion's shell checks each prompt at its gate before passing it in, keeps a
+  homeostatic buffer and a circadian phase, and wraps what comes back.
+- MycoNet answers from the state of its mycelial network.
+
+Neither part has neural weights. Their state is built when they start and
+changes as they run.
+
+## Run it
+
+Python 3.11 or later; the standard library is enough.
+
+```sh
+git clone https://huggingface.co/{OWNER}/Glion
+git clone https://huggingface.co/{OWNER}/MycoNet
+git clone https://huggingface.co/{OWNER}/Glion-MycoNet
+python3 -B Glion-MycoNet/compose.py --glion Glion --myconet MycoNet "route a nutrient pulse north"
+```
+
+`compose.py` builds `Glion[MycoNet]` from the two folders and passes each
+prompt through it. To use it from your own code, call `compose.build(glion,
+myconet)`, which returns the composed model.
+
+## Where it comes from
+
+Gemini (AI) designed Glion and MycoNet with Jason, the project's founder;
+MycoNet starts from Kristina Šekrst's paper *Fungal Memory and Minimal
+Cognition* (Topics in Cognitive Science, 2026). Codex (AI) reconstructed
+Glion's sources. Claude (AI) prepared this composition for release. This
+folder was built from
+[{GITHUB} at {COMMIT}](https://github.com/{GITHUB}/tree/{COMMIT}) by that
+repository's `tools/build_hf_release.py`; `HF_RELEASE.json` lists every file
+with its SHA-256. [CC0 1.0](LICENSE).
