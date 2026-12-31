@@ -311,6 +311,7 @@ class GlionMycoNetCompose(unittest.TestCase):
         for i, p in enumerate(prompts(400)):
             ctx = context_for(i)
             shell.infer(p, dict(ctx) if ctx else None)
+        self.assertEqual(len(made), 3)
         for inner in made:  # the own run and both changed runs
             self.assertNotEqual(inner.network.state.conductances, plain.network.state.conductances)
 
