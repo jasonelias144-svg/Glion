@@ -11,8 +11,10 @@
 > `fractal_chem/order1_interface.py`), so you can place a model of your own
 > inside it.
 > Its release check is known to pass on Python 3.11; on 3.12 and 3.13 one of
-> its gates fails for a reason still open. It is a research system, not a
-> finished product.
+> its gates fails for a reason still open. Some of its benchmark results are
+> set by the code rather than measured;
+> [docs/WHAT_THE_BENCHMARKS_MEASURE.md](docs/WHAT_THE_BENCHMARKS_MEASURE.md)
+> says which. It is a research system, not a finished product.
 >
 > This folder was built from
 > [{GITHUB} at {COMMIT}](https://github.com/{GITHUB}/tree/{COMMIT}) by the
@@ -21,5 +23,7 @@
 > instructions, status notes, CI and this release's own build files) are left
 > out. Its README follows this note, with links to left-out files pointed at
 > GitHub; everything else is as it is there. MycoNet is shared as
-> [MycoNet](https://huggingface.co/{OWNER}/MycoNet), and Glion wrapped around
-> it as [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).
+> [MycoNet](https://huggingface.co/{OWNER}/MycoNet), and MycoNet's base
+> network inside Glion's shell, a one-way composite architecture and the
+> simplest demonstration of how the project's models compose, as
+> [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).
