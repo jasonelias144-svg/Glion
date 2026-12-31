@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import hashlib
+import importlib.util
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -10,6 +12,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+SCRIPT = ROOT / "tools" / "build_hf_release.py"
+LINK = re.compile(r"\]\(\s*<?([^)\s>]+)>?")
+
+
+def relative_links(card: str) -> list[str]:
+    text = re.sub(r"```.*?```", "", card, flags=re.S)
+    text = re.sub(r"`[^`]*`", "", text)
+    return [t for t in LINK.findall(text) if not re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", t) and not t.startswith("#")]
 
 
 def in_git_checkout() -> bool:
@@ -18,6 +28,44 @@ def in_git_checkout() -> bool:
         return True
     except (OSError, subprocess.CalledProcessError):
         return False
+
+
+def load_script():
+    spec = importlib.util.spec_from_file_location("build_hf_release", SCRIPT)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+class OutputGuard(unittest.TestCase):
+    def test_refuses_folders_it_must_not_clear(self) -> None:
+        mod = load_script()
+        for bad in (ROOT, ROOT.parent):
+            with self.assertRaises(mod.BuildError):
+                mod.check_out(bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            t = Path(tmp)
+            mod.check_out(t / "missing")
+            (t / "empty").mkdir()
+            mod.check_out(t / "empty")
+            (t / "other").mkdir()
+            (t / "other" / "notes.txt").write_text("keep me")
+            with self.assertRaises(mod.BuildError):
+                mod.check_out(t / "other")
+            (t / "clone").mkdir()
+            (t / "clone" / ".git").mkdir()
+            (t / "clone" / "HF_RELEASE.json").write_text("{}")
+            with self.assertRaises(mod.BuildError):
+                mod.check_out(t / "clone")
+            (t / "earlier").mkdir()
+            (t / "earlier" / "HF_RELEASE.json").write_text("{}")
+            mod.check_out(t / "earlier")
+
+    def test_unsafe_destinations_refused(self) -> None:
+        mod = load_script()
+        for bad in ("../x", "/abs", "a/../b", "a//b", ""):
+            with self.assertRaises(mod.BuildError):
+                mod.safe_dest(bad)
 
 
 @unittest.skipUnless(in_git_checkout(), "needs the git checkout the release is built from")
@@ -47,6 +95,10 @@ class BuildHFRelease(unittest.TestCase):
             self.assertIn("https://huggingface.co/example-owner/MycoNet", card)
             for name in ("AGENTS.md", "CLAUDE.md", "STATUS.md", "hf", ".github"):
                 self.assertFalse((glion / name).exists(), name)
+            self.assertTrue((glion / ".gitignore").exists())
+            for c, folder in ((card, glion), ((comp / "README.md").read_text(encoding="utf-8"), comp)):
+                for target in relative_links(c):
+                    self.assertTrue((folder / target.partition("#")[0].rstrip("/")).exists(), target)
             self.assertTrue((glion / "sim_env" / "recursive_organism_composition.py").exists())
             self.check_manifest(glion)
             ccard = (comp / "README.md").read_text(encoding="utf-8")

@@ -1,17 +1,22 @@
 > **About this release.** Glion is shared here as it stands, untrained, so that
 > anyone can run it, train it and change it in their own way. It is Python
-> code with no neural weights; its core needs only Python's standard library,
-> and some benchmarks under `benchmarks/` use NumPy. What Glion learns is kept
-> in SQLite stores that it creates when it runs and fills as it runs; none is
-> included here. Models plug into it through one interface,
+> code, and it ships no weights: any weights its modules use (for example the
+> NeuroSeed units in `neurogenesis/`) are created when it runs. Its core needs
+> only Python's standard library; some benchmarks under `benchmarks/` use
+> NumPy. Several of its experiments keep their records and memory in SQLite
+> stores, and some in JSON checkpoints, which they create when they run; none
+> is included here. Models plug into it through one interface,
 > `infer(prompt) -> output`, so you can place a model of your own inside it.
-> It is a research system, not a finished product.
+> Its release check is known to pass on Python 3.11; on 3.12 and 3.13 one of
+> its gates fails for a reason still open. It is a research system, not a
+> finished product.
 >
 > This folder was built from
 > [{GITHUB} at {COMMIT}](https://github.com/{GITHUB}/tree/{COMMIT}) by the
 > repository's `tools/build_hf_release.py`. `HF_RELEASE.json` lists every file
-> with its SHA-256. The repository's own working files (its agent
-> instructions and status notes) are left out; everything else is as it is
-> there. MycoNet is shared as [MycoNet](https://huggingface.co/{OWNER}/MycoNet),
-> and Glion wrapped around it as
-> [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).
+> with its SHA-256. Files used only to work on the repository (agent
+> instructions, status notes, CI and this release's own build files) are left
+> out. Its README follows this note, with links to left-out files pointed at
+> GitHub; everything else is as it is there. MycoNet is shared as
+> [MycoNet](https://huggingface.co/{OWNER}/MycoNet), and Glion wrapped around
+> it as [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).

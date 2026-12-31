@@ -28,7 +28,7 @@ jobs:
       - run: python -I tools/build_hf_release.py --out dist/hf
       - run: python -B -m unittest tests.test_build_hf_release -v
       - run: MYCONET_PATH=.myconet python -B -m unittest tests.test_glion_myconet_compose -v
-      - run: python -I -B dist/hf/Glion-MycoNet/compose.py --glion dist/hf/Glion --myconet .myconet "route a nutrient pulse north"
+      - run: python -I -B dist/hf/Glion-MycoNet/compose.py --glion dist/hf/Glion --myconet .myconet "any text"
   offline:
     name: Glion offline release
     runs-on: ubuntu-latest

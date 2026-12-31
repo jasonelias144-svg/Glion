@@ -23,7 +23,7 @@ class GlionMycoNetCompose(unittest.TestCase):
         return r.stdout.strip().splitlines()
 
     def test_prompt_passes_through_both(self) -> None:
-        (line,) = self.run_compose("route a nutrient pulse north")
+        (line,) = self.run_compose("any text")
         self.assertTrue(line.startswith("Glion[myconet-base-v1]: GLION_WRAP(MYCONET_STATE:"), line)
 
     def test_gate_refuses_before_myconet(self) -> None:

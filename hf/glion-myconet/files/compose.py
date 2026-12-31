@@ -27,7 +27,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Run prompts through Glion[MycoNet].")
     ap.add_argument("--glion", required=True, help="folder of the Glion package")
     ap.add_argument("--myconet", required=True, help="folder of the MycoNet package")
-    ap.add_argument("prompts", nargs="*", default=["route a nutrient pulse north"])
+    ap.add_argument("prompts", nargs="*", default=["any text"])
     a = ap.parse_args(argv)
     model = build(a.glion, a.myconet)
     for prompt in a.prompts:

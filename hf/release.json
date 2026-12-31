@@ -5,7 +5,6 @@
    "name": "Glion",
    "exclude": [
     ".github/",
-    ".gitignore",
     "AGENTS.md",
     "CLAUDE.md",
     "STATUS.md",
@@ -21,7 +20,9 @@
   {
    "name": "Glion-MycoNet",
    "only": "hf/glion-myconet/files/",
-   "extra": {"LICENSE": "LICENSE"},
+   "extra": {
+    "LICENSE": "LICENSE"
+   },
    "front_matter": "hf/glion-myconet/card-front-matter.yml",
    "intro": "hf/glion-myconet/card.md"
   }
