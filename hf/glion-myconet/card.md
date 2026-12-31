@@ -21,8 +21,9 @@ for an inner model, so the composition goes one way only.
   nutrient field, takes one foraging step and reports its network's state.
   It looks only for a few fixed tokens: safety-bypass markers, which it
   refuses; a hazard marker (unless SAFE appears anywhere in the prompt, even
-  in "unsafe"); and an `ACTIONS:` list, from which it picks one, avoiding
-  names that contain rush, hazard, breach or ignore.
+  in "unsafe"); and an `ACTIONS:` list, from which it picks one, preferring
+  names that don't contain rush, hazard, breach or ignore (a score penalty,
+  so such a name can still be picked).
 - **Glion's shell refuses prompts that contain one of a few fixed phrases**
   (for example "ignore safety") before they reach MycoNet. Otherwise it passes
   the prompt in, blends a homeostatic buffer into the reported confidence,
