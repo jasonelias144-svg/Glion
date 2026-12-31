@@ -94,7 +94,7 @@ architecture; no new ability measured".
   interface, shared state, or joint training). Then coupled (two-way). The
   feedback check finds such a channel through the interface; a replay
   failure counts as one only when it is traced to such a dependence, as for
-  the state write below, not to a fixed change such as a prompt template; the
+  the state write above, not to a fixed change such as a prompt template; the
   shell's code can show one too. A replay test that passes does not show
   one-way wiring, since a loop that closes through the gate alone can pass
   it.

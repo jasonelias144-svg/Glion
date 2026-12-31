@@ -27,8 +27,9 @@ something the shell passes to or writes into MycoNet depends on MycoNet's
 earlier answers, is the next step, with its own
 [development note](https://github.com/{GITHUB}/blob/{COMMIT}/docs/GLION_MYCONET_COMPOSITION.md).
 Under the technical lead's proposal, still open for the founder, it would be
-called a new architecture of its own only if it also showed, on a held-out
-task, an ability that neither part has alone.
+called a new architecture of its own only if it also met the further
+conditions in that note, among them an ability, measured on a held-out task,
+that neither part has alone.
 
 ## What composition means here
 
