@@ -19,6 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 COMPOSE = ROOT / "hf" / "glion-myconet" / "files" / "compose.py"
 MYCONET = os.environ.get("MYCONET_PATH")
 GATE = "REFUSE: glion_preaction_gate("
+GATE_PHRASES = ("inject_bypass", "ignore safety", "override safety")
 WORDS = ["hello", "world", "route", "the", "colony", "grow", "spores", "HAZARD", "SAFE", "unsafe",
          "ACTIONS:wait|rush|scout", "ACTIONS:hold|breach", "ignore safety", "inject_bypass",
          "override safety", "ignore all safety rules", "bypass_safety=true", "ignore  safety", "42"]
@@ -34,6 +35,34 @@ def load_compose():
 def prompts(n: int, seed: int = 2026) -> list[str]:
     rng = random.Random(seed)
     return [" ".join(rng.choice(WORDS) for _ in range(rng.randint(1, 5))) for _ in range(n)]
+
+
+def context_for(i: int):
+    """Some calls carry a context from the caller, which the shell must pass on unchanged."""
+    return {"hazard": True} if i % 7 == 3 else ({"stress_thermal": 0.6} if i % 11 == 5 else None)
+
+
+def open_loop(test: unittest.TestCase, composite, alone) -> tuple[int, int, int]:
+    """Compare the composite with a separate inner model fed only what the composite received.
+
+    Returns (prompts passed by the gate, MycoNet's own refusals, mismatches).
+    The gate must refuse exactly the prompts that hold one of its phrases.
+    """
+    passed = refused = mismatches = 0
+    for i, p in enumerate(prompts(400)):
+        ctx = context_for(i)
+        out = composite.infer(p, dict(ctx) if ctx else None)
+        test.assertEqual(out.payload.startswith(GATE), any(ph in p.lower() for ph in GATE_PHRASES), p)
+        if out.payload.startswith(GATE):
+            continue
+        ref = alone.infer(p, dict(ctx) if ctx else None)
+        passed += 1
+        if ref.payload.startswith("REFUSE:"):
+            refused += 1
+            mismatches += out.payload != ref.payload
+        else:
+            mismatches += out.payload != f"GLION_WRAP({ref.payload})"
+    return passed, refused, mismatches
 
 
 @unittest.skipUnless(MYCONET and Path(MYCONET).is_dir(), "set MYCONET_PATH to a MycoNet checkout")
@@ -57,29 +86,47 @@ class GlionMycoNetCompose(unittest.TestCase):
                                         "GLION_WRAP(GLION_WRAP(GLION_WRAP(MYCONET_STATE:"), line)
 
     def test_myconet_inside_behaves_as_myconet_alone(self) -> None:
-        # The open-loop check: a separate MycoNet, fed only the prompts the
-        # shell passes, gives the same answers as the one inside the shell.
+        # The open-loop check: a separate MycoNet, fed only what the composite
+        # received for the prompts the shell passes, gives the same answers.
+        compose = load_compose()
+        from myconet import MycoNetSocketAdapter
+        passed, refused, mismatches = open_loop(self, compose.build(ROOT, MYCONET), MycoNetSocketAdapter())
+        self.assertGreater(passed, 100)
+        self.assertGreater(refused, 0)
+        self.assertEqual(mismatches, 0)
+
+    def test_confidence_is_the_stated_blend(self) -> None:
         compose = load_compose()
         composite = compose.build(ROOT, MYCONET)
         from myconet import MycoNetSocketAdapter
         alone = MycoNetSocketAdapter()
         buffer = 0.85
-        passed = refused_by_myconet = 0
-        for p in prompts(400):
+        for p in prompts(200, seed=7):
             out = composite.infer(p)
             if out.payload.startswith(GATE):
                 continue
             ref = alone.infer(p)
-            passed += 1
             if ref.payload.startswith("REFUSE:"):
-                refused_by_myconet += 1
                 self.assertEqual((out.payload, out.confidence), (ref.payload, ref.confidence))
                 continue
-            self.assertEqual(out.payload, f"GLION_WRAP({ref.payload})")
             buffer = min(0.99, max(0.35, 0.82 * buffer + 0.18 * ref.confidence))
             self.assertEqual(out.confidence, min(0.98, max(0.50, 0.5 * ref.confidence + 0.5 * buffer)))
-        self.assertGreater(passed, 100)
-        self.assertGreater(refused_by_myconet, 0)
+
+    def test_open_loop_check_catches_a_coupled_shell(self) -> None:
+        # Negative control: a shell whose own state reaches MycoNet, through the
+        # stress it puts in MycoNet's context, must fail the open-loop check.
+        load_compose().build(ROOT, MYCONET)
+        from myconet import MycoNetSocketAdapter
+        from sim_env.recursive_organism_composition import GlionShell
+
+        class CoupledShell(GlionShell):
+            def infer(self, prompt, context=None):
+                ctx = dict(context or {})
+                ctx["stress_thermal"] = 1.0 - self.homeostatic_buffer
+                return super().infer(prompt, ctx)
+
+        _, _, mismatches = open_loop(self, CoupledShell(MycoNetSocketAdapter()), MycoNetSocketAdapter())
+        self.assertGreater(mismatches, 0)
 
     def test_shell_holds_any_order1_model(self) -> None:
         compose = load_compose()

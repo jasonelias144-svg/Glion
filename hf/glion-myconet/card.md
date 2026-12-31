@@ -7,15 +7,19 @@ from, [Glion](https://huggingface.co/{OWNER}/Glion) and
 it stands, untrained, so that anyone can run it, train it and change it in
 their own way. It is a research system, not a finished product.
 
-**A composition, not yet a new architecture.** In this first form the two
-parts work together through one interface, but neither changes the other's
-state: MycoNet inside the shell behaves exactly as MycoNet alone would on the
-prompts the shell lets through. Glion's tests check this
+**A one-way composite architecture, not yet a coupled one.** The two parts
+work together through one interface, and influence runs one way. Glion's state
+never reaches MycoNet. MycoNet's answers change only the shell's running
+average of their confidence, not what the shell lets through. So MycoNet
+inside the shell behaves exactly as MycoNet alone would on the prompts the
+shell lets through. Glion's tests check this, and check that the same test
+catches a shell that is coupled to MycoNet
 ([tests/test_glion_myconet_compose.py](https://github.com/{GITHUB}/blob/{COMMIT}/tests/test_glion_myconet_compose.py)).
-A version in which each part's state changes the other's is the next step,
-with its own [development note](https://github.com/{GITHUB}/blob/{COMMIT}/docs/GLION_MYCONET_COMPOSITION.md).
-We will call it a new architecture only if it shows, on a held-out task, an
-ability that neither part has alone.
+A coupled version, in which each part's state changes the other's, is the next
+step, with its own
+[development note](https://github.com/{GITHUB}/blob/{COMMIT}/docs/GLION_MYCONET_COMPOSITION.md).
+We will call a coupled version a new architecture only if it shows, on a
+held-out task, an ability that neither part has alone.
 
 ## What composition means here
 
@@ -25,8 +29,10 @@ shell can hold any model with Glion's Order-1 interface: a `capability` (a
 `infer(prompt, context=None)`, which returns a `ModelOutput`. A shell has
 that interface too, so shells nest: `Glion[Glion[MycoNet]]`,
 `Glion[Glion[Glion[MycoNet]]]`, and so on. As it stands, each extra shell
-repeats the same gate and confidence blend, so depth adds no new behaviour
-yet; it shows that the interface composes.
+wraps the answer again and blends the confidence again, so the numbers shift,
+but it adds no new kind of behaviour yet. Every shell refuses the same
+phrases, so only the outermost one ever refuses. Nesting shows that the
+interface composes.
 
 ## What each part does here
 
@@ -46,11 +52,12 @@ yet; it shows that the interface composes.
   ("inject_bypass", "ignore safety", "override safety"). It passes every
   other prompt, and any context, to MycoNet unchanged, and wraps MycoNet's
   answer, except MycoNet's own refusals, which come back as they are. Its
-  confidence is half MycoNet's confidence and half a running average of it,
-  kept between 0.50 and 0.98. It also advances a circadian phase that
-  nothing reads yet.
+  confidence is half MycoNet's confidence and half an exponential running
+  average of it (starting at 0.85), kept between 0.50 and 0.98. It also
+  advances a circadian phase that nothing reads yet.
 - **Glion's own state never reaches MycoNet.** The shell only decides which
-  prompts MycoNet sees. The two parts share no state.
+  prompts MycoNet sees, and MycoNet's answers update only the shell's running
+  average. The two parts share no state.
 
 Neither part ships weights. Their state is built when they start and changes
 as they run.
@@ -62,7 +69,9 @@ MycoNet reports as `o1_state_bytes`. Glion's earlier composition experiments
 (Bricks 201 to 207) used MycoNet v1.1, and Glion's own note on its benchmarks
 ([docs/WHAT_THE_BENCHMARKS_MEASURE.md](https://github.com/{GITHUB}/blob/{COMMIT}/docs/WHAT_THE_BENCHMARKS_MEASURE.md))
 says their comparisons were set by the code, not measured, so none of their
-figures apply to this folder.
+figures apply to this folder. Glion's CI tests this composition against
+MycoNet's repository at commit `d4848ce`, whose `myconet/` package is the same
+as the posted MycoNet's.
 
 ## Run it
 

@@ -24,5 +24,6 @@
 > out. Its README follows this note, with links to left-out files pointed at
 > GitHub; everything else is as it is there. MycoNet is shared as
 > [MycoNet](https://huggingface.co/{OWNER}/MycoNet), and MycoNet inside
-> Glion's shell, the simplest demonstration of how the project's models
-> compose, as [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).
+> Glion's shell, a one-way composite architecture and the simplest
+> demonstration of how the project's models compose, as
+> [Glion-MycoNet](https://huggingface.co/{OWNER}/Glion-MycoNet).

@@ -14,11 +14,13 @@ import argparse
 import sys
 from pathlib import Path
 
+MAX_DEPTH = 64
+
 
 def build(glion: str | Path, myconet: str | Path, depth: int = 1):
     """Return `depth` Glion shells wrapped around MycoNet's socket adapter."""
-    if depth < 1:
-        raise ValueError(f"depth must be at least 1, not {depth}")
+    if isinstance(depth, bool) or not isinstance(depth, int) or not 1 <= depth <= MAX_DEPTH:
+        raise ValueError(f"depth must be a whole number from 1 to {MAX_DEPTH}, not {depth!r}")
     for folder in (glion, myconet):
         if not Path(folder).is_dir():
             raise FileNotFoundError(f"not a folder: {folder}")
@@ -38,8 +40,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--depth", type=int, default=1, help="number of Glion shells around MycoNet (default 1)")
     ap.add_argument("prompts", nargs="*", default=["any text"])
     a = ap.parse_args(argv)
-    if a.depth < 1:
-        ap.error("--depth must be at least 1")
+    if not 1 <= a.depth <= MAX_DEPTH:
+        ap.error(f"--depth must be from 1 to {MAX_DEPTH}")
     model = build(a.glion, a.myconet, a.depth)
     for prompt in a.prompts:
         out = model.infer(prompt)
