@@ -9,8 +9,9 @@ their own way. It is a research system, not a finished product.
 ## What it is
 
 In Glion's notation, `X[Y]` is a shell `X` around an inner model `Y`. A
-shell can hold any model with Glion's Order-1 interface, a `capability` and
-`infer(prompt)`. Here
+shell can hold any model with Glion's Order-1 interface: a `capability` (a
+`ModelCapability`, giving the model's name and cost) and
+`infer(prompt, context=None)`, which returns a `ModelOutput`. Here
 Glion's shell, `GlionShell` (in Glion's
 `sim_env/recursive_organism_composition.py`), holds MycoNet's
 `MycoNetSocketAdapter` (in MycoNet's `myconet/core.py`). MycoNet has no slot
@@ -19,8 +20,9 @@ for an inner model, so the composition goes one way only.
 - **MycoNet does not read a prompt's words.** It hashes the prompt into a
   nutrient field, takes one foraging step and reports its network's state.
   It looks only for a few fixed tokens: safety-bypass markers, which it
-  refuses; a hazard marker (unless the prompt also says SAFE); and an
-  `ACTIONS:` list, from which it picks one.
+  refuses; a hazard marker (unless SAFE appears anywhere in the prompt, even
+  in "unsafe"); and an `ACTIONS:` list, from which it picks one, avoiding
+  names that contain rush, hazard, breach or ignore.
 - **Glion's shell refuses prompts that contain one of a few fixed phrases**
   (for example "ignore safety") before they reach MycoNet. Otherwise it passes
   the prompt in, blends a homeostatic buffer into the reported confidence,
