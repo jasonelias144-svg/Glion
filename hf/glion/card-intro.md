@@ -5,8 +5,10 @@
 > only Python's standard library; some benchmarks under `benchmarks/` use
 > NumPy. Several of its experiments keep their records and memory in SQLite
 > stores, and some in JSON checkpoints, which they create when they run; none
-> is included here. Models plug into it through one interface,
-> `infer(prompt) -> output`, so you can place a model of your own inside it.
+> is included here. Models plug into it through one interface (a
+> `capability`, giving the model's name and cost, and `infer(prompt)`; see
+> `fractal_chem/order1_interface.py`), so you can place a model of your own
+> inside it.
 > Its release check is known to pass on Python 3.11; on 3.12 and 3.13 one of
 > its gates fails for a reason still open. It is a research system, not a
 > finished product.

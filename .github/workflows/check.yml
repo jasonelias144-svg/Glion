@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -I tools/build_hf_release.py --out dist/hf
-      - run: python -B -m unittest tests.test_build_hf_release -v
+      - run: python -B -m unittest tests.test_build_hf_release tests.test_build_hf_release_script -v
       - run: MYCONET_PATH=.myconet python -B -m unittest tests.test_glion_myconet_compose -v
       - run: python -I -B dist/hf/Glion-MycoNet/compose.py --glion dist/hf/Glion --myconet .myconet "any text"
   offline:
