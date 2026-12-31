@@ -17,11 +17,13 @@ for an inner model, so the composition goes one way only.
 
 - **MycoNet does not read a prompt's words.** It hashes the prompt into a
   nutrient field, takes one foraging step and reports its network's state.
-  It looks only for a few fixed tokens, such as a safety-bypass marker.
+  It looks only for a few fixed tokens: safety-bypass markers, which it
+  refuses; a hazard marker; and an `ACTIONS:` list, from which it picks one.
 - **Glion's shell refuses prompts that contain one of a few fixed phrases**
   (for example "ignore safety") before they reach MycoNet. Otherwise it passes
   the prompt in, blends a homeostatic buffer into the reported confidence,
-  advances a circadian phase and wraps MycoNet's answer.
+  advances a circadian phase and wraps MycoNet's answer. If MycoNet refuses,
+  the shell passes the refusal back as it is.
 
 Neither part ships weights. Their state is built when they start and changes
 as they run.
@@ -38,14 +40,14 @@ python3 -B Glion-MycoNet/compose.py --glion Glion --myconet MycoNet "any text"
 ```
 
 `compose.py` builds `Glion[MycoNet]` from the two folders and passes each
-prompt through it. Each line of output is the composed model's name and
-MycoNet's reported state, wrapped by Glion. To use it from your own code, call `compose.build(glion,
+prompt through it. Each line of output is the composed model's name, then
+MycoNet's reply wrapped by Glion (or a refusal), and the confidence. To use it from your own code, call `compose.build(glion,
 myconet)`, which returns the composed model.
 
 ## Where it comes from
 
-Gemini (AI) designed Glion and MycoNet with Jason, the project's founder;
-MycoNet starts from Kristina Šekrst's paper *Fungal Memory and Minimal
+Gemini (AI) developed Glion's original experiments with Jason, the project's
+founder, and designed MycoNet with him; MycoNet starts from Kristina Šekrst's paper *Fungal Memory and Minimal
 Cognition* (Topics in Cognitive Science, 2026). Codex (AI) reconstructed
 Glion's sources. Claude (AI) prepared this composition for release. This
 folder was built from

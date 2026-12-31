@@ -11,7 +11,8 @@
     "hf/",
     "tools/build_hf_release.py",
     "tests/test_build_hf_release.py",
-    "tests/test_glion_myconet_compose.py"
+    "tests/test_glion_myconet_compose.py",
+    "tests/test_build_hf_release_script.py"
    ],
    "front_matter": "hf/glion/card-front-matter.yml",
    "intro": "hf/glion/card-intro.md",
