@@ -7,7 +7,8 @@ MycoNet does not depend on MycoNet's answers (the feedback check). Each check
 has a negative control, a two-way shell, which it must catch. Set MYCONET_PATH
 to a MycoNet checkout to run them; CI does, at a pinned commit. A shell that
 writes into MycoNet's state is a further control, which only the replay test
-catches.
+catches; a shell with a fixed prompt template fails the replay test without
+being a loop.
 """
 from __future__ import annotations
 
@@ -219,6 +220,18 @@ def state_write_shell(base):
     return StateWrite
 
 
+def template_shell(base):
+    """Not a loop: a fixed template in front of every prompt. It fails the
+    replay test (MycoNet sees other prompts) and passes the feedback check, and
+    nothing it does depends on MycoNet's answers, so it stays one-way."""
+
+    class Template(base):
+        def infer(self, prompt, context=None):
+            return super().infer("Task: " + prompt, context)
+
+    return Template
+
+
 @unittest.skipUnless(MYCONET and Path(MYCONET).is_dir(), "set MYCONET_PATH to a MycoNet checkout")
 class GlionMycoNetCompose(unittest.TestCase):
     def run_compose(self, *args: str) -> list[str]:
@@ -281,7 +294,32 @@ class GlionMycoNetCompose(unittest.TestCase):
         _, _, mismatches = replay(self, shell_class(MycoNetSocketAdapter()), MycoNetSocketAdapter())
         self.assertGreater(mismatches, 0)
         # Nothing different passes through the interface, so the feedback
-        # check alone would call this shell one-way.
+        # check alone would call this shell one-way, although the writes do
+        # happen in its runs: MycoNet's conductances move away from a plain
+        # shell's.
+        made = []
+
+        def tracked():
+            inner = MycoNetSocketAdapter()
+            made.append(inner)
+            return inner
+
+        self.assertFalse(caught(feedback(shell_class, tracked)))
+        plain = MycoNetSocketAdapter()
+        feedback_run = Recorder(plain)
+        shell = GlionShell(feedback_run)
+        for i, p in enumerate(prompts(400)):
+            ctx = context_for(i)
+            shell.infer(p, dict(ctx) if ctx else None)
+        self.assertNotEqual(made[0].network.state.conductances, plain.network.state.conductances)
+
+    def test_a_fixed_template_fails_replay_but_is_not_a_channel_back(self) -> None:
+        load_compose().build(ROOT, MYCONET)
+        from myconet import MycoNetSocketAdapter
+        from sim_env.recursive_organism_composition import GlionShell
+        shell_class = template_shell(GlionShell)
+        _, _, mismatches = replay(self, shell_class(MycoNetSocketAdapter()), MycoNetSocketAdapter())
+        self.assertGreater(mismatches, 0)
         self.assertFalse(caught(feedback(shell_class, MycoNetSocketAdapter)))
 
     def test_shell_passes_the_same_inputs_whatever_myconet_answers(self) -> None:

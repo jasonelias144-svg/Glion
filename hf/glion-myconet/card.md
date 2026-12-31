@@ -22,9 +22,9 @@ shell runs again over the same inputs with MycoNet's answers changed (their
 text, confidence and metadata, and on some calls whether they are refusals),
 and passes MycoNet exactly the same prompts and contexts. Together the two
 checks catch each of six coupled shells built as controls. No ability that
-neither part has alone has been measured. A coupled version, one in which
-influence runs both ways and each part's state changes the other's, is the
-next step, with its own
+neither part has alone has been measured. A coupled version, in which
+something the shell passes to or writes into MycoNet depends on MycoNet's
+earlier answers, is the next step, with its own
 [development note](https://github.com/{GITHUB}/blob/{COMMIT}/docs/GLION_MYCONET_COMPOSITION.md).
 Under the technical lead's proposal, still open for the founder, it would be
 called a new architecture of its own only if it also showed, on a held-out

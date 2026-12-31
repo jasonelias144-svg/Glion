@@ -41,9 +41,11 @@ this in two ways:
   answers as the MycoNet inside the shell. It shows that MycoNet answers as
   it would with its inputs unchanged, and that nothing reaches MycoNet's
   state except through its interface: a loop that changes inputs MycoNet
-  reads, or a write straight into MycoNet's state, makes it fail. It misses a
-  loop that changes only inputs MycoNet ignores, or one that closes through
-  the gate alone.
+  reads, or a write straight into MycoNet's state, makes it fail once the
+  change reaches an answer, as it does for all four such controls below. It
+  misses a loop that changes only inputs MycoNet ignores, or one that closes
+  through the gate alone. A fixed change to the inputs, such as a prompt
+  template, makes it fail too without being a loop.
 - **The feedback check** runs the shell over the same inputs three times:
   with MycoNet's own answers; with every answer that is not a refusal changed
   (new text, confidence 1 - c, no metadata); and with a seeded scramble that
@@ -65,10 +67,13 @@ which is why the scramble is there. It misses the state write, which passes
 nothing different through the interface. The replay test catches the first
 three and the state write, and misses the refusal count (MycoNet ignores that
 key) and the gate (the test's own gate assertion trips on the extra refusals,
-but the replay comparison itself finds no mismatch). So the two checks
-together, not either alone, give the evidence. Neither would catch coupling
-that a separate MycoNet would also see, such as a shared file or the
-environment; this shell has none.
+but the replay comparison itself finds no mismatch). A seventh shell, which
+puts a fixed template in front of every prompt, fails the replay test and
+passes the feedback check: a fixed change, not a channel back, so it stays
+one-way, and its card would say what it adds. So the two checks together, not
+either alone, give the evidence. Neither would catch coupling that a separate
+MycoNet would also see, such as a shared file or the environment; this shell
+has none.
 
 Shells nest (`compose.py --depth 3` gives
 `Glion[Glion[Glion[myconet-base-v1]]]`), but each extra shell only wraps the
@@ -83,46 +88,50 @@ not yet a coupled one.
 Every composite's card gives both, for example "one-way composite
 architecture; no new ability measured".
 
-- **Wiring:** one-way until a channel that carries influence back to
-  MycoNet is found and named (the prompts and contexts passed through the
-  interface, shared state, or joint training), whether by the feedback check,
-  by a replay-test failure traced to the shell (such as a write into
-  MycoNet's state), or in the shell's code; then coupled (two-way). A replay
-  test that passes does not show one-way wiring, since a loop that closes
-  through the gate alone can pass it.
+- **Wiring:** one-way until a channel back is found and named: something
+  the shell passes to, or writes into, MycoNet that depends on MycoNet's
+  earlier answers (through the prompts and contexts passed through the
+  interface, shared state, or joint training). Then coupled (two-way). The
+  feedback check finds such a channel through the interface; a replay
+  failure counts as one only when it is traced to such a dependence, as for
+  the state write below, not to a fixed change such as a prompt template; the
+  shell's code can show one too. A replay test that passes does not show
+  one-way wiring, since a loop that closes through the gate alone can pass
+  it.
 - **Ability:** "no new ability measured" until a measurement planned in
   advance shows, on a held-out task, an ability neither part has alone, as
   set out below.
-- **A new architecture of its own** is a coupled composite with a measured
-  new ability, as the technical lead proposed in the explanation quoted
-  above; the founder approved the wording, and the rule is open for him to
-  change (policy handbook STATUS). A one-way
+- **A new architecture of its own** is a coupled composite that meets all
+  the conditions below, a measured new ability among them. The technical
+  lead proposed the core of this in the explanation quoted above; the
+  founder approved the card's one-way composite wording, and this rule is
+  the technical lead's proposal, open for the founder (policy handbook
+  STATUS). A one-way
   composite can show a new ability too (see Terms); it is then reported as a
   one-way composite with that ability, not as a new architecture.
 
 ## What a new architecture of its own must show
 
-A composite is coupled once item 1 holds. All five are what the technical
+A composite is coupled once item 1 holds. All six are what the technical
 lead proposes before calling one a new architecture of its own, a criterion
 open for the founder (policy handbook STATUS). Each is shown by a test that
 CI runs, or, where an ability needs training, by a recorded run anyone can
 reproduce:
 
-1. **Influence runs both ways, by a named channel:** what reaches MycoNet
-   (through its interface or its state) depends on MycoNet's earlier
-   answers, found by the feedback check, a replay failure traced to the shell
-   or the shell's code, and MycoNet's answers change Glion's decisions, not
-   only its bookkeeping. If the loop runs through inputs MycoNet reads, the
-   replay test fails too.
-2. **The shell depends on what is inside it,** rather than treating every
+1. **A channel back, named:** something the shell passes to, or writes
+   into, MycoNet depends on MycoNet's earlier answers, found by the feedback
+   check, a replay failure traced to such a dependence, or the shell's code.
+   If the loop runs through inputs MycoNet reads, the replay test fails too.
+2. **MycoNet's answers change Glion's decisions,** not only its bookkeeping.
+3. **The shell depends on what is inside it,** rather than treating every
    inner model the same.
-3. **A measured ability neither part has alone,** on a held-out task, with
+4. **A measured ability neither part has alone,** on a held-out task, with
    each channel cut and each side replaced by a stub in turn. The task, the
    measures and the comparisons are written down before the runs, and the
    result is reported whatever it is.
-4. **It can be trained or grown as one unit,** with joint outcomes changing
+5. **It can be trained or grown as one unit,** with joint outcomes changing
    shared state.
-5. **The loop is stable.** A feedback loop around a resting state can
+6. **The loop is stable.** A feedback loop around a resting state can
    contract (settle), hold a steady cycle, or expand (grow without bound),
    like a spiral turning inward or outward. Over long runs, and after a
    deliberate disturbance, the coupled state stays within bounds and settles
