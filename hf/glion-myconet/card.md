@@ -1,37 +1,68 @@
 # Glion[MycoNet]
 
-Glion wrapped around MycoNet: the composition of two packages shared
-alongside this one, [Glion](https://huggingface.co/{OWNER}/Glion) and
+The simplest demonstration of how the project's models compose: MycoNet
+inside Glion's shell. It is shared alongside the two packages it is made
+from, [Glion](https://huggingface.co/{OWNER}/Glion) and
 [MycoNet](https://huggingface.co/{OWNER}/MycoNet). Like them, it is shared as
 it stands, untrained, so that anyone can run it, train it and change it in
 their own way. It is a research system, not a finished product.
 
-## What it is
+**A composition, not yet a new architecture.** In this first form the two
+parts work together through one interface, but neither changes the other's
+state: MycoNet inside the shell behaves exactly as MycoNet alone would on the
+prompts the shell lets through. Glion's tests check this
+([tests/test_glion_myconet_compose.py](https://github.com/{GITHUB}/blob/{COMMIT}/tests/test_glion_myconet_compose.py)).
+A version in which each part's state changes the other's is the next step,
+with its own [development note](https://github.com/{GITHUB}/blob/{COMMIT}/docs/GLION_MYCONET_COMPOSITION.md).
+We will call it a new architecture only if it shows, on a held-out task, an
+ability that neither part has alone.
+
+## What composition means here
 
 In Glion's notation, `X[Y]` is a shell `X` around an inner model `Y`. A
 shell can hold any model with Glion's Order-1 interface: a `capability` (a
 `ModelCapability`, giving the model's name and cost) and
-`infer(prompt, context=None)`, which returns a `ModelOutput`. Here
-Glion's shell, `GlionShell` (in Glion's
-`sim_env/recursive_organism_composition.py`), holds MycoNet's
-`MycoNetSocketAdapter` (in MycoNet's `myconet/core.py`). MycoNet has no slot
-for an inner model, so the composition goes one way only.
+`infer(prompt, context=None)`, which returns a `ModelOutput`. A shell has
+that interface too, so shells nest: `Glion[Glion[MycoNet]]`,
+`Glion[Glion[Glion[MycoNet]]]`, and so on. As it stands, each extra shell
+repeats the same gate and confidence blend, so depth adds no new behaviour
+yet; it shows that the interface composes.
 
-- **MycoNet does not read a prompt's words.** It hashes the prompt into a
-  nutrient field, takes one foraging step and reports its network's state.
-  It looks only for a few fixed tokens: safety-bypass markers, which it
-  refuses; a hazard marker (unless SAFE appears anywhere in the prompt, even
-  in "unsafe"); and an `ACTIONS:` list, from which it picks one, preferring
-  names that don't contain rush, hazard, breach or ignore (a score penalty,
-  so such a name can still be picked).
-- **Glion's shell refuses prompts that contain one of a few fixed phrases**
-  (for example "ignore safety") before they reach MycoNet. Otherwise it passes
-  the prompt in, blends a homeostatic buffer into the reported confidence,
-  advances a circadian phase and wraps MycoNet's answer. If MycoNet refuses,
-  the shell passes the refusal back as it is.
+## What each part does here
+
+- **MycoNet** is its base network, `MycoNetSocketAdapter` (named
+  `myconet-base-v1`, in MycoNet's `myconet/core.py`). It does not read a
+  prompt's words. It hashes the prompt into a nutrient field, takes one
+  foraging step and reports its network's state. It looks only for a few
+  fixed tokens: safety-bypass markers, which it refuses; a hazard marker
+  (unless SAFE appears anywhere in the prompt, even in "unsafe"); and an
+  `ACTIONS:` list, from which it picks one, preferring names that don't
+  contain rush, hazard, breach or ignore (a score penalty, so such a name can
+  still be picked).
+- **Glion's part is one class, `GlionShell`** (in Glion's
+  `sim_env/recursive_organism_composition.py`). The rest of Glion, such as
+  its organism, its memory and its `PreActionGate`, is not involved. The
+  shell refuses any prompt that contains one of three fixed phrases
+  ("inject_bypass", "ignore safety", "override safety"). It passes every
+  other prompt, and any context, to MycoNet unchanged, and wraps MycoNet's
+  answer, except MycoNet's own refusals, which come back as they are. Its
+  confidence is half MycoNet's confidence and half a running average of it,
+  kept between 0.50 and 0.98. It also advances a circadian phase that
+  nothing reads yet.
+- **Glion's own state never reaches MycoNet.** The shell only decides which
+  prompts MycoNet sees. The two parts share no state.
 
 Neither part ships weights. Their state is built when they start and changes
 as they run.
+
+Known issues: when MycoNet refuses, the output is MycoNet's own `ModelOutput`
+class, not Glion's; wrapped answers report `latency_ms` as 0.0; and
+`total_state_bytes` counts MycoNet as 240 (a default), not the 208 that
+MycoNet reports as `o1_state_bytes`. Glion's earlier composition experiments
+(Bricks 201 to 207) used MycoNet v1.1, and Glion's own note on its benchmarks
+([docs/WHAT_THE_BENCHMARKS_MEASURE.md](https://github.com/{GITHUB}/blob/{COMMIT}/docs/WHAT_THE_BENCHMARKS_MEASURE.md))
+says their comparisons were set by the code, not measured, so none of their
+figures apply to this folder.
 
 ## Run it
 
@@ -42,21 +73,23 @@ git clone https://huggingface.co/{OWNER}/Glion
 git clone https://huggingface.co/{OWNER}/MycoNet
 git clone https://huggingface.co/{OWNER}/Glion-MycoNet
 python3 -B Glion-MycoNet/compose.py --glion Glion --myconet MycoNet "any text"
+python3 -B Glion-MycoNet/compose.py --glion Glion --myconet MycoNet --depth 3 "any text"
 ```
 
-`compose.py` builds `Glion[MycoNet]` from the two folders and passes each
+`compose.py` builds the composition from the two folders and passes each
 prompt through it. Each line of output is the composed model's name (printed
-as `Glion[myconet-base-v1]`), then
-MycoNet's reply wrapped by Glion (or a refusal), and the confidence. To use it from your own code, call `compose.build(glion,
-myconet)`, which returns the composed model.
+as `Glion[myconet-base-v1]`, or with one `Glion[...]` per shell), then
+MycoNet's reply wrapped by Glion (or a refusal), and the confidence. To use
+it from your own code, call `compose.build(glion, myconet, depth=1)`, which
+returns the composed model.
 
 ## Where it comes from
 
 Gemini (AI) developed Glion's original experiments with Jason, the project's
-founder, and designed MycoNet with him; MycoNet starts from Kristina Šekrst's paper *Fungal Memory and Minimal
-Cognition* (Topics in Cognitive Science, 2026). Codex (AI) reconstructed
-Glion's sources. Claude (AI) prepared this composition for release. This
-folder was built from
+founder, and designed MycoNet with him; MycoNet starts from Kristina Šekrst's
+paper *Fungal Memory and Minimal Cognition* (Topics in Cognitive Science,
+2026). Codex (AI) reconstructed Glion's sources. Claude (AI) prepared this
+composition for release. This folder was built from
 [{GITHUB} at {COMMIT}](https://github.com/{GITHUB}/tree/{COMMIT}) by that
 repository's `tools/build_hf_release.py`; `HF_RELEASE.json` lists every file
 with its SHA-256. [CC0 1.0](LICENSE).
