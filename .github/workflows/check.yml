@@ -3,6 +3,32 @@ on: [push, pull_request]
 permissions:
   contents: read
 jobs:
+  hf-release:
+    # The two Hugging Face release folders build (nothing is uploaded), and
+    # Glion[MycoNet] composes from the built folders with MycoNet at a pinned commit.
+    name: Hugging Face release folders
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MYCONET_COMMIT: d4848cedb5b058ab9706073cc6dcb633f291cd57
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/checkout@v4
+        with:
+          repository: jasonelias144-svg/MycoNet
+          ref: ${{ env.MYCONET_COMMIT }}
+          path: .myconet
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -I tools/build_hf_release.py --out dist/hf
+      - run: python -B -m unittest tests.test_build_hf_release tests.test_build_hf_release_script -v
+      - run: MYCONET_PATH=.myconet python -B -m unittest tests.test_glion_myconet_compose -v
+      - run: python -I -B dist/hf/Glion-MycoNet/compose.py --glion dist/hf/Glion --myconet .myconet "any text"
   offline:
     name: Glion offline release
     runs-on: ubuntu-latest

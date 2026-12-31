@@ -1,0 +1,31 @@
+{
+ "github": "jasonelias144-svg/Glion",
+ "releases": [
+  {
+   "name": "Glion",
+   "exclude": [
+    ".github/",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "STATUS.md",
+    "hf/",
+    "tools/build_hf_release.py",
+    "tests/test_build_hf_release.py",
+    "tests/test_glion_myconet_compose.py",
+    "tests/test_build_hf_release_script.py"
+   ],
+   "front_matter": "hf/glion/card-front-matter.yml",
+   "intro": "hf/glion/card-intro.md",
+   "readme": "README.md"
+  },
+  {
+   "name": "Glion-MycoNet",
+   "only": "hf/glion-myconet/files/",
+   "extra": {
+    "LICENSE": "LICENSE"
+   },
+   "front_matter": "hf/glion-myconet/card-front-matter.yml",
+   "intro": "hf/glion-myconet/card.md"
+  }
+ ]
+}
